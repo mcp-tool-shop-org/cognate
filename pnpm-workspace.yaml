@@ -1,3 +1,9 @@
 packages:
   - "packages/*"
   - "packages/repomesh-bridge"
+
+overrides:
+  # GHSA-37g9-w4hg-h9qr (advisory 1251030): ws Memory exhaustion DoS via
+  # unbounded automatic pong responses. Vulnerable >=8.0.0 <8.23.0.
+  # Pin to nearest safe non-major release on the 8.x line.
+  "ws@>=8.0.0 <8.23.0": "8.23.1"
