@@ -8,8 +8,8 @@ name: Release
 # existed. The first npm release after the 0.0.0 placeholder is v0.1.1+.
 # Bump packages/cognate/package.json, then git tag vX.Y.Z && git push origin vX.Y.Z.
 #
-# Only a v* tag push starts this workflow (there is no workflow_dispatch), and
-# the first publishing step checks the tag against packages/cognate/package.json.
+# A v* tag push starts this workflow (workflow_dispatch is a manual fallback),
+# and the first publishing step checks the tag against packages/cognate/package.json.
 # The image job runs after the release job, so an image is built only from a tag
 # whose tests, npm publish and GitHub Release all succeeded.
 #
@@ -26,6 +26,7 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: write
