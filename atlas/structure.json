@@ -9,7 +9,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0db38ba507e652e0dac2b3d085ffb42a284188171591e63e031c0fe45d11d961",
+          "hash": "dce9c0857f40ad8426620c40f3af6ef19b47effe017d2b25cd33b0094c0028c7",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -67,6 +67,41 @@
             "rotateAgentKey"
           ],
           "hash": "9044c6f61efe96dae4b717932dfffdd65efbcf2e33de04f7393f79bc5fb9b555",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "Capability",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/agent-identity/src/types.ts"
@@ -74,6 +109,12 @@
           "importsFiles": [
             "packages/agent-identity/src/types.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/agent-identity/src/identity.ts"
         },
@@ -96,8 +137,41 @@
         },
         {
           "hash": "0ba35d69acc1ec28f1af99fdf01fbed4d7eb528023f94527c213b042920a2424",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/agent-identity/src/types.ts"
         },
@@ -110,6 +184,21 @@
             "verifyProofStructure"
           ],
           "hash": "743f586c435b8232f0261d284499deaee73e5484cbdf41d17a2c0e8dc947f47b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "HashId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/agent-identity/src/types.ts",
             "packages/types/src/index.ts",
@@ -120,6 +209,12 @@
             "packages/agent-identity/src/vc-types.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
+          ],
           "path": "packages/agent-identity/src/vc-export.ts"
         },
         {
@@ -128,17 +223,69 @@
         },
         {
           "hash": "b9a081f7f70dfa16a744708a5906c2f0e6f0489efbc29d5f30b1ab975766bc87",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/agent-identity/src/identity.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/agent-identity/tests/identity.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "f803f1e72a6f71982f0cf3367b04cb7a0e9f3ecc4ed640c5b6e4204eb00cd180",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/agent-identity/src/identity.ts",
             "packages/agent-identity/src/vc-export.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/agent-identity/tests/vc-export.test.ts",
           "testFramework": "vitest"
@@ -149,6 +296,26 @@
         },
         {
           "hash": "ca245a53d2f87c52408e68d78137d760ac68954828af9e416dfbab66a548fcdc",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/agent-identity/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/agent-identity/vitest.config.ts"
         }
       ],
@@ -244,8 +411,28 @@
         },
         {
           "hash": "4b78eb53aeccbbd04005bfbebbc12840a2215e60c10d88d2f0d25f94f531ed94",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/agent-identity/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            }
           ],
           "path": "packages/cognate/src/agent-identity.ts",
           "reexportsAll": [
@@ -255,8 +442,28 @@
         },
         {
           "hash": "b28e4cf0e25bbb1afb4fd1f27dbf7c7120a305cf0eb9ed8794ab64d96cb3616d",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/civility-kernel",
+              "specifier": "@cognate/civility-kernel",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/civility-kernel/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/civility-kernel"
+            }
           ],
           "path": "packages/cognate/src/civility-kernel.ts",
           "reexportsAll": [
@@ -266,6 +473,92 @@
         },
         {
           "hash": "271b2532c55a22fce0462ba2c17516c453ec0a05446e4ef80d39043f91960f81",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 13,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 14,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/policy",
+              "specifier": "@cognate/policy",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 15,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 16,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 17,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 18,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/repomesh-bridge",
+              "specifier": "@cognate/repomesh-bridge",
+              "typeOnly": false
+            },
+            {
+              "form": "reexport",
+              "line": 19,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/civility-kernel",
+              "specifier": "@cognate/civility-kernel",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/policy/src/index.ts",
@@ -284,13 +577,63 @@
             "packages/repomesh-bridge/src/index.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/civility-kernel"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/policy"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/repomesh-bridge"
+            },
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
+          ],
           "path": "packages/cognate/src/index.ts",
           "reexportsOnly": true
         },
         {
           "hash": "8c9429cfb6cf2525bfe26da724ea36999174413211539a96fb0f30a53ee5d355",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/model-registry/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            }
           ],
           "path": "packages/cognate/src/model-registry.ts",
           "reexportsAll": [
@@ -300,8 +643,28 @@
         },
         {
           "hash": "d8d8aeea2986f32d817f399fc160d6a953d34bf3f80f1468ee63194136e4fc2e",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/policy",
+              "specifier": "@cognate/policy",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/policy/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/policy"
+            }
           ],
           "path": "packages/cognate/src/policy.ts",
           "reexportsAll": [
@@ -311,8 +674,28 @@
         },
         {
           "hash": "5dab373ea017dd96cb0574b0da4365f2174ae34e34d027940e683016182d7423",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/prompt-store/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            }
           ],
           "path": "packages/cognate/src/prompt-store.ts",
           "reexportsAll": [
@@ -322,8 +705,28 @@
         },
         {
           "hash": "0432b127bf485b95f58b404fa78675c8f8e67fdfdc8e6bee002035ffb098437f",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/repomesh-bridge",
+              "specifier": "@cognate/repomesh-bridge",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/repomesh-bridge/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/repomesh-bridge"
+            }
           ],
           "path": "packages/cognate/src/repomesh-bridge.ts",
           "reexportsAll": [
@@ -333,8 +736,28 @@
         },
         {
           "hash": "acb2a0cfcaf2e6009fe4350c1194d330e83fcc1eed1bb0142c106c47b5470330",
+          "importNames": [
+            {
+              "form": "reexport",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/cognate/src/types.ts",
           "reexportsAll": [
@@ -344,6 +767,26 @@
         },
         {
           "hash": "4c7fecd4c1909b53d148db388a71b86febb17f1ba2824d8877061582695f52ab",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/cognate/src/index.ts",
             "packages/cognate/src/policy.ts",
@@ -360,6 +803,12 @@
             "packages/cognate/src/policy.ts",
             "packages/cognate/src/prompt-store.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/cognate/tests/smoke.test.ts",
           "testFramework": "vitest"
         },
@@ -369,10 +818,50 @@
         },
         {
           "hash": "dc47e06a73beaf7df2e154d618c7e74e51b0b93f10a76bfa61298dab14714c25",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/tsup",
+              "specifier": "tsup",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/tsup"
+            }
+          ],
           "path": "packages/cognate/tsup.config.ts"
         },
         {
           "hash": "316a7807e4cf85ddb1af7c951b9fbd4c42c900386402069711d4da9f547c5285",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/cognate/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/cognate/vitest.config.ts"
         }
       ],
@@ -517,6 +1006,66 @@
             }
           ],
           "hash": "2ecd494d71e22feacdd6d38cbcac132d479535233559ea4698f04d869b1c5009",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "Evaluation",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                },
+                {
+                  "name": "RunOutcome",
+                  "type": true
+                },
+                {
+                  "name": "RunPreRegistration",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "MerkleTree"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/proof",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/model-registry/src/types.ts",
@@ -526,6 +1075,16 @@
             "packages/model-registry/src/registry.ts",
             "packages/model-registry/src/types.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
           ],
           "path": "packages/model-registry/src/attestation.ts"
         },
@@ -741,6 +1300,53 @@
             }
           ],
           "hash": "49f30f74438e2193d8d4d3ea51a303e76ed95016a1ce8d3c32108b6823dc2ec1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "Evaluation",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                },
+                {
+                  "name": "RunCostBasis",
+                  "type": true
+                },
+                {
+                  "name": "RunOutcome",
+                  "type": true
+                },
+                {
+                  "name": "RunPreRegistration",
+                  "type": true
+                },
+                {
+                  "name": "RunStatus",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/model-registry/src/types.ts"
@@ -749,17 +1355,146 @@
             "packages/model-registry/src/types.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
+          ],
           "path": "packages/model-registry/src/registry.ts"
         },
         {
           "hash": "3fbe492ec60cdaba16986759f12bacc3d5029bc2958a9bcd2f6725007c74b6ea",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 52,
+              "names": [
+                {
+                  "name": "Model",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 54,
+              "names": [
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 61,
+              "names": [
+                {
+                  "name": "*",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 64,
+              "names": [
+                {
+                  "name": "RunPreRegistration",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 67,
+              "names": [
+                {
+                  "name": "RunOutcome",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/model-registry/src/types.ts"
         },
         {
           "hash": "540da9ef33a3a627e381f628651ac8cfc6be6099e752cb574ec396e0755e71b8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/model-registry/src/registry.ts",
             "packages/model-registry/src/attestation.ts",
@@ -771,12 +1506,75 @@
             "packages/model-registry/src/registry.ts",
             "packages/model-registry/src/types.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/model-registry/tests/attestation.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "94320161e64d4073e3de7bf8d006470648d30f5382c89f920171f5c002306fe2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "Evaluation",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "MerkleTree"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/proof",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/model-registry/src/index.ts",
@@ -787,27 +1585,151 @@
             "packages/model-registry/src/types.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/model-registry/tests/evaluations.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a12335eb8b5ce842553862439521c22bbf338933ed12af475371a6cab64e25a3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/model-registry/src/registry.ts",
             "packages/model-registry/src/types.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/model-registry/tests/registry.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "66e13e685a9590fd271ff9e982ab8edd5c5d803fc9c7e8eb7b895ecef532d9dd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "RunOutcome",
+                  "type": true
+                },
+                {
+                  "name": "RunPreRegistration",
+                  "type": true
+                },
+                {
+                  "name": "TenantId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/model-registry/src/index.ts",
             "packages/types/src/index.ts"
           ],
           "names": [
             "packages/model-registry/src/registry.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/model-registry/tests/runs.test.ts",
           "testFramework": "vitest"
@@ -818,6 +1740,26 @@
         },
         {
           "hash": "89887b2efb76eb9f28b6efc881740d2823e60524efc56c631108c3da013a9b40",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/model-registry/vitest.config.ts"
         }
       ],
@@ -883,6 +1825,46 @@
             }
           ],
           "hash": "f34c08b224b71fc94c4b88c4ac933edf97e49ec12e414f695c65e757718c5be2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "StoredEvent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "hashAttestation"
+                },
+                {
+                  "name": "MerkleTree"
+                },
+                {
+                  "name": "MerkleProof",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/proof",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
+          ],
           "path": "packages/node/src/event-proof.ts"
         },
         {
@@ -895,6 +1877,20 @@
             }
           ],
           "hash": "d6b794cf67c5bf83b4229f0fe73bbc2d989326c1e0266e0c0973be00d6676d14",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "verifyRelease"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/repomesh-bridge",
+              "specifier": "@cognate/repomesh-bridge",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/node/src/middleware/signature.ts",
             "packages/node/src/release-gate.ts",
@@ -903,6 +1899,12 @@
             "packages/node/src/server.ts",
             "packages/node/src/startup-errors.ts",
             "packages/repomesh-bridge/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/repomesh-bridge"
+            }
           ],
           "path": "packages/node/src/index.ts",
           "reexportsAll": [
@@ -1058,6 +2060,57 @@
             "extractCredentials"
           ],
           "hash": "cc25803c02d42b701d923efdd5934f44678524527d5fdcfddcf9b8a3a83c2fb2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityKind",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "IdentityRegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "getAgent"
+                },
+                {
+                  "name": "hasCapability"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/agent-identity/src/index.ts"
@@ -1065,6 +2118,16 @@
           "importsFiles": [
             "packages/agent-identity/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/middleware/auth.ts"
         },
@@ -1228,6 +2291,73 @@
             }
           ],
           "hash": "7cb04f1657ba25aaa075ae111a5349a34096ec3a027677c8d11a2079a79cceec",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "PrincipalKind",
+                  "type": true
+                },
+                {
+                  "name": "SignedRequestsMode",
+                  "type": true
+                },
+                {
+                  "name": "TenantId",
+                  "type": true
+                },
+                {
+                  "name": "TenantRootKeyEntry",
+                  "type": true
+                },
+                {
+                  "name": "TenantRootsConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 30,
+              "names": [
+                {
+                  "name": "getAgent"
+                },
+                {
+                  "name": "IdentityRegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/agent-identity/src/index.ts"
@@ -1235,6 +2365,20 @@
           "importsFiles": [
             "packages/agent-identity/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            }
           ],
           "path": "packages/node/src/middleware/signature.ts",
           "sequences": [
@@ -1341,6 +2485,31 @@
             }
           ],
           "hash": "fe09e6118949904bfcc08840df3d186eb31e158bc5ce3891ce29cfc071be3032",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
+          ],
           "path": "packages/node/src/release-gate.ts",
           "sequences": [
             {
@@ -1371,9 +2540,47 @@
             }
           ],
           "hash": "a2cb7514256f5b54e0938709bcb49245ce1500e2f85ba68218db8a7c6667381d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "RequireEvaluationCitations",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "Evaluation",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/model-registry/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/routes/evaluations.ts"
         },
@@ -1389,6 +2596,71 @@
             "handleIdentity"
           ],
           "hash": "bdb1b2345b1f5ee12c96f69ed8128bd55705d6d5a9fc17c11c9e3ea93630787f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                },
+                {
+                  "name": "requestGrant"
+                },
+                {
+                  "name": "approveGrant"
+                },
+                {
+                  "name": "rotateAgentKey"
+                },
+                {
+                  "name": "revokeAgent"
+                },
+                {
+                  "name": "exportGrantAsVC"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "Capability",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/agent-identity/src/index.ts",
             "packages/types/src/index.ts",
@@ -1398,6 +2670,16 @@
             "packages/agent-identity/src/index.ts",
             "packages/node/src/server.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/routes/identity.ts"
         },
@@ -1413,9 +2695,80 @@
             }
           ],
           "hash": "9fd96e85b8d6978bf638a289c9b74311326a7c6da237a48a3ca7513d37863fae",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "evaluatePolicy"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/policy",
+              "specifier": "@cognate/policy",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Policy",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "EvaluationContext",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/policy",
+              "specifier": "@cognate/policy",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/policy/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/policy"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
           ],
           "path": "packages/node/src/routes/policy.ts"
         },
@@ -1424,6 +2777,43 @@
             "handlePrompts"
           ],
           "hash": "9a80ca098b07abe487bee8ac2b2d75366c8bd1497dedb4fa8af0061e500a857a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "createStore"
+                },
+                {
+                  "name": "logPrompt"
+                },
+                {
+                  "name": "logOutput"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "Prompt",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts",
@@ -1433,6 +2823,16 @@
             "packages/node/src/server.ts",
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/routes/prompts.ts"
         },
@@ -1458,6 +2858,82 @@
             }
           ],
           "hash": "96229a8a14aed41812a4efb1e4a8f8a8d64b950f50c8d01ff6bb6fe63ae58e70",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerModel"
+                },
+                {
+                  "name": "registerVersion"
+                },
+                {
+                  "name": "transitionVersion"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "RegistryError"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "dynamic",
+              "line": 64,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 65,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/model-registry/src/index.ts",
             "packages/types/src/index.ts",
@@ -1467,6 +2943,16 @@
             "packages/model-registry/src/index.ts",
             "packages/node/src/server.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/routes/registry.ts"
         },
@@ -1478,8 +2964,41 @@
             "resolveRuntimePaths"
           ],
           "hash": "efe8fe1d889e4073447f79ba5a30549b5b0ec47d5a5cb9d2aaa41b5b2d46055a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "JsonlEventStore"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/node/src/snapshot.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
           ],
           "path": "packages/node/src/runtime.ts",
           "sequences": [
@@ -1584,6 +3103,248 @@
             }
           ],
           "hash": "f4b6ee4305907f65d42c1a6159b80685d363204481d254e20cbe1af4f7a55436",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                },
+                {
+                  "name": "Policy",
+                  "type": true
+                },
+                {
+                  "name": "Prompt",
+                  "type": true
+                },
+                {
+                  "name": "SignedRequestsMode",
+                  "type": true
+                },
+                {
+                  "name": "TenantRootKeyEntry",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 19,
+              "names": [
+                {
+                  "name": "EvaluationContext",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/policy",
+              "specifier": "@cognate/policy",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 20,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 21,
+              "names": [
+                {
+                  "name": "getActiveCapabilities"
+                },
+                {
+                  "name": "getAgent"
+                },
+                {
+                  "name": "hasCapability"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "RegistryError"
+                },
+                {
+                  "name": "attestEvaluation"
+                },
+                {
+                  "name": "attestRegisterVersion"
+                },
+                {
+                  "name": "attestTransitionVersion"
+                },
+                {
+                  "name": "validateHashedIdentifiers"
+                },
+                {
+                  "name": "RequireEvaluationCitations",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 30,
+              "names": [
+                {
+                  "name": "attestLogOutput"
+                },
+                {
+                  "name": "attestLogPrompt"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 575,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 600,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 861,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 919,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 1025,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 1041,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 1113,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 1157,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/agent-identity/src/index.ts",
             "packages/model-registry/src/index.ts",
@@ -1603,6 +3364,32 @@
             "packages/policy/src/index.ts",
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/policy"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
           ],
           "path": "packages/node/src/server.ts",
           "sequences": [
@@ -1945,6 +3732,114 @@
             }
           ],
           "hash": "681c03f1a8325111aa44b96ad968d843dd445b706aaffaee3dd7529cc6cbe690",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "RegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "IdentityRegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "createStore"
+                },
+                {
+                  "name": "logOutput"
+                },
+                {
+                  "name": "logPrompt"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "PromptStoreState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                },
+                {
+                  "name": "Prompt",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/model-registry/src/index.ts",
             "packages/agent-identity/src/index.ts",
@@ -1956,6 +3851,24 @@
             "packages/model-registry/src/index.ts",
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/src/snapshot.ts"
         },
@@ -1980,6 +3893,25 @@
             "versionNotFound"
           ],
           "hash": "844eb7cecfbb16afae523dbc233c81a0ed65976163b1627088e7b65c56ff0c95",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/node/src/server.ts"
@@ -1988,19 +3920,154 @@
             "packages/node/src/server.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
+          ],
           "path": "packages/node/src/tenant.ts"
         },
         {
           "hash": "5cdb9e981d177c59f53115243bd23aff10c6a07bfeb14276d9c67dc55219821a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "InMemoryEventStore"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "attestDecision"
+                },
+                {
+                  "name": "createKernel"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/civility-kernel",
+              "specifier": "@cognate/civility-kernel",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/civility-kernel/src/index.ts",
             "packages/node/src/event-proof.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/civility-kernel"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/node/tests/civility-kernel-proof.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "d18559ad6093924397130376e91bb1c1b30e8ba69bb85e5b3bcef65af956b9b7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerModel"
+                },
+                {
+                  "name": "registerVersion"
+                },
+                {
+                  "name": "transitionVersion"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/node/src/server.ts",
             "packages/node/src/release-gate.ts",
@@ -2020,12 +4087,105 @@
             "packages/node/src/server.ts",
             "packages/node/tests/fixtures/test-only-tenant-roots.ts",
             "packages/prompt-store/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/node/tests/deploy-gate.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "bf5969589d0a0b31fc45857ce3a48ca11fe8d6e2002f18f3940765fdd6a4dd01",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "InMemoryEventStore"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "RequireEvaluationCitations",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/node/src/server.ts",
             "packages/node/src/event-proof.ts",
@@ -2047,12 +4207,128 @@
             "packages/node/src/server.ts",
             "packages/node/tests/fixtures/test-only-tenant-roots.ts",
             "packages/prompt-store/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/node/tests/evaluations.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "a74a29749f1ab5a98214bb5780c279ddd32762fb472dd4faa8e4f46342f752bf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "JsonlEventStore"
+                },
+                {
+                  "name": "StoredEvent",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "hashAttestation"
+                },
+                {
+                  "name": "MerkleTree"
+                },
+                {
+                  "name": "MerkleProof",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/proof",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/agent-identity/src/index.ts",
             "packages/model-registry/src/index.ts",
@@ -2072,6 +4348,28 @@
             "packages/node/src/server.ts",
             "packages/node/tests/fixtures/test-only-tenant-roots.ts",
             "packages/prompt-store/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/node/tests/event-proof.test.ts",
           "testFramework": "vitest"
@@ -2082,13 +4380,70 @@
         },
         {
           "hash": "481f06666f1c8e08b5600d801f7ff2ebf2dc6d243d3ded7457dccd8c8c4e314c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "TenantRootKeyEntry",
+                  "type": true
+                },
+                {
+                  "name": "TenantRootsConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/node/tests/fixtures/test-only-tenant-roots.ts"
         },
         {
           "hash": "40fa01e4e1b285122b98e63981f08c4fe59560fcea53fe1175d137b61bbb3b56",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/make-tenant-root.test.ts",
           "spawns": [
             "scripts/make-tenant-root.mjs"
@@ -2097,6 +4452,57 @@
         },
         {
           "hash": "a26f4e4fa4850a15dbfcab749962627ec83df3b3b854ba18e5a187953d2b904d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "IdentityRegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/node/src/middleware/auth.ts",
             "packages/node/src/middleware/rate-limit.ts",
@@ -2107,11 +4513,80 @@
             "packages/node/src/middleware/auth.ts",
             "packages/node/src/middleware/rate-limit.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/middleware.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "7271cb859fb1d5ac1b015863befa9b02b9faf458354fec65182c2458eebee5e3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/node/src/server.ts",
             "packages/node/src/routes/registry.ts",
@@ -2134,11 +4609,124 @@
             "packages/node/tests/fixtures/test-only-tenant-roots.ts",
             "packages/prompt-store/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/server.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "78b65772c35e93810f75c2f13e03bd892ddc2c147bc7b458645ace147bc2b858",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                },
+                {
+                  "name": "IdentityState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/agent-identity/src/index.ts",
@@ -2169,6 +4757,28 @@
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/signed-requests.test.ts",
           "spawns": [
             "packages/node/src/index.ts"
@@ -2177,6 +4787,111 @@
         },
         {
           "hash": "6662472ff1eb00a0ee17d35e68b830970eb64ebf09e20061a0490ac0d0370a03",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "getEvaluations"
+                },
+                {
+                  "name": "recordEvaluation"
+                },
+                {
+                  "name": "registerModel"
+                },
+                {
+                  "name": "registerVersion"
+                },
+                {
+                  "name": "transitionVersion"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "createStore"
+                },
+                {
+                  "name": "logOutput"
+                },
+                {
+                  "name": "logPrompt"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 17,
+              "names": [
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "Evaluation",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                },
+                {
+                  "name": "Prompt",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/model-registry/src/index.ts",
             "packages/prompt-store/src/index.ts",
@@ -2191,13 +4906,66 @@
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/snapshot.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "68378be305359854c894832519d520a9f18743df29595050fdac0b6b07ba87b8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "afterAll"
+                },
+                {
+                  "name": "beforeAll"
+                },
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/node/src/startup-errors.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/node/tests/startup-errors.test.ts",
           "spawns": [
@@ -2207,6 +4975,117 @@
         },
         {
           "hash": "bee88f2b59ad664d8d13dc47a3c36153f96f6cc8540e4daba1384ec5008a9ee0",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "recordEvaluation"
+                },
+                {
+                  "name": "registerModel"
+                },
+                {
+                  "name": "registerVersion"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                },
+                {
+                  "name": "requestGrant"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "createStore"
+                },
+                {
+                  "name": "logPrompt"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "Agent",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityGrant",
+                  "type": true
+                },
+                {
+                  "name": "Evaluation",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                },
+                {
+                  "name": "Prompt",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/node/src/server.ts",
             "packages/model-registry/src/index.ts",
@@ -2227,6 +5106,28 @@
             "packages/prompt-store/src/index.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/tests/tenant-scoping.test.ts",
           "testFramework": "vitest"
         },
@@ -2236,6 +5137,26 @@
         },
         {
           "hash": "b09d93275100976d2f7a9f4953ba4afcbe9126129091b01efa335c953b9d2398",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/node/vitest.config.ts"
         }
       ],
@@ -2303,6 +5224,41 @@
             }
           ],
           "hash": "ab3a7287d3d9b88158a5c4e1e56118dfedcd6d91aa74a952776328c7590baf80",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "Capability",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityKind",
+                  "type": true
+                },
+                {
+                  "name": "Policy",
+                  "type": true
+                },
+                {
+                  "name": "PolicyCondition",
+                  "type": true
+                },
+                {
+                  "name": "PolicyRule",
+                  "type": true
+                },
+                {
+                  "name": "PolicyTarget",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/policy/src/types.ts"
@@ -2310,6 +5266,12 @@
           "importsFiles": [
             "packages/policy/src/types.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/policy/src/evaluator.ts"
         },
@@ -2324,16 +5286,92 @@
         },
         {
           "hash": "74dbb2a867ea940d84c82d16286a554ed843919b28d7e6a910aff4737d4bec00",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "PolicyAction",
+                  "type": true
+                },
+                {
+                  "name": "PolicyRuleType",
+                  "type": true
+                },
+                {
+                  "name": "TenantId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 38,
+              "names": [
+                {
+                  "name": "*",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/policy/src/types.ts"
         },
         {
           "hash": "0e52be5ddf00e8aab604ceaa646f12ac3783d8b87b415352f3d1654241b6e146",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/policy/src/evaluator.ts",
             "packages/policy/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/policy/tests/evaluator.test.ts",
           "testFramework": "vitest"
@@ -2344,6 +5382,26 @@
         },
         {
           "hash": "d8caa0b977b7e062cb6892a6766828f2a547aa81a5f9a3c964fe92546e03a429",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/policy/vitest.config.ts"
         }
       ],
@@ -2392,6 +5450,42 @@
             }
           ],
           "hash": "614b4d54835722c1ee5aba7fe07c9ecdf56d42cb44673d037bc723ae79cf5db9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "Prompt",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/types/src/index.ts",
             "packages/prompt-store/src/store.ts"
@@ -2399,6 +5493,16 @@
           "importsFiles": [
             "packages/prompt-store/src/store.ts",
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            }
           ],
           "path": "packages/prompt-store/src/attestation.ts"
         },
@@ -2442,13 +5546,87 @@
             "logPrompt"
           ],
           "hash": "907a1791e9e64460c1d3fa7cc4cd88d087bf88dc32ca15d22ae55ad0cd40fda6",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                },
+                {
+                  "name": "Prompt",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importsFiles": [
             "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            }
           ],
           "path": "packages/prompt-store/src/store.ts"
         },
         {
           "hash": "d9dfc53228f59cf076a6fc54938b0f7c89adec7bc5899a2cb85d594c97ea0834",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Prompt",
+                  "type": true
+                },
+                {
+                  "name": "Output",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
           "importOrder": [
             "packages/prompt-store/src/store.ts",
             "packages/prompt-store/src/attestation.ts",
@@ -2459,21 +5637,83 @@
             "packages/prompt-store/src/store.ts",
             "packages/types/src/index.ts"
           ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/prompt-store/tests/attestation.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "e4e11f5f2f48720756b645b300b4a57cd22d9ad3ef278e5c2a8776a963071454",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/prompt-store/src/crypto.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/prompt-store/tests/crypto.test.ts",
           "testFramework": "vitest"
         },
         {
           "hash": "9e2834c724061fef0da5cd9304443f73f1a26e1e5be2377337a251d17a50c20b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/prompt-store/src/store.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/prompt-store/tests/store.test.ts",
           "testFramework": "vitest"
@@ -2484,6 +5724,26 @@
         },
         {
           "hash": "8c33ca1451776fbd01505ade38ced1da215fe2cbfd1275782d84e426941bfa74",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/prompt-store/vitest.config.ts"
         }
       ],
@@ -2549,15 +5809,95 @@
             "verifyRelease"
           ],
           "hash": "4889396e814a34835c16495cfdadf913f1389f76db0cb4bdd299725ff0502e7a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "computeVerifyResult"
+                },
+                {
+                  "name": "verifyAll"
+                },
+                {
+                  "name": "exitCodeForStatus"
+                },
+                {
+                  "name": "verifyAnchorTx"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/repomesh",
+              "specifier": "@mcptoolshop/repomesh",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/repomesh-bridge/src/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/repomesh-bridge/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/repomesh"
+            }
           ],
           "path": "packages/repomesh-bridge/src/verify.ts"
         },
         {
           "hash": "fec05fcd41ecbe56bd4e61b96a5e7def779c067ce804d7be23941cc16e026810",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "computeVerifyResult"
+                },
+                {
+                  "name": "verifyAll"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/repomesh",
+              "specifier": "@mcptoolshop/repomesh",
+              "typeOnly": false
+            }
+          ],
           "importsFiles": [
             "packages/repomesh-bridge/src/verify.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/repomesh-bridge/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/repomesh"
+            },
+            {
+              "manifest": "packages/repomesh-bridge/package.json",
+              "purl": "pkg:npm/vitest"
+            }
           ],
           "path": "packages/repomesh-bridge/tests/verify.test.ts",
           "testFramework": "vitest"
@@ -2568,6 +5908,26 @@
         },
         {
           "hash": "4f38866d5e76aa2e29c2567b72b65a55a291103b0535ce47b254593516eab0d8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/repomesh-bridge/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
           "path": "packages/repomesh-bridge/vitest.config.ts"
         }
       ],
@@ -2681,11 +6041,11 @@
           "path": "package.json"
         },
         {
-          "hash": "753faa4f01bec1747964beae9b7506da46c050be3073f40be819cbd3f653e216",
+          "hash": "73028b3eee466553f88c716a22ea62a55fa728bd62469deedbcac444c31bf59e",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "18abfc850a1129c9254d47f994dd5d72525ba56054bc23375cb012ee2d3995ca",
+          "hash": "47e31bec74ee07e2ebe5d545cea1a09af74ec29fccac499da69f9e2d8db0059a",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -2713,6 +6073,141 @@
       "files": [
         {
           "hash": "cd1b0c27332c2bae1a03bd05ccf51beb2bfe153b7c2700d417546268306720be",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "civilityKernel"
+                },
+                {
+                  "name": "policy"
+                },
+                {
+                  "name": "modelRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "TenantId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "evaluatePolicy"
+                },
+                {
+                  "name": "PolicyResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/policy",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "RegistryState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "createStore"
+                },
+                {
+                  "name": "PromptStoreState",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/prompt-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "verifyRelease"
+                },
+                {
+                  "name": "RepomeshResult",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/repomesh-bridge",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "computeDecisionDigests"
+                },
+                {
+                  "name": "createKernel"
+                },
+                {
+                  "name": "DecisionTrace",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/cognate",
+              "specifier": "@mcptoolshop/cognate/civility-kernel",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": null,
+              "member": true,
+              "purl": "pkg:npm/%40mcptoolshop/cognate"
+            }
+          ],
           "path": "scripts/bundle-types-fixture/consumer.ts"
         },
         {
@@ -2803,6 +6298,58 @@
       "files": [
         {
           "hash": "575dab9521cadb0df71c652f64e117c22aaa04a5b6ac02a19c0453f00e944080",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/astro",
+              "specifier": "astro/config",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40tailwindcss/vite",
+              "specifier": "@tailwindcss/vite",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40tailwindcss/vite"
+            },
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/astro"
+            }
+          ],
           "path": "site/astro.config.mjs"
         },
         {
@@ -2824,6 +6371,38 @@
         {
           "constantOnly": true,
           "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "docsLoader"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/loaders",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "docsSchema"
+                }
+              ],
+              "purl": "pkg:npm/%40astrojs/starlight",
+              "specifier": "@astrojs/starlight/schema",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40astrojs/starlight"
+            }
+          ],
           "path": "site/src/content.config.ts"
         },
         {
@@ -2856,6 +6435,92 @@
         },
         {
           "hash": "4fb84a646c4d833c33f4058e1ed1775849e855c65e5adb7e45d2a633674bd603",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/BaseLayout.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Hero.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/Section.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/FeatureGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 7,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/DataTable.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 8,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/CodeCardGrid.astro",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme/components/ApiList.astro",
+              "typeOnly": false
+            }
+          ],
           "importOrder": [
             "site/src/styles/global.css",
             "site/src/site-config.ts"
@@ -2864,11 +6529,38 @@
             "site/src/site-config.ts",
             "site/src/styles/global.css"
           ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/pages/index.astro"
         },
         {
           "constantOnly": true,
           "hash": "c9564e79e55afb6b4f502cf78022ed92967cabfa284ffb8cb09bb41b5d123957",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "SiteConfig",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/site-theme",
+              "specifier": "@mcptoolshop/site-theme",
+              "typeOnly": true
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "site/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/site-theme"
+            }
+          ],
           "path": "site/src/site-config.ts"
         },
         {
@@ -3581,6 +7273,15 @@
         },
         {
           "event": "workflow_dispatch"
+        }
+      ],
+      "unresolvedChecks": [
+        {
+          "job": "build-and-test",
+          "lock": "pnpm-lock.yaml",
+          "rule": "D2",
+          "step": "4",
+          "why": "pnpm install may add a missing binding at install time; only pnpm install --frozen-lockfile installs the lock as written"
         }
       ],
       "untrackedLandings": [
@@ -4964,9 +8665,9 @@
       "to": "node"
     }
   ],
-  "engine": "1.26.0",
+  "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "90d8b208dbd6849976784fb0352133ca14777653",
+    "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
     "tracked": 206
   },
   "landings": [
@@ -5289,7 +8990,861 @@
       "writers": []
     }
   ],
+  "manifests": [
+    {
+      "name": "cognate",
+      "path": "package.json",
+      "private": true,
+      "role": "root",
+      "roleFrom": "the root manifest",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@cognate/agent-identity",
+      "path": "packages/agent-identity/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.2.0"
+    },
+    {
+      "name": "@cognate/civility-kernel",
+      "path": "packages/civility-kernel/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@mcptoolshop/cognate",
+      "path": "packages/cognate/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.1.0"
+    },
+    {
+      "name": "@cognate/model-registry",
+      "path": "packages/model-registry/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.0.0"
+    },
+    {
+      "name": "@cognate/node",
+      "path": "packages/node/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.2.0"
+    },
+    {
+      "name": "@cognate/policy",
+      "path": "packages/policy/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.2.0"
+    },
+    {
+      "name": "@cognate/prompt-store",
+      "path": "packages/prompt-store/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.2.0"
+    },
+    {
+      "name": "@cognate/repomesh-bridge",
+      "path": "packages/repomesh-bridge/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "0.2.0"
+    },
+    {
+      "name": "@cognate/types",
+      "path": "packages/types/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.0.0"
+    },
+    {
+      "name": "cognate-types-consumer",
+      "path": "scripts/bundle-types-fixture/package.json",
+      "private": true,
+      "role": "other",
+      "roleFrom": "no workspace lists it and no install step Atlas reads runs in its directory"
+    },
+    {
+      "name": "site",
+      "path": "site/package.json",
+      "private": true,
+      "role": "installed",
+      "roleFrom": "door Deploy site to GitHub Pages, job build, step Install site dependencies: npm ci in site",
+      "version": "0.0.1"
+    }
+  ],
   "overlaps": [],
+  "packageDependencies": [
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@mcptoolshop/attestia",
+      "purl": "pkg:npm/%40mcptoolshop/attestia",
+      "range": "^2.1.3",
+      "version": "2.1.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.4.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
+      "name": "vite",
+      "purl": "pkg:npm/vite",
+      "range": "^8.3.5",
+      "version": "8.3.5",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/agent-identity/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/agent-identity/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/agent-identity/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/agent-identity/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/agent-identity/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "json-canonicalize",
+      "purl": "pkg:npm/json-canonicalize",
+      "range": "^2.0.0",
+      "version": "2.0.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "^4.3.6",
+      "version": "4.6.7",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "@cognate/model-registry",
+      "purl": "pkg:npm/%40cognate/model-registry",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "@mcptoolshop/attestia",
+      "purl": "pkg:npm/%40mcptoolshop/attestia",
+      "range": "^2.1.3",
+      "version": "2.1.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "@mcptoolshop/repomesh",
+      "purl": "pkg:npm/%40mcptoolshop/repomesh",
+      "range": "^2.3.1",
+      "version": "2.3.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "zod",
+      "purl": "pkg:npm/zod",
+      "range": "^4.3.6",
+      "version": "4.6.7",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/agent-identity",
+      "purl": "pkg:npm/%40cognate/agent-identity",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/civility-kernel",
+      "purl": "pkg:npm/%40cognate/civility-kernel",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/model-registry",
+      "purl": "pkg:npm/%40cognate/model-registry",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/policy",
+      "purl": "pkg:npm/%40cognate/policy",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/prompt-store",
+      "purl": "pkg:npm/%40cognate/prompt-store",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/repomesh-bridge",
+      "purl": "pkg:npm/%40cognate/repomesh-bridge",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/cognate/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "tsup",
+      "purl": "pkg:npm/tsup",
+      "range": "^8.3.5",
+      "version": "8.5.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.4.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/cognate/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/model-registry/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
+      "name": "@mcptoolshop/attestia",
+      "purl": "pkg:npm/%40mcptoolshop/attestia",
+      "range": "^2.1.3",
+      "version": "2.1.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/agent-identity",
+      "purl": "pkg:npm/%40cognate/agent-identity",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/model-registry",
+      "purl": "pkg:npm/%40cognate/model-registry",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/policy",
+      "purl": "pkg:npm/%40cognate/policy",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/prompt-store",
+      "purl": "pkg:npm/%40cognate/prompt-store",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/repomesh-bridge",
+      "purl": "pkg:npm/%40cognate/repomesh-bridge",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "@mcptoolshop/attestia",
+      "purl": "pkg:npm/%40mcptoolshop/attestia",
+      "range": "^2.1.3",
+      "version": "2.1.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "json-canonicalize",
+      "purl": "pkg:npm/json-canonicalize",
+      "range": "^2.0.0",
+      "version": "2.0.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "workspace",
+      "manifest": "packages/node/package.json",
+      "name": "@cognate/civility-kernel",
+      "purl": "pkg:npm/%40cognate/civility-kernel",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.4.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/policy/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/policy/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/policy/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/policy/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/policy/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "@mcptoolshop/attestia",
+      "purl": "pkg:npm/%40mcptoolshop/attestia",
+      "range": "^2.1.3",
+      "version": "2.1.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "workspace",
+      "manifest": "packages/repomesh-bridge/package.json",
+      "name": "@cognate/types",
+      "purl": "pkg:npm/%40cognate/types",
+      "range": "workspace:*",
+      "unknown": "a workspace dependency moves with the tree",
+      "version": null
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/repomesh-bridge/package.json",
+      "name": "@mcptoolshop/repomesh",
+      "purl": "pkg:npm/%40mcptoolshop/repomesh",
+      "range": "^2.3.1",
+      "version": "2.3.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/repomesh-bridge/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^22.0.0",
+      "version": "22.20.4",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/repomesh-bridge/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.4.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/repomesh-bridge/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "packages/types/package.json",
+      "name": "json-canonicalize",
+      "purl": "pkg:npm/json-canonicalize",
+      "range": "^2.0.0",
+      "version": "2.0.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/types/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/types/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^5.3.0",
+      "version": "5.9.3",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/types/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^4.1.12",
+      "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@astrojs/starlight",
+      "purl": "pkg:npm/%40astrojs/starlight",
+      "range": "^0.42.0",
+      "version": "0.42.4",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@mcptoolshop/site-theme",
+      "purl": "pkg:npm/%40mcptoolshop/site-theme",
+      "range": "^2.2.0",
+      "version": "2.2.0",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "@tailwindcss/vite",
+      "purl": "pkg:npm/%40tailwindcss/vite",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "astro",
+      "purl": "pkg:npm/astro",
+      "range": "^7.3.1",
+      "version": "7.3.5",
+      "versionFrom": "site/package-lock.json"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
+      "manifest": "site/package.json",
+      "name": "tailwindcss",
+      "purl": "pkg:npm/tailwindcss",
+      "range": "^4.2.0",
+      "version": "4.3.3",
+      "versionFrom": "site/package-lock.json"
+    }
+  ],
+  "packageFacts": 1,
+  "packagesPublished": [
+    {
+      "doors": [
+        "Release"
+      ],
+      "how": "named by the publish",
+      "manifest": "packages/cognate/package.json",
+      "name": "@mcptoolshop/cognate",
+      "purl": "pkg:npm/%40mcptoolshop/cognate",
+      "repository": "https://github.com/mcp-tool-shop-org/cognate",
+      "version": "1.1.0"
+    }
+  ],
   "submodules": [],
   "symlinks": [],
   "testFiles": 44,
@@ -5334,6 +9889,50 @@
         }
       ],
       "hash": "604e727fc57f2b0584219cf2f3ca370a1551632a29ab6fe9be136f73888d44ec",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 10,
+          "names": [
+            {
+              "name": "canonicalize"
+            }
+          ],
+          "purl": "pkg:npm/json-canonicalize",
+          "specifier": "json-canonicalize",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 11,
+          "names": [
+            {
+              "name": "HashId",
+              "type": true
+            }
+          ],
+          "purl": "pkg:npm/%40cognate/types",
+          "specifier": "@cognate/types",
+          "typeOnly": true
+        },
+        {
+          "form": "import",
+          "line": 12,
+          "names": [
+            {
+              "name": "DomainEvent",
+              "type": true
+            },
+            {
+              "name": "EventStore",
+              "type": true
+            }
+          ],
+          "purl": "pkg:npm/%40mcptoolshop/attestia",
+          "specifier": "@mcptoolshop/attestia/event-store",
+          "typeOnly": true
+        }
+      ],
       "importOrder": [
         "packages/types/src/index.ts",
         "packages/civility-kernel/src/policy/types.ts"
@@ -5341,6 +9940,20 @@
       "importsFiles": [
         "packages/civility-kernel/src/policy/types.ts",
         "packages/types/src/index.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/%40cognate/types"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/%40mcptoolshop/attestia"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/json-canonicalize"
+        }
       ],
       "path": "packages/civility-kernel/src/attestation.ts"
     },
@@ -5435,8 +10048,28 @@
         "registerDefaultConstraints"
       ],
       "hash": "2e7fff9f604020cc23e603556bf6efbe245fdd3ae7fafe6f8777d516d466604b",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 2,
+          "names": [
+            {
+              "name": "z"
+            }
+          ],
+          "purl": "pkg:npm/zod",
+          "specifier": "zod",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/zod"
+        }
       ],
       "path": "packages/civility-kernel/src/policy/constraints.ts"
     },
@@ -5447,8 +10080,28 @@
         "matchesContext"
       ],
       "hash": "c148869fdaa4831c318bf753b9db6709a1b4df9f729b8d14cb6156f39de8478e",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "canonicalize"
+            }
+          ],
+          "purl": "pkg:npm/json-canonicalize",
+          "specifier": "json-canonicalize",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/json-canonicalize"
+        }
       ],
       "path": "packages/civility-kernel/src/policy/context.ts"
     },
@@ -5587,8 +10240,28 @@
         }
       ],
       "hash": "fddada12ba4cf547cff7c725532689b5ebdbeaf6f05385fee21ae0a0432379c8",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "z"
+            }
+          ],
+          "purl": "pkg:npm/zod",
+          "specifier": "zod",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/zod"
+        }
       ],
       "path": "packages/civility-kernel/src/policy/persistence.ts"
     },
@@ -5608,6 +10281,26 @@
     },
     {
       "hash": "1f56a287509f741c8641cb4f732fc9518940bc9f0643b745a0b62d6b40c5d54c",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
@@ -5620,11 +10313,104 @@
         "packages/civility-kernel/src/policy/scoring.ts",
         "packages/civility-kernel/src/policy/types.ts"
       ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
+      ],
       "path": "packages/civility-kernel/tests/async-decision.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "80be793c79bb6b9974bb6ca62abb0a05c54d87f3c415f8e124009cd8e7edf835",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 2,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 3,
+          "names": [
+            {
+              "name": "canonicalize"
+            }
+          ],
+          "purl": "pkg:npm/json-canonicalize",
+          "specifier": "json-canonicalize",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 4,
+          "names": [
+            {
+              "name": "InMemoryEventStore"
+            }
+          ],
+          "purl": "pkg:npm/%40mcptoolshop/attestia",
+          "specifier": "@mcptoolshop/attestia/event-store",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 5,
+          "names": [
+            {
+              "name": "createRegistry"
+            },
+            {
+              "name": "preRegisterRun"
+            },
+            {
+              "name": "getRunPreRegistration"
+            }
+          ],
+          "purl": "pkg:npm/%40cognate/model-registry",
+          "specifier": "@cognate/model-registry",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 6,
+          "names": [
+            {
+              "name": "ActorId",
+              "type": true
+            },
+            {
+              "name": "HashId",
+              "type": true
+            },
+            {
+              "name": "TenantId",
+              "type": true
+            },
+            {
+              "name": "Timestamp",
+              "type": true
+            }
+          ],
+          "purl": "pkg:npm/%40cognate/types",
+          "specifier": "@cognate/types",
+          "typeOnly": true
+        }
+      ],
       "importOrder": [
         "packages/model-registry/src/index.ts",
         "packages/types/src/index.ts",
@@ -5645,29 +10431,135 @@
         "packages/model-registry/src/index.ts",
         "packages/types/src/index.ts"
       ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/%40cognate/model-registry"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/%40cognate/types"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/%40mcptoolshop/attestia"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/json-canonicalize"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
+      ],
       "path": "packages/civility-kernel/tests/attestation.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "3c605926b33d6c174245df07cb41565fc42097aeb1e589d5dfe0d5eef84eb1ea",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/builder.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/builder.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "4993b4ddac7d7308bd4f99b68d423a91ede0038b66573d1f9f360ea47d6dbc93",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/canonicalize.ts",
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/canonicalize.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "fcb6472a5508c77f371a9bb1d58a00d8fc8cdca070cdda937c5436ea42e16947",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 3,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        },
+        {
+          "form": "import",
+          "line": 4,
+          "names": [
+            {
+              "name": "canonicalize"
+            }
+          ],
+          "purl": "pkg:npm/json-canonicalize",
+          "specifier": "json-canonicalize",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
@@ -5683,29 +10575,127 @@
         "packages/civility-kernel/src/policy/kernel.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/json-canonicalize"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/cognate-fixes.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "ec00d9caa45550b4a496c40d78a86d3a2f7d8a70789c5c8e3bd58ca89725fff3",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        },
+        {
+          "form": "dynamic",
+          "line": 50,
+          "names": [
+            {
+              "name": "z"
+            }
+          ],
+          "purl": "pkg:npm/zod",
+          "specifier": "zod",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/index.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        },
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/zod"
+        }
       ],
       "path": "packages/civility-kernel/tests/constraint-param-validation.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "8c5c3ce03638abb1eef014f423d3b1207582ce05640ce59357783af80c64051f",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/context.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/context.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "d44da7f513fa17530aff6e9f9353d2ca49238ab1971d3f007f134d640e276129",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
@@ -5717,21 +10707,73 @@
         "packages/civility-kernel/src/policy/decision.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/decision.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "c85d22f6b76ea8d2436e3c8d1e23432c333697e3f4eb60cbe66eea67361079cf",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/diff.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/diff.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "22b3f92f54c4efc665c2707f7e1653fe03fdb60e0eca9863f2db960e7a045608",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/explain.ts",
         "packages/civility-kernel/src/policy/constraints.ts",
@@ -5741,21 +10783,73 @@
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/explain.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/explain.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "1cc1a8a7d04e13f705012a3441c6f2dfcf6945184d8a7d8ba154c3137f7aed08",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/features.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/features.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "dc1347a34f9f3c0a277842ab17034d29c7ff4922a578c89fa6296d27d2651e63",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/constraints.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
@@ -5767,12 +10861,38 @@
         "packages/civility-kernel/src/policy/decision.ts",
         "packages/civility-kernel/src/policy/scoring.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/hooks.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "6680947d64792b27ca13999d4a1e4444cd13fb844557396ede5fb4a928273da7",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/kernel.ts",
         "packages/civility-kernel/src/policy/builder.ts",
@@ -5782,21 +10902,73 @@
         "packages/civility-kernel/src/policy/builder.ts",
         "packages/civility-kernel/src/policy/kernel.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/kernel.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "569373ed3c76d8f2b747f607430641916427e6d620308372572aba62821f04a1",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/learning.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/learning.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "6d892e810e71f40450454bdcb02f81b6431b9dee51ffeaf39a4caf9340128fdb",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importOrder": [
         "packages/civility-kernel/src/policy/lint.ts",
         "packages/civility-kernel/src/policy/constraints.ts",
@@ -5809,38 +10981,148 @@
         "packages/civility-kernel/src/policy/scoring.ts",
         "packages/civility-kernel/src/policy/types.ts"
       ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
+      ],
       "path": "packages/civility-kernel/tests/lint.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "abcdb79495a3829fbc224771243390de2dc887ede79d5142730c6d905fb721d2",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/mcp-adapter.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/mcp-adapter.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "f00248a86de7431dec4cf9becd965d575010ca7d726034312d143a9f9c34bc47",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/index.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/parameterized-constraints.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "699cce95362b84e26f904ea25ceda75eebcdf93a774c0303275219abf37b8cb1",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/policy/persistence.ts",
         "packages/civility-kernel/src/policy/types.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/persistence.test.ts",
       "testFramework": "vitest"
     },
     {
       "hash": "7548a4ee60bd081c5cb90f40379551d33dd38f0be8e47dacd38ebc44d9a6da23",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "describe"
+            },
+            {
+              "name": "it"
+            },
+            {
+              "name": "expect"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest",
+          "typeOnly": false
+        }
+      ],
       "importsFiles": [
         "packages/civility-kernel/src/index.ts"
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
       ],
       "path": "packages/civility-kernel/tests/public-api.test.ts",
       "testFramework": "vitest"
@@ -5851,6 +11133,26 @@
     },
     {
       "hash": "06f506e3851bece815c796675180dd641e3c3f180914883b0dc566c72986f5fb",
+      "importNames": [
+        {
+          "form": "import",
+          "line": 1,
+          "names": [
+            {
+              "name": "defineConfig"
+            }
+          ],
+          "purl": "pkg:npm/vitest",
+          "specifier": "vitest/config",
+          "typeOnly": false
+        }
+      ],
+      "packages": [
+        {
+          "manifest": "packages/civility-kernel/package.json",
+          "purl": "pkg:npm/vitest"
+        }
+      ],
       "path": "packages/civility-kernel/vitest.config.ts"
     }
   ],
