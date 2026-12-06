@@ -7,3 +7,7 @@ overrides:
   # unbounded automatic pong responses. Vulnerable >=8.0.0 <8.23.0.
   # Pin to nearest safe non-major release on the 8.x line.
   "ws@>=8.0.0 <8.23.0": "8.23.1"
+  # GHSA-g7r4-m6w7-qqqr: esbuild dev server allows arbitrary file read on
+  # Windows (dev-only, reached via vite). Vulnerable >=0.27.3 <0.28.1.
+  # Pin to the latest safe release on the 0.28.x line.
+  "esbuild@>=0.27.3 <0.28.1": "0.28.2"
