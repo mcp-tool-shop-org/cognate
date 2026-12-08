@@ -11,6 +11,7 @@
       "doors": 3,
       "importedBy": [
         "agent-identity",
+        "civility-kernel",
         "cognate",
         "model-registry",
         "node",
@@ -28,10 +29,12 @@
         "cognate",
         "node"
       ],
-      "importedByTests": [],
+      "importedByTests": [
+        "civility-kernel"
+      ],
       "kind": "part",
-      "name": "agent-identity",
-      "partLabel": "agent-identity"
+      "name": "model-registry",
+      "partLabel": "model-registry"
     },
     {
       "doors": 3,
@@ -41,8 +44,8 @@
       ],
       "importedByTests": [],
       "kind": "part",
-      "name": "model-registry",
-      "partLabel": "model-registry"
+      "name": "agent-identity",
+      "partLabel": "agent-identity"
     },
     {
       "doors": 3,
@@ -80,54 +83,269 @@
     {
       "doors": 3,
       "importedBy": [
+        "cognate"
+      ],
+      "importedByTests": [
+        "node"
+      ],
+      "kind": "part",
+      "name": "civility-kernel",
+      "partLabel": "civility-kernel"
+    },
+    {
+      "doors": 3,
+      "importedBy": [
         "scripts"
       ],
       "importedByTests": [],
       "kind": "part",
       "name": "node",
       "partLabel": "node"
-    },
-    {
-      "doors": 3,
-      "importedBy": [],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "cognate",
-      "partLabel": "cognate"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
-      "assigned": 0,
-      "changed": 3,
+      "added": 8,
+      "assigned": 41,
+      "changed": 17,
       "moved": 0,
-      "parts": 2,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "import-added",
+        "sentence": "civility-kernel now imports model-registry.",
+        "subjects": [
+          "civility-kernel",
+          "model-registry"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "civility-kernel now imports types.",
+        "subjects": [
+          "civility-kernel",
+          "types"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "cognate now imports civility-kernel.",
+        "subjects": [
+          "cognate",
+          "civility-kernel"
+        ]
+      },
+      {
+        "kind": "import-added",
+        "sentence": "And 1 more new import between parts.",
+        "subjects": []
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs packages/node/tests/signature.fuzz.test.ts.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/node/tests/signature.fuzz.test.ts"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also starts by hand.",
+        "subjects": [
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "Release now also runs packages/node/tests/signature.fuzz.test.ts and scripts/check-bundle-types.mjs.",
+        "subjects": [
+          ".github/workflows/release.yml",
+          "packages/node/tests/signature.fuzz.test.ts",
+          "scripts/check-bundle-types.mjs"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "And 1 more change to a door.",
+        "subjects": []
+      },
+      {
+        "kind": "landing",
+        "sentence": "CHANGELOG.md is now read by .github/workflows/release.yml.",
+        "subjects": [
+          "CHANGELOG.md",
+          ".github/workflows/release.yml"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": "civility-kernel is a new part, drawn from `packages/civility-kernel/**`.",
+        "subjects": [
+          "civility-kernel"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-11-11; 3 files changed content.",
+        "sentence": "8 files added, 41 given a part and 17 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "90d8b208dbd6849976784fb0352133ca14777653",
-      "generatedAt": "2026-11-11T22:13:17.031Z"
+      "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
+      "generatedAt": "2026-12-05T18:47:38.750Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
+  "commit": "36301198ce513085be214a590e0e5c20e785d907",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly TypeScript (119 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 5 doors; CI, Publish to GHCR and Release each reach 9 parts, and CI is followed because a pull request goes through it. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
+  "derived": "15 parts, mostly TypeScript (124 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
   "doors": [
+    {
+      "builds": [
+        "packages/cognate/src/agent-identity.ts",
+        "packages/cognate/src/civility-kernel.ts",
+        "packages/cognate/src/index.ts",
+        "packages/cognate/src/model-registry.ts",
+        "packages/cognate/src/policy.ts",
+        "packages/cognate/src/prompt-store.ts",
+        "packages/cognate/src/repomesh-bridge.ts",
+        "packages/cognate/src/types.ts",
+        "packages/agent-identity/src/",
+        "packages/civility-kernel/src/",
+        "packages/model-registry/src/",
+        "packages/node/src/",
+        "packages/policy/src/",
+        "packages/prompt-store/src/",
+        "packages/repomesh-bridge/src/",
+        "packages/types/src/"
+      ],
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/release.yml",
+      "id": ".github/workflows/release.yml",
+      "landings": [],
+      "name": "Release",
+      "packs": [
+        "package.json",
+        "packages/",
+        "packages/agent-identity/package.json",
+        "packages/civility-kernel/package.json",
+        "packages/cognate/package.json",
+        "packages/model-registry/package.json",
+        "packages/node/package.json",
+        "packages/policy/package.json",
+        "packages/prompt-store/package.json",
+        "packages/repomesh-bridge/package.json",
+        "packages/types/package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "tsconfig.json"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "agent-identity",
+          "depth": 0,
+          "files": 9
+        },
+        {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 39
+        },
+        {
+          "boundary": "cognate",
+          "depth": 0,
+          "files": 13
+        },
+        {
+          "boundary": "model-registry",
+          "depth": 0,
+          "files": 11
+        },
+        {
+          "boundary": "node",
+          "depth": 0,
+          "files": 33
+        },
+        {
+          "boundary": "policy",
+          "depth": 0,
+          "files": 7
+        },
+        {
+          "boundary": "prompt-store",
+          "depth": 0,
+          "files": 10
+        },
+        {
+          "boundary": "repomesh-bridge",
+          "depth": 0,
+          "files": 7
+        },
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 4
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "types",
+          "depth": 0,
+          "files": 2
+        }
+      ],
+      "runs": [
+        "packages/cognate/scripts/vendor-types.mjs",
+        "packages/node/src/index.ts",
+        "scripts/check-bundle-types.mjs",
+        "packages/agent-identity/tests/",
+        "packages/civility-kernel/tests/",
+        "packages/cognate/tests/",
+        "packages/model-registry/tests/",
+        "packages/node/tests/civility-kernel-proof.test.ts",
+        "packages/node/tests/deploy-gate.test.ts",
+        "packages/node/tests/evaluations.test.ts",
+        "packages/node/tests/event-proof.test.ts",
+        "packages/node/tests/make-tenant-root.test.ts",
+        "packages/node/tests/middleware.test.ts",
+        "packages/node/tests/server.test.ts",
+        "packages/node/tests/signature.fuzz.test.ts",
+        "packages/node/tests/signed-requests.test.ts",
+        "packages/node/tests/snapshot.test.ts",
+        "packages/node/tests/startup-errors.test.ts",
+        "packages/node/tests/tenant-scoping.test.ts",
+        "packages/policy/tests/",
+        "packages/prompt-store/tests/",
+        "packages/repomesh-bridge/tests/"
+      ],
+      "runsCount": 22,
+      "runsMore": 47,
+      "sends": [
+        "publishes @mcptoolshop/cognate to npm",
+        "creates a GitHub release",
+        "publishes a container image on a tag push"
+      ],
+      "stages": [],
+      "triggers": [
+        "when a tag matching `v*` is pushed",
+        "or by hand"
+      ],
+      "untracked": "packages/cognate/dist/, which is not tracked"
+    },
     {
       "builds": [
         "packages/cognate/src/agent-identity.ts",
@@ -162,6 +380,11 @@
           "files": 7
         },
         {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 37
+        },
+        {
           "boundary": "cognate",
           "depth": 0,
           "files": 10
@@ -169,22 +392,22 @@
         {
           "boundary": "model-registry",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "node",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "policy",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "prompt-store",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "repomesh-bridge",
@@ -217,6 +440,7 @@
         "packages/node/tests/make-tenant-root.test.ts",
         "packages/node/tests/middleware.test.ts",
         "packages/node/tests/server.test.ts",
+        "packages/node/tests/signature.fuzz.test.ts",
         "packages/node/tests/signed-requests.test.ts",
         "packages/node/tests/snapshot.test.ts",
         "packages/node/tests/startup-errors.test.ts",
@@ -225,8 +449,8 @@
         "packages/prompt-store/tests/",
         "packages/repomesh-bridge/tests/"
       ],
-      "runsCount": 21,
-      "runsMore": 42,
+      "runsCount": 22,
+      "runsMore": 47,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -278,6 +502,11 @@
           "files": 9
         },
         {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 39
+        },
+        {
           "boundary": "cognate",
           "depth": 0,
           "files": 13
@@ -285,22 +514,22 @@
         {
           "boundary": "model-registry",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "node",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "policy",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "prompt-store",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "repomesh-bridge",
@@ -332,130 +561,6 @@
         "on a `workflow_call` event",
         "or by hand"
       ]
-    },
-    {
-      "builds": [
-        "packages/cognate/src/agent-identity.ts",
-        "packages/cognate/src/civility-kernel.ts",
-        "packages/cognate/src/index.ts",
-        "packages/cognate/src/model-registry.ts",
-        "packages/cognate/src/policy.ts",
-        "packages/cognate/src/prompt-store.ts",
-        "packages/cognate/src/repomesh-bridge.ts",
-        "packages/cognate/src/types.ts",
-        "packages/agent-identity/src/",
-        "packages/civility-kernel/src/",
-        "packages/model-registry/src/",
-        "packages/node/src/",
-        "packages/policy/src/",
-        "packages/prompt-store/src/",
-        "packages/repomesh-bridge/src/",
-        "packages/types/src/"
-      ],
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "file": ".github/workflows/release.yml",
-      "id": ".github/workflows/release.yml",
-      "landings": [],
-      "name": "Release",
-      "packs": [
-        "package.json",
-        "packages/",
-        "packages/agent-identity/package.json",
-        "packages/civility-kernel/package.json",
-        "packages/cognate/package.json",
-        "packages/model-registry/package.json",
-        "packages/node/package.json",
-        "packages/policy/package.json",
-        "packages/prompt-store/package.json",
-        "packages/repomesh-bridge/package.json",
-        "packages/types/package.json",
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml",
-        "tsconfig.json"
-      ],
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "agent-identity",
-          "depth": 0,
-          "files": 9
-        },
-        {
-          "boundary": "cognate",
-          "depth": 0,
-          "files": 13
-        },
-        {
-          "boundary": "model-registry",
-          "depth": 0,
-          "files": 10
-        },
-        {
-          "boundary": "node",
-          "depth": 0,
-          "files": 32
-        },
-        {
-          "boundary": "policy",
-          "depth": 0,
-          "files": 6
-        },
-        {
-          "boundary": "prompt-store",
-          "depth": 0,
-          "files": 9
-        },
-        {
-          "boundary": "repomesh-bridge",
-          "depth": 0,
-          "files": 7
-        },
-        {
-          "boundary": "root",
-          "depth": 0,
-          "files": 4
-        },
-        {
-          "boundary": "types",
-          "depth": 0,
-          "files": 2
-        }
-      ],
-      "runs": [
-        "packages/cognate/scripts/vendor-types.mjs",
-        "packages/node/src/index.ts",
-        "packages/agent-identity/tests/",
-        "packages/civility-kernel/tests/",
-        "packages/cognate/tests/",
-        "packages/model-registry/tests/",
-        "packages/node/tests/civility-kernel-proof.test.ts",
-        "packages/node/tests/deploy-gate.test.ts",
-        "packages/node/tests/evaluations.test.ts",
-        "packages/node/tests/event-proof.test.ts",
-        "packages/node/tests/make-tenant-root.test.ts",
-        "packages/node/tests/middleware.test.ts",
-        "packages/node/tests/server.test.ts",
-        "packages/node/tests/signed-requests.test.ts",
-        "packages/node/tests/snapshot.test.ts",
-        "packages/node/tests/startup-errors.test.ts",
-        "packages/node/tests/tenant-scoping.test.ts",
-        "packages/policy/tests/",
-        "packages/prompt-store/tests/",
-        "packages/repomesh-bridge/tests/"
-      ],
-      "runsCount": 20,
-      "runsMore": 40,
-      "sends": [
-        "publishes @mcptoolshop/cognate to npm and a container image",
-        "creates a GitHub release"
-      ],
-      "stages": [],
-      "triggers": [
-        "when a tag matching `v*` is pushed"
-      ],
-      "untracked": "packages/cognate/dist/, which is not tracked"
     },
     {
       "checks": [],
@@ -492,6 +597,29 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": ".github/workflows/scorecard.yml",
+      "id": ".github/workflows/scorecard.yml",
+      "landings": [],
+      "name": "OpenSSF Scorecard",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [
+        "uploads a SARIF report to code scanning"
+      ],
+      "stages": [],
+      "triggers": [
+        "on a `branch_protection_rule` event",
+        "on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC",
+        "or by hand"
+      ]
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "packages/cognate/package.json",
       "id": "packages/cognate/package.json#@mcptoolshop/cognate",
       "kind": "package",
@@ -518,32 +646,12 @@
       "to": "types"
     },
     {
-      "from": "cognate",
-      "fromTests": false,
-      "to": "agent-identity"
-    },
-    {
-      "from": "cognate",
-      "fromTests": false,
+      "from": "civility-kernel",
+      "fromTests": true,
       "to": "model-registry"
     },
     {
-      "from": "cognate",
-      "fromTests": false,
-      "to": "policy"
-    },
-    {
-      "from": "cognate",
-      "fromTests": false,
-      "to": "prompt-store"
-    },
-    {
-      "from": "cognate",
-      "fromTests": false,
-      "to": "repomesh-bridge"
-    },
-    {
-      "from": "cognate",
+      "from": "civility-kernel",
       "fromTests": false,
       "to": "types"
     },
@@ -556,6 +664,11 @@
       "from": "node",
       "fromTests": false,
       "to": "agent-identity"
+    },
+    {
+      "from": "node",
+      "fromTests": true,
+      "to": "civility-kernel"
     },
     {
       "from": "node",
@@ -595,21 +708,21 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-05T18:47:38.750Z",
+  "generatedAt": "2026-12-08T06:35:45.592Z",
   "limits": [
     "8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.",
     "3 reads use paths built at run time and are not named here.",
     "3 writes go to places this repository does not track, so they are not listed as generated.",
-    "6 writes and 24 reads go to a path their caller passes, not to this repository.",
+    "6 writes and 26 reads go to a path their caller passes, not to this repository.",
     "3 reads go to the directory the command is run in, not to this repository.",
     "4 commands are built at run time and not followed.",
-    "41 files belong to no part: packages/civility-kernel/CHANGELOG.md, packages/civility-kernel/LICENSE, packages/civility-kernel/package.json and 38 more.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
-  "mainDoor": ".github/workflows/ci.yml",
+  "mainDoor": ".github/workflows/release.yml",
   "partLabels": {
     ".github": ".github",
     "agent-identity": "agent-identity",
+    "civility-kernel": "civility-kernel",
     "cognate": "cognate",
     "docs": "docs",
     "model-registry": "model-registry",
@@ -623,10 +736,51 @@
     "specs": "specs",
     "types": "types"
   },
-  "parts": 14,
+  "parts": 15,
   "readers": [],
   "repo": "mcp-tool-shop-org/cognate",
-  "sequences": [],
+  "sequences": [
+    {
+      "entry": "start",
+      "file": "packages/node/src/index.ts",
+      "inner": [],
+      "part": "node",
+      "partLabel": "node",
+      "phrase": "`start`",
+      "steps": [
+        {
+          "name": "openRuntime",
+          "part": "node",
+          "partLabel": "node",
+          "phrase": "`openRuntime`"
+        },
+        {
+          "name": "releaseConfigFromEnv",
+          "part": "node",
+          "partLabel": "node",
+          "phrase": "`releaseConfigFromEnv`"
+        },
+        {
+          "name": "signedRequestsConfigFromEnv",
+          "part": "node",
+          "partLabel": "node",
+          "phrase": "`signedRequestsConfigFromEnv`"
+        },
+        {
+          "name": "citationRuleFromEnv",
+          "part": "node",
+          "partLabel": "node",
+          "phrase": "`citationRuleFromEnv`"
+        },
+        {
+          "name": "createCognateServer",
+          "part": "node",
+          "partLabel": "node",
+          "phrase": "`createCognateServer`"
+        }
+      ]
+    }
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
@@ -636,19 +790,20 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 44,
+  "testFiles": 49,
   "testedBy": {
-    "agent-identity": 11,
+    "agent-identity": 12,
+    "civility-kernel": 24,
     "cognate": 1,
-    "model-registry": 14,
-    "node": 14,
-    "policy": 8,
-    "prompt-store": 13,
+    "model-registry": 15,
+    "node": 15,
+    "policy": 9,
+    "prompt-store": 14,
     "repomesh-bridge": 4,
     "scripts": 1,
-    "types": 20
+    "types": 23
   },
-  "testedCodeParts": 9,
+  "testedCodeParts": 10,
   "unnamedWrites": 0,
   "unread": [],
   "unreadFiles": 0,

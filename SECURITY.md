@@ -9,9 +9,27 @@
 
 ## Reporting a Vulnerability
 
-Please report security vulnerabilities to the maintainers via GitHub Issues with the label [security].
+**Please do not report security vulnerabilities through public GitHub issues.**
 
-We aim to respond within 48 hours and will coordinate disclosure responsibly.
+Report suspected vulnerabilities privately through one of the following channels:
+
+- **GitHub Private Vulnerability Reporting (preferred):** [https://github.com/mcp-tool-shop-org/cognate/security/advisories/new](https://github.com/mcp-tool-shop-org/cognate/security/advisories/new)
+- **Email:** [64996768+mcp-tool-shop@users.noreply.github.com](mailto:64996768+mcp-tool-shop@users.noreply.github.com)
+
+Please include:
+- Affected package(s) and version(s)
+- Description of the vulnerability and potential impact
+- Minimal reproduction steps or proof-of-concept
+
+### Coordinated Disclosure & Response Timeline
+
+| Stage | Target |
+| ----- | ------ |
+| Acknowledge report | Within 48 hours |
+| Triage & severity assessment | Within 7 days |
+| Release patched version & coordinated advisory | Within 30 days |
+
+We follow coordinated vulnerability disclosure and credit reporters (unless anonymity is requested) once a fix is published.
 
 ## Design Principles
 

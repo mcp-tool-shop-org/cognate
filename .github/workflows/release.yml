@@ -1,78 +1,131 @@
 name: Release
 
 # Publishes the bundled package @mcptoolshop/cognate (packages/cognate)
-# to npm via OIDC Trusted Publishing. The five @cognate/* packages stay
-# inside the repo and are inlined at build time.
+# to npm via OIDC Trusted Publishing and stages a DRAFT GitHub Immutable-Release-
+# safe GitHub Release with the packed tarball + Sigstore SLSA build provenance
+# bundle. The @cognate/* workspace packages stay inside the repo and are inlined
+# at build time.
 #
-# v0.1.0 is already a GitHub release of the libraries, before this package
-# existed. The first npm release after the 0.0.0 placeholder is v0.1.1+.
-# Bump packages/cognate/package.json, then git tag vX.Y.Z && git push origin vX.Y.Z.
-#
-# A v* tag push starts this workflow (workflow_dispatch is a manual fallback),
-# and the first publishing step checks the tag against packages/cognate/package.json.
-# The image job runs after the release job, so an image is built only from a tag
-# whose tests, npm publish and GitHub Release all succeeded.
+# Immutable-release flow (org-wide Immutable Releases = All repositories):
+#   1. Bump packages/cognate/package.json + CHANGELOG.md on main, then tag and
+#      push `vX.Y.Z` (or dispatch manually against an already-pushed `vX.Y.Z`).
+#   2. Strict typecheck, bundle-types check, full test + fuzz suite, and build
+#      run BEFORE any publish.
+#   3. Publish @mcptoolshop/cognate via npm OIDC Trusted Publishing (Node
+#      26.14.0 bundles npm >= 11.5 natively — no long-lived NPM_TOKEN and no
+#      unpinned runtime npm install).
+#   4. Pack the release tarball into dist-tarballs/*.tgz, generate SLSA build
+#      provenance via actions/attest-build-provenance, stage
+#      mcptoolshop-cognate-X.Y.Z.sigstore.json, extract [X.Y.Z] from
+#      CHANGELOG.md, and atomically create a DRAFT GitHub Release with all
+#      assets attached (`gh release create --draft`). Never uploads assets to an
+#      already-published release.
+#   5. The `image` job builds and pushes the GHCR container image only after the
+#      release job succeeds.
+#   6. Maintainer reviews the npm package + draft assets and seals the immutable
+#      release with `gh release edit vX.Y.Z --draft=false`.
 #
 # Compensators (irreversible actions, no skip allowed):
-#   | Action                | Undo                                               | Post-rollback state                 | Owner |
-#   |-----------------------|----------------------------------------------------|-------------------------------------|-------|
-#   | npm publish <version> | within 72 h `npm unpublish @mcptoolshop/cognate@<v>`; | version burned (cannot be reused);  | Mike  |
-#   |                       | after that `npm deprecate @mcptoolshop/cognate@<v>` | consumers pin to <prev>; ship <v+1> |       |
-#   | GitHub Release create | `gh release delete <tag> --cleanup-tag`            | release and tag removed             | Mike  |
-#   | GHCR image push       | `gh api -X DELETE orgs/mcp-tool-shop-org/packages/ | :<v>, :<v.minor>, :sha-<sha> removed; | Mike  |
-#   |                       |  container/cognate/versions/<id>`; move `latest`   | latest points at the previous tag   |       |
-#   |                       |  back by re-running docker.yml on the previous tag |                                     |       |
+#   | Action                | Undo                                               | Post-rollback state                   | Owner      |
+#   |-----------------------|----------------------------------------------------|---------------------------------------|------------|
+#   | npm publish <version> | within 72 h `npm unpublish @mcptoolshop/cognate@<v>`; | version burned (cannot be reused);    | Maintainer |
+#   |                       | after that `npm deprecate @mcptoolshop/cognate@<v>` | consumers pin to <prev>; ship <v+1>   |            |
+#   | Draft GitHub Release  | `gh release delete <tag> --cleanup-tag` (before    | draft release and tag removed         | Maintainer |
+#   |                       | sealing `--draft=false`)                           |                                       |            |
+#   | GHCR image push       | `gh api -X DELETE orgs/mcp-tool-shop-org/packages/ | :<v>, :<v.minor>, :sha-<sha> removed; | Maintainer |
+#   |                       |  container/cognate/versions/<id>`; move `latest`   | latest points at the previous tag     |            |
+#   |                       |  back by re-running docker.yml on the previous tag |                                       |            |
 
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g. v1.1.1) — must already be pushed"
+        required: true
+        type: string
 
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
-    name: Publish @mcptoolshop/cognate to npm + GitHub Release
+    name: Publish @mcptoolshop/cognate to npm + Draft GitHub Release
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write      # create draft GitHub Release with tarball + Sigstore bundle
+      id-token: write      # OIDC: npm trusted publishing + Sigstore provenance
+      attestations: write  # GitHub SLSA attest-build-provenance on packed tarball
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ inputs.tag || github.ref }}
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Node 26.14.0 bundles npm >= 11.5 natively for OIDC Trusted Publishing,
+      # eliminating any unpinned runtime npm install. Disable package manager
+      # cache so a poisoned cache cannot touch the OIDC publish job.
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "22"
+          node-version: "26.14.0"
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
 
-      - name: Install pnpm
-        run: npm install -g pnpm@10
-
-      - name: Install npm >=11.5 in sandbox for OIDC trusted-publishing auth
+      - name: Strip _authToken from npmrc so OIDC can exchange
         run: |
-          SANDBOX="$HOME/.npm-cli-sandbox"
-          mkdir -p "$SANDBOX"
-          pushd "$SANDBOX" >/dev/null
-          echo '{"name":"npm-cli-sandbox","version":"0.0.0","private":true}' > package.json
-          npm install --no-save --no-audit --no-fund --silent npm@latest
-          popd >/dev/null
-          echo "$SANDBOX/node_modules/.bin" >> "$GITHUB_PATH"
-          "$SANDBOX/node_modules/.bin/npm" --version
+          unset NODE_AUTH_TOKEN
+          for rc in "${NPM_CONFIG_USERCONFIG:-}" "$HOME/.npmrc" .npmrc; do
+            if [ -n "$rc" ] && [ -f "$rc" ]; then
+              sed -i '/_authToken/d' "$rc"
+            fi
+          done
+
+      - name: Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)
+        run: |
+          NPM_VER="$(npm --version)"
+          echo "Bundled npm version: ${NPM_VER}"
+          node -e '
+            const ver = process.argv[1];
+            const [maj, min] = ver.split(".").map((n) => Number.parseInt(n, 10));
+            if (!Number.isFinite(maj) || !Number.isFinite(min) || maj < 11 || (maj === 11 && min < 5)) {
+              console.error(`::error::npm >= 11.5.0 is required for OIDC trusted publishing, got ${ver}`);
+              process.exit(1);
+            }
+          ' "${NPM_VER}"
+
+      - name: Resolve tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          TAG="${INPUT_TAG:-$REF_NAME}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
       - name: Verify tag matches packages/cognate/package.json version
+        env:
+          RESOLVED_TAG: ${{ steps.tag.outputs.tag }}
+          RESOLVED_VERSION: ${{ steps.tag.outputs.version }}
         run: |
-          PKG_VERSION=$(node -p "require('./packages/cognate/package.json').version")
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
-          echo "Tag: ${GITHUB_REF_NAME} -> ${TAG_VERSION}"
-          echo "Package: ${PKG_VERSION}"
+          PKG_VERSION="$(node -p "require('./packages/cognate/package.json').version")"
+          TAG_VERSION="${RESOLVED_VERSION}"
+          echo "Tag: ${RESOLVED_TAG} -> ${TAG_VERSION} | Package: ${PKG_VERSION}"
+          if [ "${RESOLVED_TAG}" = "${TAG_VERSION}" ]; then
+            echo "::error::Release tag '${RESOLVED_TAG}' must start with 'v' (expected v${PKG_VERSION})"
+            exit 1
+          fi
           if [ "${PKG_VERSION}" != "${TAG_VERSION}" ]; then
             echo "::error::Tag ${TAG_VERSION} does not match packages/cognate/package.json version ${PKG_VERSION}"
             exit 1
@@ -83,6 +136,12 @@ jobs:
 
       - name: Build all packages (incl. the bundle)
         run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Bundle types resolve for an npm consumer
+        run: node scripts/check-bundle-types.mjs
 
       - name: Run tests
         run: pnpm test
@@ -101,18 +160,75 @@ jobs:
         working-directory: packages/cognate
         run: npm publish --provenance --access public
 
-      - name: Create GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pack release tarball for GitHub Release asset + SLSA attestation
+        working-directory: packages/cognate
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            --title "@mcptoolshop/cognate ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --verify-tag
+          mkdir -p "${GITHUB_WORKSPACE}/dist-tarballs"
+          npm pack --pack-destination "${GITHUB_WORKSPACE}/dist-tarballs"
+          ls -la "${GITHUB_WORKSPACE}/dist-tarballs"
+
+      - name: Attest packed tarball
+        id: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist-tarballs/*.tgz
+
+      - name: Stage Sigstore bundle and create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          PKG_VERSION: ${{ steps.tag.outputs.version }}
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUNDLE_PATH}" ] || [ ! -f "${BUNDLE_PATH}" ]; then
+            echo "::error::actions/attest-build-provenance did not emit bundle-path ('${BUNDLE_PATH}')"
+            exit 1
+          fi
+          cp "${BUNDLE_PATH}" "dist-tarballs/mcptoolshop-cognate-${PKG_VERSION}.sigstore.json"
+          ls -la dist-tarballs
+
+          NOTES_FILE="$(mktemp)"
+          node -e '
+            const fs = require("node:fs");
+            const ver = process.argv[1];
+            const out = process.argv[2];
+            const lines = fs.readFileSync("CHANGELOG.md", "utf8").split(/\r?\n/);
+            const headerPrefix = `## [${ver}]`;
+            const start = lines.findIndex((l) => l.startsWith(headerPrefix));
+            let body = "";
+            if (start !== -1) {
+              let end = lines.length;
+              for (let i = start + 1; i < lines.length; i += 1) {
+                if (lines[i].startsWith("## [")) {
+                  end = i;
+                  break;
+                }
+              }
+              body = lines.slice(start + 1, end).join("\n").trim();
+            }
+            const finalNotes = body || `Release @mcptoolshop/cognate ${ver}.`;
+            fs.writeFileSync(out, finalNotes + "\n", "utf8");
+          ' "${PKG_VERSION}" "${NOTES_FILE}"
+
+          if gh release view "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "::error::A GitHub Release for ${RELEASE_TAG} already exists; refusing to mutate an existing or immutable release."
+            rm -f "${NOTES_FILE}"
+            exit 1
+          fi
+
+          gh release create "${RELEASE_TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --draft \
+            --verify-tag \
+            --title "@mcptoolshop/cognate ${RELEASE_TAG}" \
+            --notes-file "${NOTES_FILE}" \
+            dist-tarballs/*
+          rm -f "${NOTES_FILE}"
 
   image:
     name: Publish the image to GHCR
-    # Runs only after the release job's tests, npm publish and GitHub Release
+    # Runs only after the release job's tests, npm publish and draft GitHub Release
     # have succeeded.
     needs: release
     permissions:
