@@ -416,7 +416,8 @@ describe("HTTP deploy gate", () => {
       const { status, json } = await post(port, agentId, deployBody());
       expect(status).toBe(503);
       expect(json.code).toBe("repomesh.check-failed");
-      expect(json.message).toContain("ledger down");
+      expect(json.message).toBe("RepoMesh release check failed.");
+      expect(String(json.message)).not.toContain("ledger down");
       expect(recorded.appended).toEqual([]);
       expect(state.registry.versions.v1?.status).toBe("approved");
     } finally {
@@ -441,6 +442,8 @@ describe("HTTP deploy gate", () => {
       const { status, json } = await post(port, agentId, deployBody());
       expect(status).toBe(503);
       expect(json.code).toBe("attestia.append-failed");
+      expect(json.message).toBe("Attestia append failed.");
+      expect(String(json.message)).not.toContain("disk full");
       expect(state.registry.versions.v1?.status).toBe("approved");
     } finally {
       stop();
@@ -467,6 +470,8 @@ describe("HTTP deploy gate", () => {
       const { status, json } = await post(port, agentId, deployBody());
       expect(status).toBe(503);
       expect(json.code).toBe("attestia.append-failed");
+      expect(json.message).toBe("Attestia append failed.");
+      expect(String(json.message)).not.toContain("disk full");
       expect(state.registry.versions.v1?.status).toBe("approved");
       expect(appended).toHaveLength(1);
       expect(appended[0]?.events[0]?.payload).toMatchObject({ accepted: true, status: "PASS" });

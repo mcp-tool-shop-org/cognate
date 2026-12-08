@@ -242,6 +242,21 @@ function statusFor(code: string | undefined): number {
   return code !== undefined && NOT_FOUND_CODES.has(code) ? 404 : 400;
 }
 
+function sanitizeRouteError(error: { code: string; message: string; hint: string }): {
+  code: string;
+  message: string;
+  hint: string;
+} {
+  if (error.code === "attestia.append-failed") {
+    return {
+      code: error.code,
+      message: "Attestia append failed.",
+      hint: error.hint,
+    };
+  }
+  return { code: error.code, message: error.message, hint: error.hint };
+}
+
 /** Sends the first refusal, if any. True when the request was answered. */
 function refused(res: ServerResponse, ...checks: Array<Refusal | null>): boolean {
   const first = checks.find((c): c is Refusal => c !== null);
@@ -426,10 +441,10 @@ export function createCognateServer(ctx: ServerContext) {
         let recorded;
         try {
           recorded = ctx.eventStore.readAll();
-        } catch (err) {
+        } catch {
           sendJson(res, 503, {
             code: "attestia.read-failed",
-            message: `Attestia read failed: ${err instanceof Error ? err.message : String(err)}`,
+            message: "Attestia read failed.",
             hint: "The event was not returned.",
           });
           return;
@@ -513,7 +528,13 @@ export function createCognateServer(ctx: ServerContext) {
         try {
           body = JSON.parse(rawText);
         } catch {
-          throw new Error("Invalid JSON");
+          sendJson(res, 400, {
+            error: "request.invalid-json",
+            code: "request.invalid-json",
+            message: "Invalid JSON",
+            hint: "Send a valid UTF-8 JSON request body.",
+          });
+          return;
         }
       }
 
@@ -666,7 +687,7 @@ export function createCognateServer(ctx: ServerContext) {
           sendJson(res, 201, { evaluationId: parsed.evaluation.id, versionId, eventId: watched.eventId() });
         } catch (err) {
           if (err instanceof RegistryError) {
-            sendJson(res, statusFor(err.code), { code: err.code, message: err.message, hint: err.hint });
+            sendJson(res, statusFor(err.code), sanitizeRouteError(err));
             return;
           }
           throw err;
@@ -832,7 +853,7 @@ export function createCognateServer(ctx: ServerContext) {
             });
           } catch (err) {
             if (err instanceof RegistryError) {
-              sendJson(res, statusFor(err.code), { code: err.code, message: err.message, hint: err.hint });
+              sendJson(res, statusFor(err.code), sanitizeRouteError(err));
               return;
             }
             throw err;
@@ -865,7 +886,7 @@ export function createCognateServer(ctx: ServerContext) {
             sendJson(res, 200, { id: String(registering.id), eventId: watched.eventId() });
           } catch (err) {
             if (err instanceof RegistryError) {
-              sendJson(res, statusFor(err.code), { code: err.code, message: err.message, hint: err.hint });
+              sendJson(res, statusFor(err.code), sanitizeRouteError(err));
               return;
             }
             throw err;
@@ -1231,7 +1252,7 @@ export function createCognateServer(ctx: ServerContext) {
           boundPrompt,
         );
         if (!result.ok) {
-          sendJson(res, statusFor(result.error.code), result.error);
+          sendJson(res, statusFor(result.error.code), sanitizeRouteError(result.error));
           return;
         }
         keep({ ...mutableState, prompts: result.state });
@@ -1267,7 +1288,7 @@ export function createCognateServer(ctx: ServerContext) {
           output,
         );
         if (!result.ok) {
-          sendJson(res, statusFor(result.error.code), result.error);
+          sendJson(res, statusFor(result.error.code), sanitizeRouteError(result.error));
           return;
         }
         keep({ ...mutableState, prompts: result.state });
@@ -1276,10 +1297,11 @@ export function createCognateServer(ctx: ServerContext) {
       }
 
       sendJson(res, 404, { error: "Not found", path: pathname, method });
-    } catch (err) {
+    } catch {
       sendJson(res, 500, {
         error: "Internal server error",
-        message: err instanceof Error ? err.message : String(err),
+        code: "server.internal-error",
+        message: "An unexpected internal error occurred.",
       });
     }
   });

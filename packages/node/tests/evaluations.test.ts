@@ -235,7 +235,11 @@ describe("POST /registry/versions/:id/evaluations", () => {
       await s.post("/registry/models", { model });
       await s.post("/registry/versions/v1", { version });
       const failed = await s.post("/registry/versions/v1/evaluations", { evaluation: evaluation("e1") });
-      expect(failed).toMatchObject({ status: 503, json: { code: "attestia.append-failed" } });
+      expect(failed).toMatchObject({
+        status: 503,
+        json: { code: "attestia.append-failed", message: "Attestia append failed." },
+      });
+      expect(JSON.stringify(failed.json)).not.toContain("store down");
       const again = await s.post("/registry/versions/v1/evaluations", { evaluation: evaluation("e1") });
       expect(again.status).toBe(503); // not EVALUATION_ALREADY_RECORDED: the failed record was not kept
     } finally {

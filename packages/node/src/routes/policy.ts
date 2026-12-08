@@ -51,10 +51,11 @@ export async function handlePolicy(
 
   try {
     await eventStore.append(`cognate-${req.context.tenantId}-policy`, [event]);
-  } catch (err) {
+  } catch {
     send(res, 503, {
       error: "attestia.append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
+      code: "attestia.append-failed",
+      message: "Attestia append failed.",
       hint: "The decision was not returned. The event store rejected the append.",
     });
     return;
