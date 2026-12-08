@@ -416,7 +416,8 @@ describe("GET /events/:eventId", () => {
       const { status, json } = await fetchJson(port, "/events/e-1", { agentId: "proof-agent-throw" });
       expect(status).toBe(503);
       expect(json.code).toBe("attestia.read-failed");
-      expect(json.message).toContain("disk gone");
+      expect(json.message).toBe("Attestia read failed.");
+      expect(String(json.message)).not.toContain("disk gone");
       expect(json).not.toHaveProperty("proof");
     } finally {
       stop();

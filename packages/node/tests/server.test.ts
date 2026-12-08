@@ -1,5 +1,9 @@
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createCognateServer } from "../src/server.js";
+import type { SnapshotPaths } from "../src/snapshot.js";
 import { handleRegistry } from "../src/routes/registry.js";
 import { handlePrompts } from "../src/routes/prompts.js";
 import { createRegistry as createModelRegistry } from "@cognate/model-registry";
@@ -60,13 +64,17 @@ function recordingStore() {
   };
 }
 
-async function startTestServer(eventStore?: ReturnType<typeof recordingStore>["eventStore"]) {
+async function startTestServer(
+  eventStore?: ReturnType<typeof recordingStore>["eventStore"],
+  snapshots?: SnapshotPaths,
+) {
   const recorded = recordingStore();
   const { server, state } = createCognateServer({
     state: emptyState(),
     port: 0,
     host: "127.0.0.1",
     eventStore: eventStore ?? recorded.eventStore,
+    ...(snapshots ? { snapshots } : {}),
     tenantRoots: TEST_ONLY_TENANT_ROOTS,
     allowTestOnlyRoots: true,
   });
@@ -621,7 +629,7 @@ describe("Cognate HTTP API", () => {
     }
   });
 
-  it("returns 500 when the JSON body is invalid", async () => {
+  it("returns 400 with a static diagnostic error when the JSON body is invalid", async () => {
     const { port, stop } = await startTestServer();
     try {
       const url = `http://127.0.0.1:${port}/registry/models`;
@@ -638,12 +646,42 @@ describe("Cognate HTTP API", () => {
         headers: signed.headers,
         body: "not-json",
       });
-      const json = await res.json() as { error: string; message: string };
-      expect(res.status).toBe(500);
-      expect(json.error).toBe("Internal server error");
+      const json = (await res.json()) as { error: string; code: string; message: string };
+      expect(res.status).toBe(400);
+      expect(json.error).toBe("request.invalid-json");
+      expect(json.code).toBe("request.invalid-json");
       expect(json.message).toBe("Invalid JSON");
     } finally {
       stop();
+    }
+  });
+
+  it("returns 500 with a static error and never exposes exception messages or stack traces on unexpected errors", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "cognate-secret-snap-"));
+    const blockedRegistryPath = join(dir, "registry-dir");
+    mkdirSync(blockedRegistryPath, { recursive: true });
+    const { port, stop, state } = await startTestServer(undefined, {
+      registry: blockedRegistryPath,
+      agents: join(dir, "agents.json"),
+      prompts: join(dir, "prompts.json"),
+    });
+    try {
+      const { status, json } = await fetchJson(port, "/prompts", {
+        method: "POST",
+        body: { prompt },
+      });
+      const serialized = JSON.stringify(json);
+      expect(status).toBe(500);
+      expect(json.error).toBe("Internal server error");
+      expect(json.code).toBe("server.internal-error");
+      expect(json.message).toBe("An unexpected internal error occurred.");
+      expect(serialized).not.toContain("cognate-secret-snap-");
+      expect(serialized).not.toContain("EISDIR");
+      expect(serialized).not.toContain("at ");
+      expect(state.prompts.prompts.size).toBe(0);
+    } finally {
+      stop();
+      rmSync(dir, { recursive: true, force: true });
     }
   });
 
@@ -764,6 +802,8 @@ describe("Cognate HTTP API", () => {
       });
       expect(status).toBe(503);
       expect(json.error).toBe("attestia.append-failed");
+      expect(json.message).toBe("Attestia append failed.");
+      expect(String(json.message)).not.toContain("store down");
       expect(json.overall).toBeUndefined();
     } finally {
       stop();
@@ -780,7 +820,34 @@ describe("Cognate HTTP API", () => {
       const { status, json } = await fetchJson(port, "/prompts", { method: "POST", body: { prompt } });
       expect(status).toBe(503);
       expect(json.code).toBe("attestia.append-failed");
+      expect(json.message).toBe("Attestia append failed.");
+      expect(String(json.message)).not.toContain("store down");
       expect(state.prompts.prompts.size).toBe(0);
+    } finally {
+      stop();
+    }
+  });
+
+  it("POST /prompts/:id/outputs returns 503 with a static message when output append fails", async () => {
+    let failOutputs = false;
+    const { port, stop, state } = await startTestServer({
+      append(streamId) {
+        if (failOutputs && streamId.endsWith("-outputs")) {
+          throw new Error("secret output disk path /var/data/events.jsonl");
+        }
+        return { streamId, fromVersion: 1, toVersion: 1, count: 1 };
+      },
+    });
+    try {
+      const logged = await fetchJson(port, "/prompts", { method: "POST", body: { prompt } });
+      expect(logged.status).toBe(201);
+      failOutputs = true;
+      const { status, json } = await fetchJson(port, "/prompts/p1/outputs", { method: "POST", body: { output } });
+      expect(status).toBe(503);
+      expect(json.code).toBe("attestia.append-failed");
+      expect(json.message).toBe("Attestia append failed.");
+      expect(JSON.stringify(json)).not.toContain("secret output disk path");
+      expect(state.prompts.outputs.size).toBe(0);
     } finally {
       stop();
     }
@@ -792,6 +859,11 @@ describe("route handlers for paths the server does not dispatch", () => {
     const result = handleRegistry(emptyState(), "/registry/other", "POST", {});
     expect(result.ok).toBe(false);
     expect(result.error?.code).toBe("registry.not-found");
+  });
+
+  it("registry rethrows unexpected non-RegistryError runtime exceptions", () => {
+    const brokenState = { ...emptyState(), registry: null as never };
+    expect(() => handleRegistry(brokenState, "/registry/models", "POST", { model })).toThrow(TypeError);
   });
 
   it("prompts returns not-found for a path outside log and output", () => {

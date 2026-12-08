@@ -15,6 +15,13 @@ interface RouteResult <T> {
   state?: ReturnType<typeof createRegistry>;
 }
 
+function toRegistryFailure(err: unknown): RouteResult<never> {
+  if (err instanceof RegistryError) {
+    return { ok: false, error: { code: err.code, message: err.message, hint: err.hint } };
+  }
+  throw err;
+}
+
 export function handleRegistry(
   mutableState: ServerState,
   pathname: string,
@@ -30,8 +37,7 @@ export function handleRegistry(
       const newState = registerModel(mutableState.registry, req.model);
       return { ok: true, value: { id: req.model.id }, state: newState };
     } catch (err) {
-      const e = err as RegistryError;
-      return { ok: false, error: { code: e.code, message: e.message, hint: e.hint } };
+      return toRegistryFailure(err);
     }
   }
 
@@ -51,8 +57,7 @@ export function handleRegistry(
         const newState = registerVersion(mutableState.registry, req.version);
         return { ok: true, value: { id: req.version.id }, state: newState };
       } catch (err) {
-        const e = err as RegistryError;
-        return { ok: false, error: { code: e.code, message: e.message, hint: e.hint } };
+        return toRegistryFailure(err);
       }
     }
 
@@ -68,8 +73,7 @@ export function handleRegistry(
         );
         return { ok: true, value: { versionId, to: req.to }, state: newState };
       } catch (err) {
-        const e = err as RegistryError;
-        return { ok: false, error: { code: e.code, message: e.message, hint: e.hint } };
+        return toRegistryFailure(err);
       }
     }
 

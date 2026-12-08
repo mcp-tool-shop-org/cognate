@@ -101,10 +101,10 @@ export async function checkDeploy(input: CheckDeployInput): Promise<DeployCheckR
   try {
     const raw = await input.verifyRelease(input.repo, input.release);
     status = typeof raw?.status === "string" && raw.status.length > 0 ? raw.status : "UNVERIFIED";
-  } catch (err) {
+  } catch {
     return {
       kind: "check-failed",
-      message: `RepoMesh check failed: ${err instanceof Error ? err.message : String(err)}`,
+      message: "RepoMesh release check failed.",
     };
   }
 
@@ -130,10 +130,10 @@ export async function checkDeploy(input: CheckDeployInput): Promise<DeployCheckR
 
   try {
     await input.eventStore.append(`cognate-${input.tenantId}-releases`, [event]);
-  } catch (err) {
+  } catch {
     return {
       kind: "append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
+      message: "Attestia append failed.",
     };
   }
 
