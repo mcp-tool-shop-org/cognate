@@ -8,6 +8,10 @@ boundaries:
     globs:
       - packages/agent-identity/**
     role: code
+  - name: civility-kernel
+    globs:
+      - packages/civility-kernel/**
+    role: code
   - name: cognate
     globs:
       - packages/cognate/**

@@ -9,20 +9,28 @@
       "externals": 0,
       "files": [
         {
-          "hash": "dce9c0857f40ad8426620c40f3af6ef19b47effe017d2b25cd33b0094c0028c7",
+          "hash": "2ef936a44df960d89a4db4c9ba188b1649e6f51cb6df900068d5a1b4e9d61379",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "aaf4b624256b72015bffb6e1f28195e2273ced85a0d0416cc8d46403363d6515",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "1efd7ad4b59eee3dc8ea6b82a9cf4216c3d80c1e4d372825b71cbeb54881ddbc",
+          "hash": "092a2f260548f8cac0f073a4dd87c19a9f6fd121497c125506b4c704e37600f6",
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "93dc62c74dfddae3a1dc3291b236a3e266cc0f9963100f2967357b3f3833b310",
+          "hash": "594041a055f4faca27ad5d2354960aae148cab0663a596aeab7c608b3fe389ba",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "3c4bf3b55265a7498da2ea14d1e4d6a015d1080ef7c18f2cd56fec4db9d768b9",
+          "hash": "f58d01804a2e1dd870a084260c9ed5bec1d6c71d81b415ef4071af3aa853e30f",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "3dd30bf4a18fc2e0a216e9663b85e3ab9d401d202f6dde4d610930a67c914990",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -339,7 +347,1413 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 11,
+      "testedBy": 12,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [
+        "packages/civility-kernel/src/index.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "fe1791e229deb0c99a30655a59d3055407751c8d90715c14f2016e8f7c32d9f5",
+          "path": "packages/civility-kernel/CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/civility-kernel/LICENSE"
+        },
+        {
+          "hash": "aa31c031140af732da34ffa56f66275f1e771871a9ea3032b523481d9ea7d2a3",
+          "path": "packages/civility-kernel/package.json"
+        },
+        {
+          "exports": [
+            "attestDecision",
+            "computeDecisionDigests"
+          ],
+          "failurePaths": [
+            {
+              "in": "sha256Canonical",
+              "kind": "throw",
+              "line": 53
+            },
+            {
+              "in": "computeDecisionDigests",
+              "kind": "throw",
+              "line": 68
+            },
+            {
+              "in": "attestDecision",
+              "kind": "catch",
+              "line": 143
+            },
+            {
+              "in": "attestDecision",
+              "kind": "throw",
+              "line": 144
+            }
+          ],
+          "hash": "604e727fc57f2b0584219cf2f3ca370a1551632a29ab6fe9be136f73888d44ec",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
+              "names": [
+                {
+                  "name": "HashId",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            },
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "DomainEvent",
+                  "type": true
+                },
+                {
+                  "name": "EventStore",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "packages/types/src/index.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            }
+          ],
+          "path": "packages/civility-kernel/src/attestation.ts"
+        },
+        {
+          "hash": "5502c962bbe88126c0c5dcfb2a1a2d6616b5b9f47ae09b54ba1ef21d21c8b027",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/features.ts",
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/canonicalize.ts",
+            "packages/civility-kernel/src/policy/persistence.ts",
+            "packages/civility-kernel/src/policy/builder.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/mcp-adapter.ts",
+            "packages/civility-kernel/src/attestation.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/attestation.ts",
+            "packages/civility-kernel/src/policy/builder.ts",
+            "packages/civility-kernel/src/policy/canonicalize.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/features.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/mcp-adapter.ts",
+            "packages/civility-kernel/src/policy/persistence.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/index.ts",
+          "reexportsAll": [
+            "packages/civility-kernel/src/attestation.ts",
+            "packages/civility-kernel/src/policy/builder.ts",
+            "packages/civility-kernel/src/policy/canonicalize.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/features.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/mcp-adapter.ts",
+            "packages/civility-kernel/src/policy/persistence.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "reexportsOnly": true
+        },
+        {
+          "hash": "71dc5385858b3b41e9cfb2e8c5244b6510024c670a9eb83768c6c4dd0b66d924",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/persistence.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/persistence.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/builder.ts"
+        },
+        {
+          "exports": [
+            "canonicalizePolicy"
+          ],
+          "hash": "1d41c993082452db8aee32059e9141d983e4b3badd44db0a4d0860aaec15af68",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/constraints.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/canonicalize.ts"
+        },
+        {
+          "exports": [
+            "registerDefaultConstraints"
+          ],
+          "hash": "2e7fff9f604020cc23e603556bf6efbe245fdd3ae7fafe6f8777d516d466604b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/civility-kernel/src/policy/constraints.ts"
+        },
+        {
+          "exports": [
+            "compileEffectivePolicy",
+            "computeCacheKey",
+            "matchesContext"
+          ],
+          "hash": "c148869fdaa4831c318bf753b9db6709a1b4df9f729b8d14cb6156f39de8478e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            }
+          ],
+          "path": "packages/civility-kernel/src/policy/context.ts"
+        },
+        {
+          "hash": "077091744118ce2fda962be2ca63eb9033c8e5b3bd2d649fc21dd6c2b67b067a",
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/decision.ts"
+        },
+        {
+          "exports": [
+            "diffPolicy"
+          ],
+          "hash": "7e6a7597ea7a0aa9daa54099de1b58ed4db0ad2899274d3a376e0e11cea714b6",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/constraints.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/diff.ts"
+        },
+        {
+          "exports": [
+            "explainPolicy"
+          ],
+          "hash": "f5e7ea0577d4dd9cbac9b44b0207e38ce9f953ab5f4d293fe81752b852756d0e",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/constraints.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/explain.ts"
+        },
+        {
+          "exports": [
+            "annotatePlanWithTags",
+            "extractTags"
+          ],
+          "hash": "023b5ac48838e1943de7602f9b986fe713d6345286aaa3aa7bedbad477d0510a",
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/features.ts"
+        },
+        {
+          "exports": [
+            "createKernel"
+          ],
+          "hash": "90dcc522474e934e6afa594378210418e968714b1f16ed032fbc6736da982352",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/kernel.ts"
+        },
+        {
+          "exports": [
+            "applyPolicyProposal",
+            "proposePolicyUpdates"
+          ],
+          "hash": "a42ab34b58a7685625bb579036b25d11ea1eab8e12aee7397641a1937e107020",
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/learning.ts"
+        },
+        {
+          "exports": [
+            "lintPolicy"
+          ],
+          "hash": "85b9e01012a9feb769534fa49e78e4bdef6b9baea6a976451dcf613df8fbbcab",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/lint.ts"
+        },
+        {
+          "exports": [
+            "feedbackFromMcpResult",
+            "planFromMcpToolCall"
+          ],
+          "hash": "57a86ee22959ba58350f9cf039548ea9a3f3fe99efea2adbd648d62b527aa18f",
+          "importOrder": [
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/civility-kernel/src/policy/learning.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/mcp-adapter.ts"
+        },
+        {
+          "exports": [
+            "dumpPolicy",
+            "loadPolicy"
+          ],
+          "failurePaths": [
+            {
+              "in": "loadPolicy",
+              "kind": "throw",
+              "line": 53
+            }
+          ],
+          "hash": "fddada12ba4cf547cff7c725532689b5ebdbeaf6f05385fee21ae0a0432379c8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/civility-kernel/src/policy/persistence.ts"
+        },
+        {
+          "exports": [
+            "registerDefaultScorers"
+          ],
+          "hash": "e20314b8e0aca6c71aa5976cc3c6a951cb2e21d31c40a1dc56f05abc009e7264",
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "path": "packages/civility-kernel/src/policy/scoring.ts"
+        },
+        {
+          "hash": "791809e411e63e1ba02a0051c70e3ee8fe6a4ded38107b92525d385a6cd042ee",
+          "path": "packages/civility-kernel/src/policy/types.ts"
+        },
+        {
+          "hash": "1f56a287509f741c8641cb4f732fc9518940bc9f0643b745a0b62d6b40c5d54c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/async-decision.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "80be793c79bb6b9974bb6ca62abb0a05c54d87f3c415f8e124009cd8e7edf835",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "InMemoryEventStore"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/attestia",
+              "specifier": "@mcptoolshop/attestia/event-store",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "preRegisterRun"
+                },
+                {
+                  "name": "getRunPreRegistration"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 6,
+              "names": [
+                {
+                  "name": "ActorId",
+                  "type": true
+                },
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "TenantId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
+          "importOrder": [
+            "packages/model-registry/src/index.ts",
+            "packages/types/src/index.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/attestation.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/attestation.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts",
+            "packages/model-registry/src/index.ts",
+            "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/attestia"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/attestation.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "3c605926b33d6c174245df07cb41565fc42097aeb1e589d5dfe0d5eef84eb1ea",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/builder.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/builder.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "4993b4ddac7d7308bd4f99b68d423a91ede0038b66573d1f9f360ea47d6dbc93",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/canonicalize.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/canonicalize.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "fcb6472a5508c77f371a9bb1d58a00d8fc8cdca070cdda937c5436ea42e16947",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/cognate-fixes.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "ec00d9caa45550b4a496c40d78a86d3a2f7d8a70789c5c8e3bd58ca89725fff3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "dynamic",
+              "line": 50,
+              "names": [
+                {
+                  "name": "z"
+                }
+              ],
+              "purl": "pkg:npm/zod",
+              "specifier": "zod",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/zod"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/constraint-param-validation.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "8c5c3ce03638abb1eef014f423d3b1207582ce05640ce59357783af80c64051f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/context.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/context.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "30d52e7832ef34593a359d6a5a8fdb2c60fb90b42d119e74c200931065def0b3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "canonicalize"
+                }
+              ],
+              "purl": "pkg:npm/json-canonicalize",
+              "specifier": "json-canonicalize",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/json-canonicalize"
+            },
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/decision.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "d44da7f513fa17530aff6e9f9353d2ca49238ab1971d3f007f134d640e276129",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/decision.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "c85d22f6b76ea8d2436e3c8d1e23432c333697e3f4eb60cbe66eea67361079cf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/diff.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/diff.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "22b3f92f54c4efc665c2707f7e1653fe03fdb60e0eca9863f2db960e7a045608",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/explain.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/explain.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "1cc1a8a7d04e13f705012a3441c6f2dfcf6945184d8a7d8ba154c3137f7aed08",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/features.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/features.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "dc1347a34f9f3c0a277842ab17034d29c7ff4922a578c89fa6296d27d2651e63",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/decision.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/hooks.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "6680947d64792b27ca13999d4a1e4444cd13fb844557396ede5fb4a928273da7",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/builder.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/builder.ts",
+            "packages/civility-kernel/src/policy/kernel.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/kernel.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "569373ed3c76d8f2b747f607430641916427e6d620308372572aba62821f04a1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/learning.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/learning.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "6d892e810e71f40450454bdcb02f81b6431b9dee51ffeaf39a4caf9340128fdb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/constraints.ts",
+            "packages/civility-kernel/src/policy/lint.ts",
+            "packages/civility-kernel/src/policy/scoring.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/lint.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "abcdb79495a3829fbc224771243390de2dc887ede79d5142730c6d905fb721d2",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/mcp-adapter.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/mcp-adapter.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "f00248a86de7431dec4cf9becd965d575010ca7d726034312d143a9f9c34bc47",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/parameterized-constraints.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "699cce95362b84e26f904ea25ceda75eebcdf93a774c0303275219abf37b8cb1",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/policy/persistence.ts",
+            "packages/civility-kernel/src/policy/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/persistence.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "7548a4ee60bd081c5cb90f40379551d33dd38f0be8e47dacd38ebc44d9a6da23",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/civility-kernel/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/tests/public-api.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "69482d7a725ef98761717809bdfe84a160ac7817888c5e34a6af524f3f91faad",
+          "path": "packages/civility-kernel/tsconfig.json"
+        },
+        {
+          "hash": "06f506e3851bece815c796675180dd641e3c3f180914883b0dc566c72986f5fb",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/civility-kernel/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/civility-kernel/vitest.config.ts"
+        }
+      ],
+      "globs": [
+        "packages/civility-kernel/**"
+      ],
+      "importConfidence": "full",
+      "name": "civility-kernel",
+      "origin": "authored",
+      "outsidePlaces": [
+        {
+          "reads": 2,
+          "where": [
+            "caller"
+          ],
+          "writes": 0
+        }
+      ],
+      "outsideReads": 2,
+      "role": "code",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 24,
       "unresolvedSites": 0
     },
     {
@@ -931,7 +2345,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "69914ecdd138471adec161ade78b8948c82e4aab6e56d2b4abce7a4ec0455d5f",
+          "hash": "1aa5c560c12742d12fec1ecf014dc7e5b28fd0cbe1b209ae62a79b4d7bbe16d7",
           "path": "packages/model-registry/package.json"
         },
         {
@@ -1603,6 +3017,94 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "5f776a3eccebb7cc6256506218652415b447beabecdcd8b1a2e132d869472056",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "HashId",
+                  "type": true
+                },
+                {
+                  "name": "Model",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersion",
+                  "type": true
+                },
+                {
+                  "name": "ModelVersionStatus",
+                  "type": true
+                },
+                {
+                  "name": "TenantId",
+                  "type": true
+                },
+                {
+                  "name": "Timestamp",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
+          "importsFiles": [
+            "packages/model-registry/src/index.ts",
+            "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/model-registry/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/model-registry/tests/registry.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "a12335eb8b5ce842553862439521c22bbf338933ed12af475371a6cab64e25a3",
           "importNames": [
             {
@@ -1773,7 +3275,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -1791,7 +3293,7 @@
           "path": "packages/node/config/tenant-roots.json"
         },
         {
-          "hash": "1a752c6901c5c2ac487e2dc097df366678726663a0abb3a73e29daeb372a9168",
+          "hash": "9afec1513b5b9d58da948ed8067d9e6952087795ff08a06fdf813bc7859ac81d",
           "path": "packages/node/package.json"
         },
         {
@@ -4631,6 +6133,56 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "6f405ddcfb626f0f2eac2f29b0db15806fbe284d10e6f07d7f0b8c48b9729edf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/node/src/middleware/signature.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/node/tests/signature.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "78b65772c35e93810f75c2f13e03bd892ddc2c147bc7b458645ace147bc2b858",
           "importNames": [
             {
@@ -5188,7 +6740,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -5202,7 +6754,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0ffdd22a27f20dbe4c510aabaad967adeeceddb83902f4de32059f124f69ec13",
+          "hash": "abcc5e8ba9c751ae580f48e168cabc3f5ec0d65709a54602c068f42ea671ca86",
           "path": "packages/policy/package.json"
         },
         {
@@ -5342,6 +6894,99 @@
           "path": "packages/policy/src/types.ts"
         },
         {
+          "hash": "44b03366c2641e195dc2144e196e9e13d6282ef98c3f66bda7d49cf668c9be3a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "Capability",
+                  "type": true
+                },
+                {
+                  "name": "CapabilityKind",
+                  "type": true
+                },
+                {
+                  "name": "Policy",
+                  "type": true
+                },
+                {
+                  "name": "PolicyAction",
+                  "type": true
+                },
+                {
+                  "name": "PolicyCondition",
+                  "type": true
+                },
+                {
+                  "name": "PolicyRule",
+                  "type": true
+                },
+                {
+                  "name": "PolicyTarget",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/types",
+              "specifier": "@cognate/types",
+              "typeOnly": true
+            }
+          ],
+          "importsFiles": [
+            "packages/policy/src/evaluator.ts",
+            "packages/policy/src/index.ts",
+            "packages/types/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/%40cognate/types"
+            },
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/policy/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/policy/tests/evaluator.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "0e52be5ddf00e8aab604ceaa646f12ac3783d8b87b415352f3d1654241b6e146",
           "importNames": [
             {
@@ -5415,7 +7060,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -5429,7 +7074,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "1cd290167de2684463833577756740a6813da32137d1f0a0a74bbc6bcb4047af",
+          "hash": "c152d2b6016faea525679aa11d32dcee0decb060e400549a7116bd8fcc70e62e",
           "path": "packages/prompt-store/package.json"
         },
         {
@@ -5651,6 +7296,56 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "7ac856dc2b83720c48cd97d08f95da9131f07ab19243803f62307ce969452b92",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/prompt-store/src/crypto.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/prompt-store/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/prompt-store/tests/crypto.fuzz.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "e4e11f5f2f48720756b645b300b4a57cd22d9ad3ef278e5c2a8776a963071454",
           "importNames": [
             {
@@ -5767,7 +7462,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 13,
+      "testedBy": 14,
       "unresolvedSites": 0
     },
     {
@@ -5965,11 +7660,15 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "4f26e24dd19cb60433751de6e81baa575d3120fab326aad9cacae0d8f8d94961",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "9e5c0d8f1152719164c2be4418765573cf33d0381047ca7efc605dab9e750035",
           "path": "Caddyfile"
         },
         {
-          "hash": "dde8a5fabb12b4e4a7e6bbadb0422c21744ad221404479a3a7569099496d5602",
+          "hash": "887f9f3c2099ebbe8310d12798302c4ef3ef358481242aa8b3ab30877d33e90d",
           "path": "Dockerfile"
         },
         {
@@ -6001,7 +7700,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "3b052c91e8ce9e714575e02622d50b3665a7536abfcefc63bf03ca234e451c96",
+          "hash": "04f984dd7b22a5cec334b831483867881b883c423de37c56ef1327999258623a",
           "path": "README.md"
         },
         {
@@ -6017,7 +7716,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "ad4f7aacd9484be1b47b2c6a121e77c1eaaf218afb00f4168059302b4324238b",
+          "hash": "4e0d70579f784c95619f51d4c4f83230bb84544e2b5b8332f390c0961d9a5e24",
           "path": "SECURITY.md"
         },
         {
@@ -6037,15 +7736,15 @@
           "path": "node.json"
         },
         {
-          "hash": "ce0878a543bf3e931aed4f3e607a753a28b03960770f1efcdfc5ab0e3aa54266",
+          "hash": "34fdbe2dcce14093fa1fb67ecaa471794c4875299964998d53fb2600b1bde945",
           "path": "package.json"
         },
         {
-          "hash": "73028b3eee466553f88c716a22ea62a55fa728bd62469deedbcac444c31bf59e",
+          "hash": "9ce55e68e82d60c917ab43df52bdb46c26da0ede3914224ff3162d968fdc0c77",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "47e31bec74ee07e2ebe5d545cea1a09af74ec29fccac499da69f9e2d8db0059a",
+          "hash": "bafe407d3db7884001341836fcbf7aa2e00b7eee44528e2298ce5c3ebbc031b5",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -6353,11 +8052,11 @@
           "path": "site/astro.config.mjs"
         },
         {
-          "hash": "617f162a63407087d335d257c91973301b49ac2eaff7da281ed64c871116d062",
+          "hash": "e28db4697d31abb8684e18a19139421c931644b7903cc0e460ad773b21fd780e",
           "path": "site/package-lock.json"
         },
         {
-          "hash": "9c39e620ebae2c5718ecd8c6188bd3451409a614ec8f5308dc15d5fd886e5b91",
+          "hash": "81bf68cc6becff5cca0ad7443d6ad655881506040718815f3bef048f2c9dd43e",
           "path": "site/package.json"
         },
         {
@@ -6422,7 +8121,7 @@
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "623d34526fc56eac5d1ff2334821abb358f1c6a12baad7b4e332af21b9f79041",
+          "hash": "893820ca7ffe99a2bec9fc6622114e8ef893d96a66b38d3786bd4235fa21e768",
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
@@ -6642,7 +8341,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 20,
+      "testedBy": 23,
       "unresolvedSites": 0
     }
   ],
@@ -6805,6 +8504,11 @@
           "files": 7
         },
         {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 37
+        },
+        {
           "boundary": "cognate",
           "depth": 0,
           "files": 10
@@ -6812,22 +8516,22 @@
         {
           "boundary": "model-registry",
           "depth": 0,
-          "files": 8
+          "files": 9
         },
         {
           "boundary": "node",
           "depth": 0,
-          "files": 30
+          "files": 31
         },
         {
           "boundary": "policy",
           "depth": 0,
-          "files": 4
+          "files": 5
         },
         {
           "boundary": "prompt-store",
           "depth": 0,
-          "files": 7
+          "files": 8
         },
         {
           "boundary": "repomesh-bridge",
@@ -7020,6 +8724,13 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/node/tests/signature.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/node/vitest.config.ts"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/node/tests/signed-requests.test.ts",
           "runKind": "executes",
           "via": "vitest packages/node/vitest.config.ts"
@@ -7116,7 +8827,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 37,
+      "runsCount": 38,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -7147,7 +8858,7 @@
           "config": "packages/civility-kernel/vitest.config.ts",
           "coverage": true,
           "dir": "packages/civility-kernel",
-          "files": 19,
+          "files": 20,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -7172,7 +8883,7 @@
           "config": "packages/model-registry/vitest.config.ts",
           "coverage": true,
           "dir": "packages/model-registry",
-          "files": 4,
+          "files": 5,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -7185,7 +8896,7 @@
           "config": "packages/node/vitest.config.ts",
           "coverage": true,
           "dir": "packages/node",
-          "files": 11,
+          "files": 12,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -7198,7 +8909,7 @@
           "config": "packages/policy/vitest.config.ts",
           "coverage": true,
           "dir": "packages/policy",
-          "files": 1,
+          "files": 2,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -7211,7 +8922,7 @@
           "config": "packages/prompt-store/vitest.config.ts",
           "coverage": true,
           "dir": "packages/prompt-store",
-          "files": 3,
+          "files": 4,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -7273,15 +8984,6 @@
         },
         {
           "event": "workflow_dispatch"
-        }
-      ],
-      "unresolvedChecks": [
-        {
-          "job": "build-and-test",
-          "lock": "pnpm-lock.yaml",
-          "rule": "D2",
-          "step": "4",
-          "why": "pnpm install may add a missing binding at install time; only pnpm install --frozen-lockfile installs the lock as written"
         }
       ],
       "untrackedLandings": [
@@ -7348,6 +9050,11 @@
           "files": 9
         },
         {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 39
+        },
+        {
           "boundary": "cognate",
           "depth": 0,
           "files": 13
@@ -7355,22 +9062,22 @@
         {
           "boundary": "model-registry",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "node",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "policy",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "prompt-store",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "repomesh-bridge",
@@ -7754,21 +9461,27 @@
           "dir": "",
           "job": "release",
           "programs": [
-            "npm"
+            "sed"
           ],
-          "step": "Install pnpm"
+          "step": "Strip _authToken from npmrc so OIDC can exchange"
         },
         {
           "dir": "",
           "job": "release",
           "programs": [
             "echo",
-            "mkdir",
-            "npm",
-            "popd",
-            "pushd"
+            "node",
+            "npm"
           ],
-          "step": "Install npm >=11.5 in sandbox for OIDC trusted-publishing auth"
+          "step": "Verify bundled npm supports OIDC trusted publishing (>= 11.5.0)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "echo"
+          ],
+          "step": "Resolve tag"
         },
         {
           "dir": "",
@@ -7794,6 +9507,22 @@
             "pnpm"
           ],
           "step": "Build all packages (incl. the bundle)"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Typecheck"
+        },
+        {
+          "dir": "",
+          "job": "release",
+          "programs": [
+            "node"
+          ],
+          "step": "Bundle types resolve for an npm consumer"
         },
         {
           "dir": "",
@@ -7830,16 +9559,49 @@
           "step": "Publish to npm with provenance (OIDC trusted publisher)"
         },
         {
+          "dir": "packages/cognate",
+          "job": "release",
+          "programs": [
+            "ls",
+            "mkdir",
+            "npm"
+          ],
+          "step": "Pack release tarball for GitHub Release asset + SLSA attestation"
+        },
+        {
           "dir": "",
           "job": "release",
           "programs": [
-            "gh"
+            "1",
+            "cp",
+            "echo",
+            "gh",
+            "ls",
+            "mktemp",
+            "node",
+            "rm"
           ],
-          "step": "Create GitHub Release"
+          "step": "Stage Sigstore bundle and create draft GitHub Release"
         }
       ],
       "elsewhere": [],
       "file": ".github/workflows/release.yml",
+      "gated": [
+        {
+          "jobs": [
+            "image/build-and-push"
+          ],
+          "pushes": false,
+          "sends": [
+            "publishesTo:container image"
+          ],
+          "stages": [],
+          "when": {
+            "event": "push",
+            "tags": true
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -7860,13 +9622,13 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "26.14.0",
+                  "range": "26.14.0"
                 }
               ],
               "step": "Setup Node",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "26.14.0"
             }
           ]
         },
@@ -7891,7 +9653,7 @@
       "mentions": [
         {
           "job": "release",
-          "path": "package.json"
+          "path": "CHANGELOG.md"
         },
         {
           "job": "release",
@@ -7900,6 +9662,7 @@
       ],
       "name": "Release",
       "permissions": [
+        "attestations:write",
         "contents:read",
         "contents:write",
         "id-token:write",
@@ -7913,6 +9676,11 @@
           "files": 9
         },
         {
+          "boundary": "civility-kernel",
+          "depth": 0,
+          "files": 39
+        },
+        {
           "boundary": "cognate",
           "depth": 0,
           "files": 13
@@ -7920,22 +9688,22 @@
         {
           "boundary": "model-registry",
           "depth": 0,
-          "files": 10
+          "files": 11
         },
         {
           "boundary": "node",
           "depth": 0,
-          "files": 32
+          "files": 33
         },
         {
           "boundary": "policy",
           "depth": 0,
-          "files": 6
+          "files": 7
         },
         {
           "boundary": "prompt-store",
           "depth": 0,
-          "files": 9
+          "files": 10
         },
         {
           "boundary": "repomesh-bridge",
@@ -7946,6 +9714,11 @@
           "boundary": "root",
           "depth": 0,
           "files": 4
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "types",
@@ -8220,6 +9993,13 @@
         {
           "job": "release",
           "matched": true,
+          "path": "packages/node/tests/signature.fuzz.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/node/vitest.config.ts"
+        },
+        {
+          "job": "release",
+          "matched": true,
           "path": "packages/node/tests/signed-requests.test.ts",
           "runKind": "executes",
           "via": "vitest packages/node/vitest.config.ts"
@@ -8384,6 +10164,11 @@
           "via": "docker build Dockerfile"
         },
         {
+          "job": "release",
+          "path": "scripts/check-bundle-types.mjs",
+          "runKind": "executes"
+        },
+        {
           "job": "image/build-and-push",
           "packed": true,
           "path": "tsconfig.json",
@@ -8391,10 +10176,8 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 50,
-      "secrets": [
-        "GITHUB_TOKEN"
-      ],
+      "runsCount": 52,
+      "secrets": [],
       "sends": {
         "deploysPages": false,
         "dispatchesTo": [],
@@ -8410,7 +10193,6 @@
         ],
         "publishes": true,
         "publishesTo": [
-          "container image",
           "npm"
         ],
         "releases": true
@@ -8432,7 +10214,7 @@
         {
           "config": "packages/civility-kernel/vitest.config.ts",
           "dir": "packages/civility-kernel",
-          "files": 19,
+          "files": 20,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -8456,7 +10238,7 @@
         {
           "config": "packages/model-registry/vitest.config.ts",
           "dir": "packages/model-registry",
-          "files": 4,
+          "files": 5,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -8468,7 +10250,7 @@
         {
           "config": "packages/node/vitest.config.ts",
           "dir": "packages/node",
-          "files": 11,
+          "files": 12,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -8480,7 +10262,7 @@
         {
           "config": "packages/policy/vitest.config.ts",
           "dir": "packages/policy",
-          "files": 1,
+          "files": 2,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -8492,7 +10274,7 @@
         {
           "config": "packages/prompt-store/vitest.config.ts",
           "dir": "packages/prompt-store",
-          "files": 3,
+          "files": 4,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -8531,19 +10313,93 @@
           "tags": [
             "v*"
           ]
+        },
+        {
+          "event": "workflow_dispatch"
         }
       ],
       "untrackedLandings": [
         "packages/cognate/dist/"
       ],
       "uses": [
+        "actions/attest-build-provenance",
         "actions/checkout",
         "actions/setup-node",
         "docker/build-push-action",
         "docker/login-action",
-        "docker/metadata-action"
+        "docker/metadata-action",
+        "pnpm/action-setup"
       ],
       "usesWorkflowToken": true
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "47 6 * * 2",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
+      ],
+      "usesWorkflowToken": false
     },
     {
       "checksCount": 0,
@@ -8585,9 +10441,25 @@
       "to": "types"
     },
     {
+      "from": "civility-kernel",
+      "fromTests": true,
+      "kind": "file",
+      "to": "model-registry"
+    },
+    {
+      "from": "civility-kernel",
+      "kind": "file",
+      "to": "types"
+    },
+    {
       "from": "cognate",
       "kind": "file",
       "to": "agent-identity"
+    },
+    {
+      "from": "cognate",
+      "kind": "file",
+      "to": "civility-kernel"
     },
     {
       "from": "cognate",
@@ -8623,6 +10495,12 @@
       "from": "node",
       "kind": "file",
       "to": "agent-identity"
+    },
+    {
+      "from": "node",
+      "fromTests": true,
+      "kind": "file",
+      "to": "civility-kernel"
     },
     {
       "from": "node",
@@ -8667,10 +10545,20 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
-    "tracked": 206
+    "commit": "36301198ce513085be214a590e0e5c20e785d907",
+    "tracked": 214
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/release.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "CHANGELOG.md",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -8731,16 +10619,6 @@
         }
       ],
       "target": "docker-compose.yml",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/release.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "package.json",
       "writers": []
     },
     {
@@ -9104,6 +10982,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.4.0",
@@ -9238,6 +11126,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.12",
       "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/civility-kernel/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9434,6 +11332,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "packages/model-registry/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/model-registry/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.3.0",
@@ -9564,6 +11472,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "packages/node/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/node/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.4.0",
@@ -9608,6 +11526,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.12",
       "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/policy/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9668,6 +11596,16 @@
       "purl": "pkg:npm/%40vitest/coverage-v8",
       "range": "^4.1.12",
       "version": "4.1.12",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/prompt-store/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9816,8 +11754,8 @@
       "manifest": "site/package.json",
       "name": "astro",
       "purl": "pkg:npm/astro",
-      "range": "^7.3.1",
-      "version": "7.3.5",
+      "range": "^7.4.14",
+      "version": "7.4.14",
       "versionFrom": "site/package-lock.json"
     },
     {
@@ -9847,1315 +11785,8 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 44,
-  "unassigned": [
-    {
-      "hash": "fe1791e229deb0c99a30655a59d3055407751c8d90715c14f2016e8f7c32d9f5",
-      "path": "packages/civility-kernel/CHANGELOG.md"
-    },
-    {
-      "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
-      "path": "packages/civility-kernel/LICENSE"
-    },
-    {
-      "hash": "cfe626964230b04dbbf5a2fac7cac02c29b0e4d7a871590141405e60d62efb8a",
-      "path": "packages/civility-kernel/package.json"
-    },
-    {
-      "exports": [
-        "attestDecision",
-        "computeDecisionDigests"
-      ],
-      "failurePaths": [
-        {
-          "in": "sha256Canonical",
-          "kind": "throw",
-          "line": 53
-        },
-        {
-          "in": "computeDecisionDigests",
-          "kind": "throw",
-          "line": 68
-        },
-        {
-          "in": "attestDecision",
-          "kind": "catch",
-          "line": 143
-        },
-        {
-          "in": "attestDecision",
-          "kind": "throw",
-          "line": 144
-        }
-      ],
-      "hash": "604e727fc57f2b0584219cf2f3ca370a1551632a29ab6fe9be136f73888d44ec",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 10,
-          "names": [
-            {
-              "name": "canonicalize"
-            }
-          ],
-          "purl": "pkg:npm/json-canonicalize",
-          "specifier": "json-canonicalize",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 11,
-          "names": [
-            {
-              "name": "HashId",
-              "type": true
-            }
-          ],
-          "purl": "pkg:npm/%40cognate/types",
-          "specifier": "@cognate/types",
-          "typeOnly": true
-        },
-        {
-          "form": "import",
-          "line": 12,
-          "names": [
-            {
-              "name": "DomainEvent",
-              "type": true
-            },
-            {
-              "name": "EventStore",
-              "type": true
-            }
-          ],
-          "purl": "pkg:npm/%40mcptoolshop/attestia",
-          "specifier": "@mcptoolshop/attestia/event-store",
-          "typeOnly": true
-        }
-      ],
-      "importOrder": [
-        "packages/types/src/index.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/types/src/index.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/%40cognate/types"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/%40mcptoolshop/attestia"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/json-canonicalize"
-        }
-      ],
-      "path": "packages/civility-kernel/src/attestation.ts"
-    },
-    {
-      "hash": "5502c962bbe88126c0c5dcfb2a1a2d6616b5b9f47ae09b54ba1ef21d21c8b027",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/features.ts",
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/canonicalize.ts",
-        "packages/civility-kernel/src/policy/persistence.ts",
-        "packages/civility-kernel/src/policy/builder.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/mcp-adapter.ts",
-        "packages/civility-kernel/src/attestation.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/attestation.ts",
-        "packages/civility-kernel/src/policy/builder.ts",
-        "packages/civility-kernel/src/policy/canonicalize.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/features.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/mcp-adapter.ts",
-        "packages/civility-kernel/src/policy/persistence.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/index.ts",
-      "reexportsAll": [
-        "packages/civility-kernel/src/attestation.ts",
-        "packages/civility-kernel/src/policy/builder.ts",
-        "packages/civility-kernel/src/policy/canonicalize.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/features.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/mcp-adapter.ts",
-        "packages/civility-kernel/src/policy/persistence.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "reexportsOnly": true
-    },
-    {
-      "hash": "71dc5385858b3b41e9cfb2e8c5244b6510024c670a9eb83768c6c4dd0b66d924",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/persistence.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/persistence.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/builder.ts"
-    },
-    {
-      "exports": [
-        "canonicalizePolicy"
-      ],
-      "hash": "1d41c993082452db8aee32059e9141d983e4b3badd44db0a4d0860aaec15af68",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/constraints.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/canonicalize.ts"
-    },
-    {
-      "exports": [
-        "registerDefaultConstraints"
-      ],
-      "hash": "2e7fff9f604020cc23e603556bf6efbe245fdd3ae7fafe6f8777d516d466604b",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 2,
-          "names": [
-            {
-              "name": "z"
-            }
-          ],
-          "purl": "pkg:npm/zod",
-          "specifier": "zod",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/zod"
-        }
-      ],
-      "path": "packages/civility-kernel/src/policy/constraints.ts"
-    },
-    {
-      "exports": [
-        "compileEffectivePolicy",
-        "computeCacheKey",
-        "matchesContext"
-      ],
-      "hash": "c148869fdaa4831c318bf753b9db6709a1b4df9f729b8d14cb6156f39de8478e",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "canonicalize"
-            }
-          ],
-          "purl": "pkg:npm/json-canonicalize",
-          "specifier": "json-canonicalize",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/json-canonicalize"
-        }
-      ],
-      "path": "packages/civility-kernel/src/policy/context.ts"
-    },
-    {
-      "hash": "077091744118ce2fda962be2ca63eb9033c8e5b3bd2d649fc21dd6c2b67b067a",
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/decision.ts"
-    },
-    {
-      "exports": [
-        "diffPolicy"
-      ],
-      "hash": "7e6a7597ea7a0aa9daa54099de1b58ed4db0ad2899274d3a376e0e11cea714b6",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/constraints.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/diff.ts"
-    },
-    {
-      "exports": [
-        "explainPolicy"
-      ],
-      "hash": "f5e7ea0577d4dd9cbac9b44b0207e38ce9f953ab5f4d293fe81752b852756d0e",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/constraints.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/explain.ts"
-    },
-    {
-      "exports": [
-        "annotatePlanWithTags",
-        "extractTags"
-      ],
-      "hash": "023b5ac48838e1943de7602f9b986fe713d6345286aaa3aa7bedbad477d0510a",
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/features.ts"
-    },
-    {
-      "exports": [
-        "createKernel"
-      ],
-      "hash": "90dcc522474e934e6afa594378210418e968714b1f16ed032fbc6736da982352",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/kernel.ts"
-    },
-    {
-      "exports": [
-        "applyPolicyProposal",
-        "proposePolicyUpdates"
-      ],
-      "hash": "a42ab34b58a7685625bb579036b25d11ea1eab8e12aee7397641a1937e107020",
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/learning.ts"
-    },
-    {
-      "exports": [
-        "lintPolicy"
-      ],
-      "hash": "85b9e01012a9feb769534fa49e78e4bdef6b9baea6a976451dcf613df8fbbcab",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/lint.ts"
-    },
-    {
-      "exports": [
-        "feedbackFromMcpResult",
-        "planFromMcpToolCall"
-      ],
-      "hash": "57a86ee22959ba58350f9cf039548ea9a3f3fe99efea2adbd648d62b527aa18f",
-      "importOrder": [
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/civility-kernel/src/policy/learning.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/mcp-adapter.ts"
-    },
-    {
-      "exports": [
-        "dumpPolicy",
-        "loadPolicy"
-      ],
-      "failurePaths": [
-        {
-          "in": "loadPolicy",
-          "kind": "throw",
-          "line": 53
-        }
-      ],
-      "hash": "fddada12ba4cf547cff7c725532689b5ebdbeaf6f05385fee21ae0a0432379c8",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "z"
-            }
-          ],
-          "purl": "pkg:npm/zod",
-          "specifier": "zod",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/zod"
-        }
-      ],
-      "path": "packages/civility-kernel/src/policy/persistence.ts"
-    },
-    {
-      "exports": [
-        "registerDefaultScorers"
-      ],
-      "hash": "e20314b8e0aca6c71aa5976cc3c6a951cb2e21d31c40a1dc56f05abc009e7264",
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "path": "packages/civility-kernel/src/policy/scoring.ts"
-    },
-    {
-      "hash": "791809e411e63e1ba02a0051c70e3ee8fe6a4ded38107b92525d385a6cd042ee",
-      "path": "packages/civility-kernel/src/policy/types.ts"
-    },
-    {
-      "hash": "1f56a287509f741c8641cb4f732fc9518940bc9f0643b745a0b62d6b40c5d54c",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/async-decision.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "80be793c79bb6b9974bb6ca62abb0a05c54d87f3c415f8e124009cd8e7edf835",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 2,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 3,
-          "names": [
-            {
-              "name": "canonicalize"
-            }
-          ],
-          "purl": "pkg:npm/json-canonicalize",
-          "specifier": "json-canonicalize",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 4,
-          "names": [
-            {
-              "name": "InMemoryEventStore"
-            }
-          ],
-          "purl": "pkg:npm/%40mcptoolshop/attestia",
-          "specifier": "@mcptoolshop/attestia/event-store",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 5,
-          "names": [
-            {
-              "name": "createRegistry"
-            },
-            {
-              "name": "preRegisterRun"
-            },
-            {
-              "name": "getRunPreRegistration"
-            }
-          ],
-          "purl": "pkg:npm/%40cognate/model-registry",
-          "specifier": "@cognate/model-registry",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 6,
-          "names": [
-            {
-              "name": "ActorId",
-              "type": true
-            },
-            {
-              "name": "HashId",
-              "type": true
-            },
-            {
-              "name": "TenantId",
-              "type": true
-            },
-            {
-              "name": "Timestamp",
-              "type": true
-            }
-          ],
-          "purl": "pkg:npm/%40cognate/types",
-          "specifier": "@cognate/types",
-          "typeOnly": true
-        }
-      ],
-      "importOrder": [
-        "packages/model-registry/src/index.ts",
-        "packages/types/src/index.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/attestation.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/attestation.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts",
-        "packages/model-registry/src/index.ts",
-        "packages/types/src/index.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/%40cognate/model-registry"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/%40cognate/types"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/%40mcptoolshop/attestia"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/json-canonicalize"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/attestation.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "3c605926b33d6c174245df07cb41565fc42097aeb1e589d5dfe0d5eef84eb1ea",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/builder.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/builder.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "4993b4ddac7d7308bd4f99b68d423a91ede0038b66573d1f9f360ea47d6dbc93",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/canonicalize.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/canonicalize.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "fcb6472a5508c77f371a9bb1d58a00d8fc8cdca070cdda937c5436ea42e16947",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 3,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        },
-        {
-          "form": "import",
-          "line": 4,
-          "names": [
-            {
-              "name": "canonicalize"
-            }
-          ],
-          "purl": "pkg:npm/json-canonicalize",
-          "specifier": "json-canonicalize",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/json-canonicalize"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/cognate-fixes.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "ec00d9caa45550b4a496c40d78a86d3a2f7d8a70789c5c8e3bd58ca89725fff3",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        },
-        {
-          "form": "dynamic",
-          "line": 50,
-          "names": [
-            {
-              "name": "z"
-            }
-          ],
-          "purl": "pkg:npm/zod",
-          "specifier": "zod",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/index.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        },
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/zod"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/constraint-param-validation.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "8c5c3ce03638abb1eef014f423d3b1207582ce05640ce59357783af80c64051f",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/context.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/context.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "d44da7f513fa17530aff6e9f9353d2ca49238ab1971d3f007f134d640e276129",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/decision.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "c85d22f6b76ea8d2436e3c8d1e23432c333697e3f4eb60cbe66eea67361079cf",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/diff.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/diff.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "22b3f92f54c4efc665c2707f7e1653fe03fdb60e0eca9863f2db960e7a045608",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/explain.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/explain.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "1cc1a8a7d04e13f705012a3441c6f2dfcf6945184d8a7d8ba154c3137f7aed08",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/features.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/features.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "dc1347a34f9f3c0a277842ab17034d29c7ff4922a578c89fa6296d27d2651e63",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/decision.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/hooks.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "6680947d64792b27ca13999d4a1e4444cd13fb844557396ede5fb4a928273da7",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/builder.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/builder.ts",
-        "packages/civility-kernel/src/policy/kernel.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/kernel.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "569373ed3c76d8f2b747f607430641916427e6d620308372572aba62821f04a1",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/learning.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/learning.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "6d892e810e71f40450454bdcb02f81b6431b9dee51ffeaf39a4caf9340128fdb",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importOrder": [
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/constraints.ts",
-        "packages/civility-kernel/src/policy/lint.ts",
-        "packages/civility-kernel/src/policy/scoring.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/lint.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "abcdb79495a3829fbc224771243390de2dc887ede79d5142730c6d905fb721d2",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/mcp-adapter.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/mcp-adapter.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "f00248a86de7431dec4cf9becd965d575010ca7d726034312d143a9f9c34bc47",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/index.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/parameterized-constraints.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "699cce95362b84e26f904ea25ceda75eebcdf93a774c0303275219abf37b8cb1",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/policy/persistence.ts",
-        "packages/civility-kernel/src/policy/types.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/persistence.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "7548a4ee60bd081c5cb90f40379551d33dd38f0be8e47dacd38ebc44d9a6da23",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "describe"
-            },
-            {
-              "name": "it"
-            },
-            {
-              "name": "expect"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest",
-          "typeOnly": false
-        }
-      ],
-      "importsFiles": [
-        "packages/civility-kernel/src/index.ts"
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/tests/public-api.test.ts",
-      "testFramework": "vitest"
-    },
-    {
-      "hash": "69482d7a725ef98761717809bdfe84a160ac7817888c5e34a6af524f3f91faad",
-      "path": "packages/civility-kernel/tsconfig.json"
-    },
-    {
-      "hash": "06f506e3851bece815c796675180dd641e3c3f180914883b0dc566c72986f5fb",
-      "importNames": [
-        {
-          "form": "import",
-          "line": 1,
-          "names": [
-            {
-              "name": "defineConfig"
-            }
-          ],
-          "purl": "pkg:npm/vitest",
-          "specifier": "vitest/config",
-          "typeOnly": false
-        }
-      ],
-      "packages": [
-        {
-          "manifest": "packages/civility-kernel/package.json",
-          "purl": "pkg:npm/vitest"
-        }
-      ],
-      "path": "packages/civility-kernel/vitest.config.ts"
-    }
-  ],
+  "testFiles": 49,
+  "unassigned": [],
   "workspaces": [
     "packages/agent-identity",
     "packages/civility-kernel",

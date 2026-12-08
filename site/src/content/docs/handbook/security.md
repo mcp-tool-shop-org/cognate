@@ -7,7 +7,7 @@ sidebar:
 
 No package sends telemetry. There is no analytics flag, because there is no analytics client.
 
-Report a vulnerability on GitHub Issues with the label `security`. The aim is a response within 48 hours. This handbook describes 1.1.0. The latest 1.x release receives security fixes; versions before 1.0 do not. See `SECURITY.md` in the repository.
+Report a security vulnerability privately via [GitHub Private Vulnerability Reporting](https://github.com/mcp-tool-shop-org/cognate/security/advisories/new) or by email to `64996768+mcp-tool-shop@users.noreply.github.com` (never via a public GitHub issue). The aim is an initial response within 48 hours. This handbook describes 1.1.0. The latest 1.x release receives security fixes; versions before 1.0 do not. See `SECURITY.md` in the repository.
 
 ## Threats the libraries are built for
 
