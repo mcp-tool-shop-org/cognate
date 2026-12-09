@@ -2,6 +2,24 @@
 
 All notable changes to Cognate are documented in this file.
 
+## [1.1.1] - 2026-12-08
+
+Patch release hardening OpenSSF Scorecard compliance, supply-chain pinning, property fuzzing, and HTTP error handling. No changes to the HTTP API, signed-request format, or event and attestation formats.
+
+### Security
+
+- **Prevent stack trace exposure in `@cognate/node` HTTP responses** (`#31`): errors returned from routes and server handlers omit internal stack traces and raw exception details.
+- **Dependency advisory remediation** (`#25`, `#28`): added `pnpm-workspace.yaml` overrides for `ws` (`>=8.0.0 <8.23.0` -> `8.23.1`) and `esbuild` (`>=0.27.3 <0.28.1` -> `0.28.2`), and bumped `astro` in `site/` to `^7.4.14`.
+- **OpenSSF Scorecard & supply-chain hardening** (`#29`, `#30`, `#31`): added `.github/workflows/scorecard.yml`, `.github/dependabot.yml`, `CONTRIBUTING.md`, SHA-pinned GitHub Actions, `persist-credentials: false`, explicit least-privilege workflow `permissions`, hardened `Dockerfile` / `SECURITY.md`, and added the OpenSSF Best Practices badge.
+
+### Tests
+
+- **Property-based fuzzing suites** (`#30`): added `fast-check` fuzz suites across `civility-kernel`, `model-registry`, `node`, `policy`, and `prompt-store`.
+
+### CI
+
+- **Release & CI improvements** (`#24`, `#26`, `#27`, `#30`): added `workflow_dispatch` fallback to `release.yml`, staged immutable draft GitHub Releases with Sigstore SLSA build provenance (`actions/attest-build-provenance`), gated `docker.yml` push on tag refs after release success, and pinned Atlas `1.28.0`.
+
 ## [1.1.0] - 2026-10-28
 
 1.1.0 adds plan selection before an agent acts, alongside the existing gate on each event, and fixes the bundle's type declarations for npm consumers. Nothing in the HTTP API, the signed-request format or the event and attestation format changes, so a 1.0.0 caller keeps working.
