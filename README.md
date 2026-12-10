@@ -16,7 +16,7 @@
 
 <p align="center"><strong>Structural governance for autonomous intelligence.</strong></p>
 
-**Version 1.1.0.** 1.1.0 adds plan selection before an agent acts, and makes the npm bundle's types work for TypeScript users. It changes nothing in the HTTP API, the signed-request format or the event and attestation format, so a 1.0.0 caller keeps working. Versions follow semantic versioning: a change that breaks any of those comes with a new major version. See [What's new in 1.1.0](#whats-new-in-110).
+**Version 1.1.2.** The 1.1 line adds plan selection before an agent acts, bundled npm type declarations, pluggable multi-replica `AsyncReplayStore` support, hardened TLS 1.2/1.3 Compose templates, and CI-enforced SPDX/governance checks. It changes nothing in the HTTP API, the signed-request format or the event and attestation format, so a 1.0.0 caller keeps working. Versions follow semantic versioning: a change that breaks any of those comes with a new major version. See [What's new in 1.1](#whats-new-in-11).
 
 Cognate is the AI governance layer built on [Attestia](https://github.com/mcp-tool-shop-org/attestia). Attestia proves that something happened — an event, a transaction, a state transition — and binds that proof to a chain. Cognate uses those same attestation primitives to govern AI systems: what a model was permitted to do, what it actually did, and who authorized it.
 
@@ -26,9 +26,11 @@ Attestia, Cognate, and RepoMesh are three products. Attestia ships the financial
 
 ---
 
-## What's new in 1.1.0
+## What's new in 1.1
 
-- **Plan selection, before an agent acts.** `@cognate/civility-kernel` (from npm, `@mcptoolshop/cognate/civility-kernel`) takes an agent's candidate plans, drops any that break a hard constraint, scores the rest by the policy's preference weights, and returns one of three outcomes, `EXECUTE` (with the chosen plan), `ASK_USER` or `NO_VALID_PLAN`, with a trace of why. It is the first of [two stages](#two-stages-choose-a-plan-then-gate-each-event): the kernel chooses the plan, and `@cognate/policy` still gates each event while the plan runs.
+- **1.1.2: pluggable `AsyncReplayStore`, hardened TLS Compose, and SPDX governance.** `@cognate/node` adds `AsyncReplayStore` and `verifySignedRequestAsync` wired through `ServerContext.replayStore` so multi-replica clusters can back nonce deduplication with Redis/PostgreSQL (defaulting to `InMemoryReplayStore` in single-process deployments), hardens `Caddyfile` / `docker-compose.prod.yml` / `docker-compose.tls.yml` (TLS 1.2/1.3, `internal: true` network, read-only root fs and tenant-roots mount), documents KMS/Vault DEK rotation in `SECURITY.md`, and adds CI-enforced per-file SPDX headers (`scripts/check-spdx.mjs`), `MAINTAINERS.md`, `GOVERNANCE.md`, and `ROADMAP.md`.
+- **1.1.1: OpenSSF Scorecard hardening & `fast-check` fuzzing.** Added 5 deterministic `fast-check` property fuzz suites across `civility-kernel`, `model-registry`, `node`, `policy`, and `prompt-store`, prevented stack-trace leakage in HTTP responses, SHA-pinned GitHub Actions with `permissions: {}` and Sigstore SLSA build provenance, and added OpenSSF Scorecard + Best Practices (`#17735`) badges.
+- **1.1.0: Plan selection, before an agent acts.** `@cognate/civility-kernel` (from npm, `@mcptoolshop/cognate/civility-kernel`) takes an agent's candidate plans, drops any that break a hard constraint, scores the rest by the policy's preference weights, and returns one of three outcomes, `EXECUTE` (with the chosen plan), `ASK_USER` or `NO_VALID_PLAN`, with a trace of why. It is the first of [two stages](#two-stages-choose-a-plan-then-gate-each-event): the kernel chooses the plan, and `@cognate/policy` still gates each event while the plan runs.
 - **Decisions that can be recorded and proved.** `computeDecisionDigests` hashes a decision in the form a run pre-registration takes (`planSha256`, `decisionSha256`), and `attestDecision` appends `cognate.policy.decided` to the tenant's policy stream, which `GET /events/:eventId` already proves. The event carries the outcome and the rules each rejected plan broke, never the plan steps. Given a `decisionId` and a `timestamp`, the same inputs give a byte-identical trace.
 - **Three fixes made to the kernel as it moved into Cognate.** Its compile cache keyed on the policy's version alone, so two policies with one version but different weights got the same rules (the cache is gone). A decision can now be reproduced. And a failed plan scores `null` rather than minus infinity, so a trace survives a JSON round trip.
 - **Types that resolve from npm.** The 1.0.0 bundle's type declarations pointed at workspace packages that aren't on npm, so a TypeScript project got unresolved types on every subpath. 1.1.0 ships those declarations inside the bundle, and CI installs the packed bundle into an empty project and type-checks an import from every entry.
@@ -286,34 +288,46 @@ The `cognate-data` volume is mounted at `/app/data`. The event log is `/app/data
 
 ### Not yet, and current limits
 
-- **Single-instance replay store.** The `(agentId, nonce)` replay store is in-memory on a single `@cognate/node` process; multi-instance deployments do not share replay state.
-- **Detached approvals, identity stream, and offline verification are planned for a later release.** Today, any sign-off-gated action must be signed directly by the authorizing principal. Detached `cognate-approval-v1` approvals (allowing an agent to submit a transition carrying a separate human signature), durable `approvalId` consumption, the attested `cognate-<tenant>-identity` event stream, `submittedBy` / `authorizedBy` event fields, the standalone offline verifier, and RepoMesh root-key anchoring are not in 1.1.0.
+- **Shared replay store adapter is operator-supplied.** The default `(agentId, nonce)` replay store (`InMemoryReplayStore`) is in-memory per `@cognate/node` process; multi-replica deployments should inject a shared `AsyncReplayStore` (e.g., Redis/PostgreSQL) via `ServerContext.replayStore` (see [SECURITY.md](SECURITY.md)).
+- **Detached approvals, identity stream, and offline verification are planned for a later release.** Today, any sign-off-gated action must be signed directly by the authorizing principal. Detached `cognate-approval-v1` approvals (allowing an agent to submit a transition carrying a separate human signature), durable `approvalId` consumption, the attested `cognate-<tenant>-identity` event stream, `submittedBy` / `authorizedBy` event fields, the standalone offline verifier, and RepoMesh root-key anchoring are not in 1.1.x.
 - **Ids are global across tenants.** Registering an id that another tenant already holds is refused as a duplicate.
 
 ### Migrating existing agents to Ed25519 keys
 
-1. **Generate an Ed25519 key pair** using `generateEd25519KeyPair()` from `@cognate/node` (in this repository; `@cognate/node` is not on npm):
-   ```ts
-   import { generateEd25519KeyPair, createSignedClient } from "@cognate/node";
+#### 1. Generate an Ed25519 key pair
 
-   const keyPair = generateEd25519KeyPair();
-   // keyPair.publicKey (43-char base64url raw 32-byte key), keyPair.kid (64-char sha256 hex), keyPair.seedHex
-   ```
-2. **Configure operator tenant root public keys and bootstrap the tenant's first delegate** by supplying a JSON root-key file via `COGNATE_TENANT_ROOTS_PATH` (or `ServerContext.tenantRootsPath` / `ServerContext.tenantRoots`) and signing `POST /identity/agents` with that tenant root key while the tenant has no active `delegate` (or seed the agent with `publicKey` and `kid` in `agents.json` before startup). Test-only fixture keys under `packages/node/tests/fixtures/` are rejected at startup unless `allowTestOnlyRoots: true` is explicitly set.
-3. **Sign requests with `createSignedClient` or `signHttpRequest`**:
-   ```ts
-   const client = createSignedClient({
-     baseUrl: "http://127.0.0.1:4000",
-     agentId: "my-agent-id",
-     seedHex: keyPair.seedHex,
-   });
-   const res = await client.request("/registry/models", {
-     method: "POST",
-     body: { model },
-   });
-   ```
-   `createSignedClient` canonicalizes JSON bodies with RFC 8785 JCS, signs each request, and automatically syncs clock offset from `GET /health`'s `serverTime` and retries once if a skewed clock causes a `401`.
-4. **Optional migration window (`signedRequests: "log"`):** To accept unsigned non-`/identity/*` requests temporarily while callers migrate, set `COGNATE_SIGNED_REQUESTS=log` and `COGNATE_SIGNED_REQUESTS_LOG_UNTIL=<RFC3339 UTC timestamp <= 14 days ahead>`. Events recorded from unsigned requests in `log` mode carry `unsigned: true`.
+Use `generateEd25519KeyPair()` from `@cognate/node` (in this repository; `@cognate/node` is not on npm):
+
+```ts
+import { generateEd25519KeyPair, createSignedClient } from "@cognate/node";
+
+const keyPair = generateEd25519KeyPair();
+// keyPair.publicKey (43-char base64url raw 32-byte key), keyPair.kid (64-char sha256 hex), keyPair.seedHex
+```
+
+#### 2. Configure operator tenant root public keys and bootstrap the tenant's first delegate
+
+Supply a JSON root-key file via `COGNATE_TENANT_ROOTS_PATH` (or `ServerContext.tenantRootsPath` / `ServerContext.tenantRoots`) and sign `POST /identity/agents` with that tenant root key while the tenant has no active `delegate` (or seed the agent with `publicKey` and `kid` in `agents.json` before startup). Test-only fixture keys under `packages/node/tests/fixtures/` are rejected at startup unless `allowTestOnlyRoots: true` is explicitly set.
+
+#### 3. Sign requests with `createSignedClient` or `signHttpRequest`
+
+```ts
+const client = createSignedClient({
+  baseUrl: "http://127.0.0.1:4000",
+  agentId: "my-agent-id",
+  seedHex: keyPair.seedHex,
+});
+const res = await client.request("/registry/models", {
+  method: "POST",
+  body: { model },
+});
+```
+
+`createSignedClient` canonicalizes JSON bodies with RFC 8785 JCS, signs each request, and automatically syncs clock offset from `GET /health`'s `serverTime` and retries once if a skewed clock causes a `401`.
+
+#### 4. Optional migration window (`signedRequests: "log"`)
+
+To accept unsigned non-`/identity/*` requests temporarily while callers migrate, set `COGNATE_SIGNED_REQUESTS=log` and `COGNATE_SIGNED_REQUESTS_LOG_UNTIL=<RFC3339 UTC timestamp <= 14 days ahead>`. Events recorded from unsigned requests in `log` mode carry `unsigned: true`.
 
 ---
 
@@ -322,7 +336,7 @@ The `cognate-data` volume is mounted at `/app/data`. The event log is `/app/data
 Cognate assumes the following threat model:
 
 1. **Compromised inference endpoint.** An attacker gains access to the model API. Mitigation: all prompts and outputs are logged with encrypted payloads and SHA-256 integrity hashes. Replay is deterministic.
-2. **Rogue agent or forged caller identity.** Mitigation: every HTTP write and `/events/:eventId` read is authenticated with an Ed25519 signature (`cognate-request-v1`), ±300 s timestamp check, and 600 s nonce replay store; capabilities are time-bound, scope-limited, and revocable (`POST /identity/agents/:id/revoke`, `POST /identity/agents/:id/key`), and every route binds its body actor fields to the verified signer (`403 auth.actor-mismatch`). Limit: the replay store is in-memory per process, and detached multi-party approvals (`cognate-approval-v1`) and offline event-stream signature verification are not in 1.1.0.
+2. **Rogue agent or forged caller identity.** Mitigation: every HTTP write and `/events/:eventId` read is authenticated with an Ed25519 signature (`cognate-request-v1`), ±300 s timestamp check, and 600 s nonce replay store (`InMemoryReplayStore` by default, or a pluggable `AsyncReplayStore` via `ServerContext.replayStore` for multi-replica deployments); capabilities are time-bound, scope-limited, and revocable (`POST /identity/agents/:id/revoke`, `POST /identity/agents/:id/key`), and every route binds its body actor fields to the verified signer (`403 auth.actor-mismatch`). Limit: detached multi-party approvals (`cognate-approval-v1`) and offline event-stream signature verification are not in 1.1.x.
 3. **Supply-chain model tampering.** Weights or configs are swapped post-evaluation. Mitigation: the model registry hashes weights, config, and manifest at registration, and `ModelVersion.repo` is stored as `sha256:<hex>`. Any deviation invalidates the version.
 4. **Policy bypass via prompt injection.** An adversarial prompt attempts to circumvent content rules. Mitigation: policy evaluation is deterministic, versioned, and runs before inference. No prompt executes without a passing policy check.
 5. **Insider abuse of audit logs.** A privileged operator tampers with logs. Mitigation: the event store is append-only and backed by Attestia's Merkle-tree proofs. Tampering breaks the chain hash.
@@ -335,13 +349,13 @@ No telemetry or analytics. A deploy on the HTTP server asks RepoMesh whether the
 
 ## Status
 
-Version 1.1.0, building in public. All packages are implemented, tested, and building. Install the bundle with `npm install @mcptoolshop/cognate`. The `@cognate/*` names stay in this repo.
+Version 1.1.2, building in public. All packages are implemented, tested, and building. Install the bundle with `npm install @mcptoolshop/cognate`. The `@cognate/*` names stay in this repo.
 
 | Gate | Status |
 |------|--------|
 | Build | Passing |
-| Tests | 490 passing (civility-kernel 164, node 157, model-registry 58, policy 47, agent-identity 29, prompt-store 24, repomesh-bridge 9, cognate 2) |
-| Coverage | Lines: 91.9% in civility-kernel, 94.3% in node, 93.4% in policy, 99.6% in model-registry, and 100% in agent-identity, prompt-store and repomesh-bridge, with a vitest line floor of 90 or above in each of those seven packages |
+| Tests | 506 passing (civility-kernel 166, node 163, model-registry 61, policy 50, agent-identity 29, prompt-store 26, repomesh-bridge 9, cognate 2) |
+| Coverage | Lines: 91.9% in civility-kernel, 94.6% in node, 97.8% in policy, 99.6% in model-registry, and 100% in agent-identity, prompt-store and repomesh-bridge, with a vitest line floor of 90 or above in each of those seven packages |
 | Typecheck | Clean, and the packed bundle type-checks in an empty project under `bundler` and `node16` resolution |
 | Docker | Image serves the governance API. The volume holds the event log and the three snapshots |
 | Shipcheck | All hard gates pass (16 of 16 checked) |

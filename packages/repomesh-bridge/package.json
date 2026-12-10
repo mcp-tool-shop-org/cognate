@@ -1,6 +1,7 @@
 {
   "name": "@cognate/repomesh-bridge",
   "version": "0.2.0",
+  "private": true,
   "description": "RepoMesh integration bridge for Cognate AI governance",
   "type": "module",
   "main": "dist/index.js",

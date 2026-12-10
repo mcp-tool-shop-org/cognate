@@ -1,6 +1,7 @@
 {
   "name": "@cognate/types",
   "version": "1.0.0",
+  "private": true,
   "description": "Shared AI governance domain types for Cognate",
   "type": "module",
   "main": "dist/index.js",

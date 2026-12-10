@@ -1,6 +1,7 @@
 {
   "name": "@cognate/node",
   "version": "0.2.0",
+  "private": true,
   "description": "HTTP API server for Cognate AI governance",
   "type": "module",
   "main": "dist/index.js",

@@ -1,6 +1,7 @@
 // Copyright (c) 2026 MCP Tool Shop
 // SPDX-License-Identifier: MIT
 import type { SiteConfig } from '@mcptoolshop/site-theme';
+import rootPkg from '../../package.json';
 
 export const config: SiteConfig = {
   title: 'Cognate',
@@ -11,7 +12,7 @@ export const config: SiteConfig = {
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">mcp-tool-shop</a>',
 
   hero: {
-    badge: 'v1.1.0',
+    badge: `v${rootPkg.version}`,
     headline: 'Structural governance',
     headlineAccent: 'for autonomous intelligence.',
     description: 'Every model version, prompt, output, and policy decision — attested, immutable, and human-governed. Built on Attestia.',
