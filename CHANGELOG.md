@@ -2,6 +2,30 @@
 
 All notable changes to Cognate are documented in this file.
 
+## [1.1.2] - 2026-12-10
+
+Patch release adding distributed replay-store extensibility, hardened TLS 1.2/1.3 reverse-proxy Compose templates, KMS/DEK rotation docs, per-file SPDX CI enforcement, and OpenSSF governance artifacts. No breaking changes to the HTTP API, signed-request format, or event and attestation formats.
+
+### Security & Ops
+
+- **Pluggable distributed `AsyncReplayStore`** ([#33](https://github.com/mcp-tool-shop-org/cognate/pull/33)):
+  - Added `AsyncReplayStore` interface and `verifySignedRequestAsync` in `@cognate/node`, wired through `ServerContext.replayStore` with cross-replica replay regression tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep `InMemoryReplayStore` as the default; multi-replica clusters can back nonce deduplication with Redis/PostgreSQL.
+- **Hardened TLS 1.2/1.3 Compose & Caddy templates** ([#33](https://github.com/mcp-tool-shop-org/cognate/pull/33)):
+  - Hardened `Caddyfile` (`protocols tls1.2 tls1.3`, HSTS, CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`), `docker-compose.prod.yml`, and `docker-compose.tls.yml` (`internal: true` network, `read_only: true`, `cap_drop: [ALL]`, read-only `COGNATE_TENANT_ROOTS_PATH` mount).
+  - Documented TLS termination, shared replay stores, and external KMS/Vault DEK rotation in `SECURITY.md` and `site/src/content/docs/handbook/security.md`.
+- **Per-file SPDX headers & governance documentation** ([#34](https://github.com/mcp-tool-shop-org/cognate/pull/34)):
+  - Added `scripts/check-spdx.mjs` enforcing `Copyright (c) 2026 MCP Tool Shop` and `SPDX-License-Identifier: MIT` across all tracked `.ts`/`.mjs` files in CI.
+  - Added `MAINTAINERS.md`, `GOVERNANCE.md`, and `ROADMAP.md`, and updated `CONTRIBUTING.md` for OpenSSF Silver/Gold & OSPS Baseline Level 2 readiness.
+
+### Fixed
+
+- **Dynamic landing-page version binding**: bound `site/src/site-config.ts` to root `package.json`, triggered `pages.yml` on `package.json`, and added `scripts/check-site-version.mjs` CI drift guard.
+- **Monorepo publish surface hygiene**: marked internal inlined `@cognate/*` workspace packages `"private": true` so `shipcheck pack` Gate H verifies only the published `@mcptoolshop/cognate` bundle tarball.
+
+### Docs
+
+- Synced `README.md`, Starlight handbook (`index.md`, `whats-new.md`), and all 7 translated READMEs for `v1.1.2` (`506` tests).
+
 ## [1.1.1] - 2026-12-08
 
 Patch release hardening OpenSSF Scorecard compliance, supply-chain pinning, property fuzzing, and HTTP error handling. No changes to the HTTP API, signed-request format, or event and attestation formats.

@@ -1,22 +1,27 @@
 # cognate: how it works
 
-Mapped at 2026-12-10 from commit 81814d8 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit a090b58 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly TypeScript (125 files), JavaScript (6), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
+15 parts, mostly TypeScript (125 files), JavaScript (7), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
 
-## What changed since 2026-12-10 (71d2720)
+## What changed since 2026-12-10 (81814d8)
 
-- CI now also runs scripts/check-spdx.mjs.
-- 3 files added and 131 changed content, across 13 parts.
+- CI now also runs scripts/check-site-version.mjs.
+- Deploy site to GitHub Pages's push trigger now also names `package.json`.
+- package.json is now read by scripts/check-site-version.mjs and site/src/site-config.ts.
+- packages/cognate/package.json is now also read by scripts/check-site-version.mjs.
+- site/src/content/docs/handbook/index.md is now read by scripts/check-site-version.mjs.
+- And 1 more new writer or reader of a place.
+- 2 files added and 24 changed content, across 13 parts.
 
 ## What comes in
 
 1. **Release.** When a tag matching `v*` is pushed; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, scripts/check-bundle-types.mjs and 48 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
-2. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/check-spdx.mjs and 49 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more.
+2. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/check-site-version.mjs and 50 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more.
 3. **Publish to GHCR.** When a release is published; on a `workflow_call` event; or by hand. Runs packages/node/src/index.ts; builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
-4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **Deploy site to GitHub Pages.** On a push to main touching 3 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC; or by hand. Runs no file this map can see.
 6. **@mcptoolshop/cognate** (the package people import). Loads packages/cognate/dist/index.d.ts, built from a source this map cannot place.
 
@@ -35,7 +40,7 @@ Release writes only to packages/cognate/dist/, which is not tracked.
 
 ## The other doors
 
-**CI** runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/check-spdx.mjs and 49 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, writes to packages/cognate/dist/, which is not tracked, and runs git.
+**CI** runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/check-site-version.mjs and 50 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, writes to packages/cognate/dist/, which is not tracked, and runs git.
 
 **Publish to GHCR** runs packages/node/src/index.ts, builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more, packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image, and publishes a container image on a tag push.
 
@@ -91,7 +96,7 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.
-- 1 write and 4 reads use paths built at run time and are not named here.
+- 1 write and 5 reads use paths built at run time and are not named here.
 - 3 writes go to places this repository does not track, so they are not listed as generated.
 - 6 writes and 26 reads go to a path their caller passes, not to this repository.
 - 3 reads go to the directory the command is run in, not to this repository.

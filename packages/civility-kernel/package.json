@@ -1,6 +1,7 @@
 {
   "name": "@cognate/civility-kernel",
   "version": "1.1.0",
+  "private": true,
   "description": "Preference-governed plan selection for Cognate: filter candidate plans by hard constraints, score them by weights, then execute or ask",
   "type": "module",
   "main": "dist/index.js",

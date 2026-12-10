@@ -57,6 +57,9 @@ jobs:
       - name: Check SPDX headers
         run: node scripts/check-spdx.mjs
 
+      - name: Check site version sync
+        run: node scripts/check-site-version.mjs
+
       - run: pnpm install --frozen-lockfile
 
       - name: Build

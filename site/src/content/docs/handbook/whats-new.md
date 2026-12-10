@@ -1,11 +1,21 @@
 ---
 title: What's new
-description: What changed in Cognate 1.1.0, and in 1.0.0.
+description: What changed in Cognate 1.1.2, 1.1.1, 1.1.0, and 1.0.0.
 sidebar:
   order: 6
 ---
 
-1.1.0 adds plan selection before an agent acts, and makes the npm bundle's types work for TypeScript users. It changes nothing in the HTTP API, the signed-request format or the event and attestation format, so a 1.0.0 caller keeps working. The full list is in the repository's [CHANGELOG.md](https://github.com/mcp-tool-shop-org/cognate/blob/main/CHANGELOG.md).
+This page covers the 1.1 releases through **1.1.2**, and 1.0.0. Nothing in the 1.1 line changes the HTTP API, the signed-request format, or the event and attestation format, so a 1.0.0 caller keeps working. The full list is in the repository's [CHANGELOG.md](https://github.com/mcp-tool-shop-org/cognate/blob/main/CHANGELOG.md).
+
+## 1.1.2
+
+- **Pluggable distributed `AsyncReplayStore`:** `@cognate/node` adds `AsyncReplayStore` and `verifySignedRequestAsync`, wired into `ServerContext.replayStore` with cross-replica replay tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep `InMemoryReplayStore` as the default; multi-replica deployments can plug in Redis or PostgreSQL.
+- **Hardened TLS 1.2/1.3 Compose & KMS docs:** Hardened `Caddyfile`, `docker-compose.prod.yml`, and `docker-compose.tls.yml` (`protocols tls1.2 tls1.3`, HSTS/CSP/Permissions-Policy, `internal: true` network, read-only container filesystem and `COGNATE_TENANT_ROOTS_PATH` mount), and added shared replay store and external KMS/Vault DEK rotation guidance to `SECURITY.md` and the [security page](/cognate/handbook/security/).
+- **SPDX, version-sync & governance gates:** Added CI-enforced per-file Copyright + `SPDX-License-Identifier: MIT` headers (`scripts/check-spdx.mjs`), dynamic landing-page version binding (`scripts/check-site-version.mjs`), `MAINTAINERS.md`, `GOVERNANCE.md`, and `ROADMAP.md`. **506 tests** pass across all packages.
+
+## 1.1.1
+
+- **Property-based fuzzing & OpenSSF Scorecard hardening:** Added 5 deterministic `fast-check` fuzz suites (`civility-kernel`, `model-registry`, `node`, `policy`, `prompt-store`), stripped stack traces from HTTP error responses, SHA-pinned workflows with `permissions: {}` and Sigstore SLSA build provenance (`actions/attest-build-provenance`), and added OpenSSF Scorecard + Best Practices (`#17735`) badges.
 
 ## 1.1.0
 

@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "8928086de99faed8253a4484e17e026d491a31933b6f7bde813f0ae1e0a14d44",
+          "hash": "bf7b7ea89a3098bb9eb990d0e1590eb4e7340db5b146d6e4ea6fc526abdb045a",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -21,7 +21,7 @@
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "594041a055f4faca27ad5d2354960aae148cab0663a596aeab7c608b3fe389ba",
+          "hash": "d8de469ee98b7dffd9d1341c02d427b11ff187071e1f2f01688907ab07843b9a",
           "path": ".github/workflows/pages.yml"
         },
         {
@@ -54,7 +54,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "8b29d19d4aa0ac68b7959ce38012668c98e44cf9fe98575063bba4cd5273956b",
+          "hash": "39cddcacfc23406d26247637e2029d31af0f2f39724d2979e62b85ea4fae1c81",
           "path": "packages/agent-identity/package.json"
         },
         {
@@ -369,7 +369,7 @@
           "path": "packages/civility-kernel/LICENSE"
         },
         {
-          "hash": "aa31c031140af732da34ffa56f66275f1e771871a9ea3032b523481d9ea7d2a3",
+          "hash": "fb407193fc4d0d826f473ef293b508a9d1fe2a753838b0004bbef15a95e635f0",
           "path": "packages/civility-kernel/package.json"
         },
         {
@@ -1801,7 +1801,7 @@
           "path": "packages/cognate/README.zh.md"
         },
         {
-          "hash": "0f34d267a039532511faf20ae894d8e99048624fdea0f60741fdb5e8fab46551",
+          "hash": "beab77b632205d4da7d81f7d1996824e846b47949d50b449e9b1e873181a2a5e",
           "path": "packages/cognate/package.json"
         },
         {
@@ -2345,7 +2345,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "1aa5c560c12742d12fec1ecf014dc7e5b28fd0cbe1b209ae62a79b4d7bbe16d7",
+          "hash": "a611e0bff2f241298229356952a63f9e149e6b09d0e2e62829c6e2f7ca86c273",
           "path": "packages/model-registry/package.json"
         },
         {
@@ -3293,7 +3293,7 @@
           "path": "packages/node/config/tenant-roots.json"
         },
         {
-          "hash": "9afec1513b5b9d58da948ed8067d9e6952087795ff08a06fdf813bc7859ac81d",
+          "hash": "5dc1a569433f4e03bf197fcda5609b28a490c30804db9e92f1a06086259178dd",
           "path": "packages/node/package.json"
         },
         {
@@ -6937,7 +6937,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "abcc5e8ba9c751ae580f48e168cabc3f5ec0d65709a54602c068f42ea671ca86",
+          "hash": "9fe2ac9bc6066daa0fe94022b9821e22797730d0698670de2adce21333280b95",
           "path": "packages/policy/package.json"
         },
         {
@@ -7257,7 +7257,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "c152d2b6016faea525679aa11d32dcee0decb060e400549a7116bd8fcc70e62e",
+          "hash": "85d441c7fd1ed136fab9980821eca3202ebd30111237bbfcc2e6071e9c9c6a9d",
           "path": "packages/prompt-store/package.json"
         },
         {
@@ -7659,7 +7659,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "5b02c489ea2a4b4b25ab9711723ec5c13995ee4dfaf8d4c68d640e85778602fa",
+          "hash": "982fe89ec7bb59626df80fa580570a989fb4060ac6ba8d7d0b266c06c13c79fc",
           "path": "packages/repomesh-bridge/package.json"
         },
         {
@@ -7839,7 +7839,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "169c6b9ad4e73a5af24a8608dfdad98a569375ee6d4f6f00dbfeeae83b51fa4a",
+          "hash": "dd0f6233e0f553a8e47316b2ee61ced7f780442c4895a25958d680ec31785949",
           "path": "CHANGELOG.md"
         },
         {
@@ -7871,36 +7871,40 @@
           "path": "MAINTAINERS.md"
         },
         {
-          "hash": "283bb6896449745cbd412f6f9d4b6cb24937e39236d16768152f8f9a3433c215",
+          "hash": "b6141e4882f3108f8a4f8628f19e29f46c61a7f8575512556fed11f09ddb758d",
           "path": "README.es.md"
         },
         {
-          "hash": "8357c825ac8e6d931c97dfe0f27b2dc272a671e386adf8c07dc0fb52983564fc",
+          "hash": "a5db16d8b7cff39e72d0df008864405be40dc968fbc144cbdaf7121c44c0dd39",
           "path": "README.fr.md"
         },
         {
-          "hash": "1ab30a7facb15510a1ff114b7d8ec123167090c8ae4340a9d558803c471d447c",
+          "hash": "cb4f55fc2fa2b73fa386c35b4bff174b312ffd5bc0bd9fa76454762a3187c4da",
           "path": "README.hi.md"
         },
         {
-          "hash": "c3ebb05c4d0ce255d6f5cb32475481f0cc95748b7b81d8a50dbf052e5267e18b",
+          "hash": "34c28e73d1092dbe0e8a87a06565be59ef5294c23444e73b77bf84715bfb9d7f",
           "path": "README.it.md"
         },
         {
-          "hash": "19b747edb64d92cdc35d160e1330eafecb9509c1c6d988abf86fedbc32d18860",
+          "hash": "7e9574a2beba014fcbe816d52ae7ebb1d0fcd689b50d1d5bdf89a19f1c9e98c5",
           "path": "README.ja.md"
         },
         {
-          "hash": "54b7b598e86c7bde9dc944b9008eba4a1d729883eecfdcf48255df7eecbdc12e",
+          "hash": "d03aa842d922f92ad8094204c425723122f228f486168eb083cce7c4c8d448eb",
           "path": "README.md"
         },
         {
-          "hash": "461665c1fc24538c59595db023be90d0b8f964f0aff0a1c42b31e4de94f6c9fe",
+          "hash": "c2592fec6735d75b5f41259019b389e5a7b8d66305d98bdfc01f268b3ea72a78",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "5d01d72e27b9e81df68fef62e9ef57413169d66248f87a1420b8d30bdf7204db",
+          "hash": "8990f2d25b6211f1e1d6ad42e1aad80aa0d20eb5444881a22357d8a2103c80c3",
           "path": "README.zh.md"
+        },
+        {
+          "hash": "bd72694d56b8649df9af0548351edf6e656020b13fe0efe19af06294cebe7e98",
+          "path": "ROADMAP.md"
         },
         {
           "hash": "c7d245f3ffc78d05809fa381d3b8c41b2fee842b8995b78a0b94111c64988b79",
@@ -7931,7 +7935,7 @@
           "path": "node.json"
         },
         {
-          "hash": "b2b248aa3e9c65b197873b2fd71318cb35bebb85ca22eb54daa9a7f4e637e7cd",
+          "hash": "be78e0c1bf3c64538f88a34bacdcc371b67411a8b2ba58e69df0ed25b05f1407",
           "path": "package.json"
         },
         {
@@ -7958,7 +7962,7 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 2,
+      "dynamicReads": 3,
       "dynamicSpawns": 4,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
@@ -8127,6 +8131,13 @@
           ],
           "hash": "0728014a43ad8632cb868e3098efecdc32474f3a03e8928d7608a5758239acab",
           "path": "scripts/check-bundle-types.mjs",
+          "sequences": []
+        },
+        {
+          "entry": "readJson",
+          "entryRule": 1,
+          "hash": "f8368f421893f951be23873b861a4912eae20542b53748e174c38891a31f2be5",
+          "path": "scripts/check-site-version.mjs",
           "sequences": []
         },
         {
@@ -8315,7 +8326,7 @@
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "613531648f26f8af95c35d2b88ed3dc5a427be144fefa7b88cbd270264e709c8",
+          "hash": "4f10d2d8efded3ad42748c0916cdc9a73570c3cd2018d8aaaeb6f5fd110d385f",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -8331,7 +8342,7 @@
           "path": "site/src/content/docs/handbook/usage.md"
         },
         {
-          "hash": "2e97cc0462d524da3b95fc16607f4a85785a52fefbd17ce8e3e65bb5d1edaae3",
+          "hash": "39c9c13ec28c58773cd3186b315836dd9005d2acfbbdba42417b33e737dd2d93",
           "path": "site/src/content/docs/handbook/whats-new.md"
         },
         {
@@ -8440,7 +8451,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "ceec37cad51114cb92c894cc1ad4d381fa0563de7d82ebd25c509594e8a783f2",
+          "hash": "684a5502054bfcb96e3857c7e6fd1920eb69d407e374501f5c897608a1f88014",
           "importNames": [
             {
               "form": "import",
@@ -8521,7 +8532,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "808a6211a6df56ad0bcccf139caa76bf241328a985ad0bf310d6af67c2bf4ff9",
+          "hash": "4901d8d7fc66e26d40d70e55ec3b0cdbbb390576a2d9df7a0cf0358b9d7f9218",
           "path": "packages/types/package.json"
         },
         {
@@ -8571,9 +8582,17 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
+            "node"
+          ],
+          "step": "Check site version sync"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
             "pnpm"
           ],
-          "step": "5"
+          "step": "6"
         },
         {
           "dir": "",
@@ -8754,7 +8773,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "types",
@@ -9043,6 +9062,11 @@
         },
         {
           "job": "build-and-test",
+          "path": "scripts/check-site-version.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
           "path": "scripts/check-spdx.mjs",
           "runKind": "executes"
         },
@@ -9052,7 +9076,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 40,
+      "runsCount": 41,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -9664,6 +9688,7 @@
           "event": "push",
           "paths": [
             ".github/workflows/pages.yml",
+            "package.json",
             "site/**"
           ]
         },
@@ -10777,8 +10802,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "81814d89a358c61683a12fb01d81d8b228602f4a",
-    "tracked": 219
+    "commit": "a090b58f6d6da8d3b7e7ce764056328351faec64",
+    "tracked": 221
   },
   "landings": [
     {
@@ -10851,6 +10876,22 @@
         }
       ],
       "target": "docker-compose.yml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/check-site-version.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "site/src/site-config.ts",
+          "call": "import",
+          "confidence": "ast"
+        }
+      ],
+      "target": "package.json",
       "writers": []
     },
     {
@@ -10948,6 +10989,11 @@
         {
           "by": "scripts/check-bundle-types.mjs",
           "call": "readFileSync",
+          "confidence": "ast"
+        },
+        {
+          "by": "scripts/check-site-version.mjs",
+          "call": "literal",
           "confidence": "ast"
         }
       ],
@@ -11090,6 +11136,17 @@
     {
       "readers": [
         {
+          "by": "scripts/check-site-version.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/content/docs/handbook/index.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "packages/node/tests/signed-requests.test.ts",
           "call": "readFileSync",
           "confidence": "ast",
@@ -11097,6 +11154,17 @@
         }
       ],
       "target": "site/src/content/docs/handbook/security.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "scripts/check-site-version.mjs",
+          "call": "readFileSync",
+          "confidence": "ast"
+        }
+      ],
+      "target": "site/src/site-config.ts",
       "writers": []
     }
   ],
@@ -11107,11 +11175,12 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "name": "@cognate/agent-identity",
       "path": "packages/agent-identity/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "0.2.0"
@@ -11119,6 +11188,7 @@
     {
       "name": "@cognate/civility-kernel",
       "path": "packages/civility-kernel/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "1.1.0"
@@ -11128,11 +11198,12 @@
       "path": "packages/cognate/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "name": "@cognate/model-registry",
       "path": "packages/model-registry/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "1.0.0"
@@ -11140,6 +11211,7 @@
     {
       "name": "@cognate/node",
       "path": "packages/node/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "0.2.0"
@@ -11147,6 +11219,7 @@
     {
       "name": "@cognate/policy",
       "path": "packages/policy/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "0.2.0"
@@ -11154,6 +11227,7 @@
     {
       "name": "@cognate/prompt-store",
       "path": "packages/prompt-store/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "0.2.0"
@@ -11161,6 +11235,7 @@
     {
       "name": "@cognate/repomesh-bridge",
       "path": "packages/repomesh-bridge/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "0.2.0"
@@ -11168,6 +11243,7 @@
     {
       "name": "@cognate/types",
       "path": "packages/types/package.json",
+      "private": true,
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "1.0.0"
@@ -12012,7 +12088,7 @@
       "name": "@mcptoolshop/cognate",
       "purl": "pkg:npm/%40mcptoolshop/cognate",
       "repository": "https://github.com/mcp-tool-shop-org/cognate",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ],
   "submodules": [],
