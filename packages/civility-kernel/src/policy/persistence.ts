@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { z } from "zod";
 import { PreferencePolicy } from "./types.js";
 

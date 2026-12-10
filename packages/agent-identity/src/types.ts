@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Agent identity registry types — pure, serializable, zero side effects.
  */

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Cognate Signed Requests Middleware — `cognate-request-v1` (PR a)
  *

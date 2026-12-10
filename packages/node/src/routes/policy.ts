@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { randomUUID } from "node:crypto";
 import type { ServerResponse } from "http";
 import { evaluatePolicy } from "@cognate/policy";

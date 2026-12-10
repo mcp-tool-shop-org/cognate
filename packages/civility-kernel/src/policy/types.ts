@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // Types for the Civility Kernel preference-governed agent system
 
 export type WeightKey = string;

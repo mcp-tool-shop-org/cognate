@@ -1,5 +1,7 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
- * RepoMesh verification bridge — real implementation over @mcptoolshop/repomesh.
+ * RepoMesh verification bridge ï¿½ real implementation over @mcptoolshop/repomesh.
  */
 
 import {

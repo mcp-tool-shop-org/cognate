@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Snapshots of the three Cognate states. These files are the records a restart
  * shows. They are not the event log. The log is Attestia's.

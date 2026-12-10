@@ -13,7 +13,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "aaf4b624256b72015bffb6e1f28195e2273ced85a0d0416cc8d46403363d6515",
+          "hash": "8928086de99faed8253a4484e17e026d491a31933b6f7bde813f0ae1e0a14d44",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -74,11 +74,11 @@
             "revokeCapability",
             "rotateAgentKey"
           ],
-          "hash": "9044c6f61efe96dae4b717932dfffdd65efbcf2e33de04f7393f79bc5fb9b555",
+          "hash": "983a0dece1ea6e4470ecec7b17efc94860968afa04714db60077078dc6d619db",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "ActorId",
@@ -127,7 +127,7 @@
           "path": "packages/agent-identity/src/identity.ts"
         },
         {
-          "hash": "4b237542a458839d85162145672436be8c08bb9d0897243df9fe2f742df68963",
+          "hash": "668766a2a27b05844766fadd9c9fe7a7c563b58d3a4dfeeffde9522f338ffb4e",
           "importOrder": [
             "packages/agent-identity/src/types.ts",
             "packages/agent-identity/src/vc-types.ts",
@@ -144,11 +144,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "0ba35d69acc1ec28f1af99fdf01fbed4d7eb528023f94527c213b042920a2424",
+          "hash": "bc16a356601dada7f2d930583cc11ef82a3da744e6d2d6abdf2d85bb04dd3387",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "ActorId",
@@ -191,11 +191,11 @@
             "hashCanonical",
             "verifyProofStructure"
           ],
-          "hash": "743f586c435b8232f0261d284499deaee73e5484cbdf41d17a2c0e8dc947f47b",
+          "hash": "3531f08cd00e7ac025ec6f14a24d70b062c42aaf634a09219b8e059bb0130313",
           "importNames": [
             {
               "form": "import",
-              "line": 12,
+              "line": 14,
               "names": [
                 {
                   "name": "HashId",
@@ -226,15 +226,15 @@
           "path": "packages/agent-identity/src/vc-export.ts"
         },
         {
-          "hash": "90a46eff74c4bc9c066d6cf56622a219f37b757955b47bdad194c63f1e1df6cb",
+          "hash": "f19bee1c55a2296619f2522f18bf82e20a8bb8b97ca424d89b11f82d63399785",
           "path": "packages/agent-identity/src/vc-types.ts"
         },
         {
-          "hash": "b9a081f7f70dfa16a744708a5906c2f0e6f0489efbc29d5f30b1ab975766bc87",
+          "hash": "b8ad63da8978d3e75229f91e36fd8b7f8f461b5e06da25fe00d4a0b21a171360",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -264,11 +264,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "f803f1e72a6f71982f0cf3367b04cb7a0e9f3ecc4ed640c5b6e4204eb00cd180",
+          "hash": "2a739f4346d43ff6bdbacfceac0d8ebc130fa09f0cc6d4ed629188f461165bb7",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -303,11 +303,11 @@
           "path": "packages/agent-identity/tsconfig.json"
         },
         {
-          "hash": "ca245a53d2f87c52408e68d78137d760ac68954828af9e416dfbab66a548fcdc",
+          "hash": "80686a0610519edf99e0d63b054b211347b16847276e1e50e6e0e90dc6b7cebc",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -381,29 +381,29 @@
             {
               "in": "sha256Canonical",
               "kind": "throw",
-              "line": 53
+              "line": 55
             },
             {
               "in": "computeDecisionDigests",
               "kind": "throw",
-              "line": 68
+              "line": 70
             },
             {
               "in": "attestDecision",
               "kind": "catch",
-              "line": 143
+              "line": 145
             },
             {
               "in": "attestDecision",
               "kind": "throw",
-              "line": 144
+              "line": 146
             }
           ],
-          "hash": "604e727fc57f2b0584219cf2f3ca370a1551632a29ab6fe9be136f73888d44ec",
+          "hash": "baa79fa0b13705c3f112af5de253158896757a2991b976dbec38459b4d94b399",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "canonicalize"
@@ -415,7 +415,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "HashId",
@@ -428,7 +428,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 14,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -469,7 +469,7 @@
           "path": "packages/civility-kernel/src/attestation.ts"
         },
         {
-          "hash": "5502c962bbe88126c0c5dcfb2a1a2d6616b5b9f47ae09b54ba1ef21d21c8b027",
+          "hash": "75d34a24507564c992deba320000ee97508ef94ba24eb3c0cbd353909f5c2e56",
           "importOrder": [
             "packages/civility-kernel/src/policy/explain.ts",
             "packages/civility-kernel/src/policy/features.ts",
@@ -528,7 +528,7 @@
           "reexportsOnly": true
         },
         {
-          "hash": "71dc5385858b3b41e9cfb2e8c5244b6510024c670a9eb83768c6c4dd0b66d924",
+          "hash": "287ebd7ac62e608787532c974f045d7d04233ff23dfb8f75a2421d740cefd94e",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/persistence.ts"
@@ -543,7 +543,7 @@
           "exports": [
             "canonicalizePolicy"
           ],
-          "hash": "1d41c993082452db8aee32059e9141d983e4b3badd44db0a4d0860aaec15af68",
+          "hash": "f9c64efab0bdb56b3b8cafd8ee313b5efd1eaf74b6950dc7754a1990cb3e95a6",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/constraints.ts"
@@ -558,11 +558,11 @@
           "exports": [
             "registerDefaultConstraints"
           ],
-          "hash": "2e7fff9f604020cc23e603556bf6efbe245fdd3ae7fafe6f8777d516d466604b",
+          "hash": "031a1170b679350052a99c16997c9041aaf9d04708652ffb8cc6c23f26e577ce",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "z"
@@ -590,11 +590,11 @@
             "computeCacheKey",
             "matchesContext"
           ],
-          "hash": "c148869fdaa4831c318bf753b9db6709a1b4df9f729b8d14cb6156f39de8478e",
+          "hash": "fb2cdac56d72498a72e2adf488bacdebbdac7b83b113779dd19a9e833f2c5aff",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "canonicalize"
@@ -617,7 +617,7 @@
           "path": "packages/civility-kernel/src/policy/context.ts"
         },
         {
-          "hash": "077091744118ce2fda962be2ca63eb9033c8e5b3bd2d649fc21dd6c2b67b067a",
+          "hash": "f94db54ec33dad5f994e4489da3ba5b7fed1c6a0f2674b8fb6cba6a0a2121cc3",
           "importsFiles": [
             "packages/civility-kernel/src/policy/constraints.ts",
             "packages/civility-kernel/src/policy/context.ts",
@@ -630,7 +630,7 @@
           "exports": [
             "diffPolicy"
           ],
-          "hash": "7e6a7597ea7a0aa9daa54099de1b58ed4db0ad2899274d3a376e0e11cea714b6",
+          "hash": "7a7145f32746e0171b7d61bed3f4aaee3b7e20f8d8ab542c3f10c42f6da03cb6",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/constraints.ts"
@@ -645,7 +645,7 @@
           "exports": [
             "explainPolicy"
           ],
-          "hash": "f5e7ea0577d4dd9cbac9b44b0207e38ce9f953ab5f4d293fe81752b852756d0e",
+          "hash": "d629308e82518fe23a10e46fb643560c1806b05f8ae77b59c6c44e3cac372542",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/constraints.ts"
@@ -661,7 +661,7 @@
             "annotatePlanWithTags",
             "extractTags"
           ],
-          "hash": "023b5ac48838e1943de7602f9b986fe713d6345286aaa3aa7bedbad477d0510a",
+          "hash": "c6c48db211d8a94d64e594d2616ef26984e32845de0e75579de37e67f9c9f844",
           "importsFiles": [
             "packages/civility-kernel/src/policy/types.ts"
           ],
@@ -671,7 +671,7 @@
           "exports": [
             "createKernel"
           ],
-          "hash": "90dcc522474e934e6afa594378210418e968714b1f16ed032fbc6736da982352",
+          "hash": "872302a2324c817db9b103ad0d508712bc91f7730980ed6fe37189b291f96301",
           "importOrder": [
             "packages/civility-kernel/src/policy/constraints.ts",
             "packages/civility-kernel/src/policy/scoring.ts",
@@ -699,7 +699,7 @@
             "applyPolicyProposal",
             "proposePolicyUpdates"
           ],
-          "hash": "a42ab34b58a7685625bb579036b25d11ea1eab8e12aee7397641a1937e107020",
+          "hash": "cb7df18b608f8d78fe7ddbb9dc7199aeaf200846cbb515061d100c30aac21612",
           "importsFiles": [
             "packages/civility-kernel/src/policy/types.ts"
           ],
@@ -709,7 +709,7 @@
           "exports": [
             "lintPolicy"
           ],
-          "hash": "85b9e01012a9feb769534fa49e78e4bdef6b9baea6a976451dcf613df8fbbcab",
+          "hash": "f575736c618a1ac70c8cd95dbb22719aee8b1862c19ef79f5b4385ccf4f70337",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/constraints.ts",
@@ -727,7 +727,7 @@
             "feedbackFromMcpResult",
             "planFromMcpToolCall"
           ],
-          "hash": "57a86ee22959ba58350f9cf039548ea9a3f3fe99efea2adbd648d62b527aa18f",
+          "hash": "2718afde112d85178f628e67af866c27828ca9508f6ab27d37bc3f32ec41dbdc",
           "importOrder": [
             "packages/civility-kernel/src/policy/types.ts",
             "packages/civility-kernel/src/policy/learning.ts"
@@ -747,14 +747,14 @@
             {
               "in": "loadPolicy",
               "kind": "throw",
-              "line": 53
+              "line": 55
             }
           ],
-          "hash": "fddada12ba4cf547cff7c725532689b5ebdbeaf6f05385fee21ae0a0432379c8",
+          "hash": "2fad834f5e8dd8c324aad124d88eae62a634c9cf46edf4a0d13ee8679dfaec9e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "z"
@@ -780,22 +780,22 @@
           "exports": [
             "registerDefaultScorers"
           ],
-          "hash": "e20314b8e0aca6c71aa5976cc3c6a951cb2e21d31c40a1dc56f05abc009e7264",
+          "hash": "4b0a02150dbbb4a8172e11b3c99f62a82692b14cdb401c6cf881347491f7ef43",
           "importsFiles": [
             "packages/civility-kernel/src/policy/types.ts"
           ],
           "path": "packages/civility-kernel/src/policy/scoring.ts"
         },
         {
-          "hash": "791809e411e63e1ba02a0051c70e3ee8fe6a4ded38107b92525d385a6cd042ee",
+          "hash": "1806546458b3fb785217af771170927034eb906c6fc51948c42dc84894ddc3b1",
           "path": "packages/civility-kernel/src/policy/types.ts"
         },
         {
-          "hash": "1f56a287509f741c8641cb4f732fc9518940bc9f0643b745a0b62d6b40c5d54c",
+          "hash": "36241b321a1775f31d794aae1469fc9210d0eea346af2e8dd3d7a9faf56eca0a",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -834,11 +834,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "80be793c79bb6b9974bb6ca62abb0a05c54d87f3c415f8e124009cd8e7edf835",
+          "hash": "0deb10ad58e1835ca18523a2125e5261e59c9bc3a11a7f47c8a0a7089ab54e44",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -856,7 +856,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "canonicalize"
@@ -868,7 +868,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "InMemoryEventStore"
@@ -880,7 +880,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "createRegistry"
@@ -898,7 +898,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "ActorId",
@@ -968,11 +968,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "3c605926b33d6c174245df07cb41565fc42097aeb1e589d5dfe0d5eef84eb1ea",
+          "hash": "8008af13e3a56e9f252e316b3fa239834ee3a65183000d75eba4163f14f00784",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1002,11 +1002,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "4993b4ddac7d7308bd4f99b68d423a91ede0038b66573d1f9f360ea47d6dbc93",
+          "hash": "e0bd0f9da9b3da33bb8639d3e5785eaf1f666ea94f9b5ff64a5c3c7040991217",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1038,11 +1038,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "fcb6472a5508c77f371a9bb1d58a00d8fc8cdca070cdda937c5436ea42e16947",
+          "hash": "f73e4110bc61050a3182d74819587ca1cac8cb9216134ddffdfc38a8d267a19e",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "describe"
@@ -1060,7 +1060,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "canonicalize"
@@ -1101,11 +1101,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "ec00d9caa45550b4a496c40d78a86d3a2f7d8a70789c5c8e3bd58ca89725fff3",
+          "hash": "8ee21fee2a5c5b463526af7917b2f24b56152f85f4decc7e1e5b003a36b15fde",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1123,7 +1123,7 @@
             },
             {
               "form": "dynamic",
-              "line": 50,
+              "line": 52,
               "names": [
                 {
                   "name": "z"
@@ -1151,11 +1151,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8c5c3ce03638abb1eef014f423d3b1207582ce05640ce59357783af80c64051f",
+          "hash": "5c29479eaf621ab26656fcb4e05630461d9c7575953b4e02ac1530b2e05c1653",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1186,11 +1186,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "30d52e7832ef34593a359d6a5a8fdb2c60fb90b42d119e74c200931065def0b3",
+          "hash": "5f762b0a4c80b3c13f15d3db4cb2e4a8cedbdfafa276502778a5538167251e42",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1208,7 +1208,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -1220,7 +1220,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "canonicalize"
@@ -1252,11 +1252,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d44da7f513fa17530aff6e9f9353d2ca49238ab1971d3f007f134d640e276129",
+          "hash": "0d7919713d94f9901620308acbce36328b54d1a4a193a7b11e44c2afeec874f7",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1295,11 +1295,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "c85d22f6b76ea8d2436e3c8d1e23432c333697e3f4eb60cbe66eea67361079cf",
+          "hash": "9282f6b022508da3c16403c991b4e6353af8085e7523af86c5cf1e3922e214a0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1330,11 +1330,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "22b3f92f54c4efc665c2707f7e1653fe03fdb60e0eca9863f2db960e7a045608",
+          "hash": "c3b8b888bb01d2614633f191e6584de1d5a9fee60b8bfaaf69c9a9b617523867",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1371,11 +1371,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1cc1a8a7d04e13f705012a3441c6f2dfcf6945184d8a7d8ba154c3137f7aed08",
+          "hash": "6ca3cbf96774e233bbaeda4df81947780b580bff5d1b461594ecd3935f2249ed",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1406,11 +1406,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "dc1347a34f9f3c0a277842ab17034d29c7ff4922a578c89fa6296d27d2651e63",
+          "hash": "68f519ef8d631b93845b38c07f89c2f6cdbb0046110c87336d29d9de364b7454",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1449,11 +1449,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6680947d64792b27ca13999d4a1e4444cd13fb844557396ede5fb4a928273da7",
+          "hash": "cf0ebe4d287170c07c7a7f906d61c481b5b4635cf2af98b51327037e3b23b078",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1490,11 +1490,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "569373ed3c76d8f2b747f607430641916427e6d620308372572aba62821f04a1",
+          "hash": "fd69e2cfb13516f3278874b8d16ac8025accd307b0c7d904be8eeebf45173595",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1525,11 +1525,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6d892e810e71f40450454bdcb02f81b6431b9dee51ffeaf39a4caf9340128fdb",
+          "hash": "b4aae0e6b98a3a25a6e159dba8e4cfac72e027da9dc3b704955738762d1f3e0b",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1568,11 +1568,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "abcdb79495a3829fbc224771243390de2dc887ede79d5142730c6d905fb721d2",
+          "hash": "abc59032eef2e42f7d89c20257039d2cbe9702d13043bbffe49708db13de0506",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1602,11 +1602,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "f00248a86de7431dec4cf9becd965d575010ca7d726034312d143a9f9c34bc47",
+          "hash": "e776f2d3f6fdfbe57020f7577d6f088f01b5e524f95667aafdd50c3ac8ac1f11",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1636,11 +1636,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "699cce95362b84e26f904ea25ceda75eebcdf93a774c0303275219abf37b8cb1",
+          "hash": "7b5252fdf68adda21f6a082a6dac05d9d6092212cfab96ec258d2f9c39b954b5",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1671,11 +1671,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "7548a4ee60bd081c5cb90f40379551d33dd38f0be8e47dacd38ebc44d9a6da23",
+          "hash": "30456cd26299820c686201fc20c9fb4939f971720ad166a894b7247efcf4b58a",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -1709,11 +1709,11 @@
           "path": "packages/civility-kernel/tsconfig.json"
         },
         {
-          "hash": "06f506e3851bece815c796675180dd641e3c3f180914883b0dc566c72986f5fb",
+          "hash": "3f10a33783a8d3d38b26101cdf7ab72b20663d8d440733e6378d7f180a0cfe91",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -1811,24 +1811,24 @@
             {
               "in": "installedPackage",
               "kind": "throw",
-              "line": 35
+              "line": 37
             },
             {
               "in": "vendored",
               "kind": "throw",
-              "line": 50
+              "line": 52
             }
           ],
-          "hash": "21762289d35bb568fb44faf3d36945e59d284c0c6c346420bf9dcc0c36249d26",
+          "hash": "4992fc51f5ecd93f16e02b73de12887cf2884aba2826e0787c9df96ee56d6533",
           "path": "packages/cognate/scripts/vendor-types.mjs",
           "sequences": []
         },
         {
-          "hash": "4b78eb53aeccbbd04005bfbebbc12840a2215e60c10d88d2f0d25f94f531ed94",
+          "hash": "0e75d6d976e71cce870313aeead98de598e6443f3eecbd00da6962cf71ed73a1",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -1855,11 +1855,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "b28e4cf0e25bbb1afb4fd1f27dbf7c7120a305cf0eb9ed8794ab64d96cb3616d",
+          "hash": "48c3a1e43f2078bac7fb529a2456617ce4c08044b07347abec442acad30f0ce2",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -1886,11 +1886,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "271b2532c55a22fce0462ba2c17516c453ec0a05446e4ef80d39043f91960f81",
+          "hash": "18a09d5b9805eecfcb13a8e7e4c36dac79e3cae5ac76b7f0c50a0a2507b6ad41",
           "importNames": [
             {
               "form": "reexport",
-              "line": 13,
+              "line": 15,
               "names": [
                 {
                   "name": "*"
@@ -1902,7 +1902,7 @@
             },
             {
               "form": "reexport",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "*"
@@ -1914,7 +1914,7 @@
             },
             {
               "form": "reexport",
-              "line": 15,
+              "line": 17,
               "names": [
                 {
                   "name": "*"
@@ -1926,7 +1926,7 @@
             },
             {
               "form": "reexport",
-              "line": 16,
+              "line": 18,
               "names": [
                 {
                   "name": "*"
@@ -1938,7 +1938,7 @@
             },
             {
               "form": "reexport",
-              "line": 17,
+              "line": 19,
               "names": [
                 {
                   "name": "*"
@@ -1950,7 +1950,7 @@
             },
             {
               "form": "reexport",
-              "line": 18,
+              "line": 20,
               "names": [
                 {
                   "name": "*"
@@ -1962,7 +1962,7 @@
             },
             {
               "form": "reexport",
-              "line": 19,
+              "line": 21,
               "names": [
                 {
                   "name": "*"
@@ -2025,11 +2025,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "8c9429cfb6cf2525bfe26da724ea36999174413211539a96fb0f30a53ee5d355",
+          "hash": "425f77dfb4c281faf7b36ffe542b2216320b651e94df51740ee7ab49dc17a210",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -2056,11 +2056,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "d8d8aeea2986f32d817f399fc160d6a953d34bf3f80f1468ee63194136e4fc2e",
+          "hash": "4c67260eba280161f5a16bf29d2f45b82e57ce28b8f33c585a9c262d6e2739a9",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -2087,11 +2087,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "5dab373ea017dd96cb0574b0da4365f2174ae34e34d027940e683016182d7423",
+          "hash": "e1a3b2138fd89c3ee452676378909ea89b3edbc24394373ff396010d4d756be7",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -2118,11 +2118,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "0432b127bf485b95f58b404fa78675c8f8e67fdfdc8e6bee002035ffb098437f",
+          "hash": "92653ebbd07ced906803d3f7d5e5509f11474da9ef6523ef7f8943c3c0d87929",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -2149,11 +2149,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "acb2a0cfcaf2e6009fe4350c1194d330e83fcc1eed1bb0142c106c47b5470330",
+          "hash": "748d2124fb0712075c3a4bedea7a490a9b9c9e59732d95deff682684f0b7cdea",
           "importNames": [
             {
               "form": "reexport",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "*"
@@ -2180,11 +2180,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "4c7fecd4c1909b53d148db388a71b86febb17f1ba2824d8877061582695f52ab",
+          "hash": "79eaaa74afcf581f6060ce8847b60aa8bd6f47d96b888b6e2f346e548394afc8",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -2231,11 +2231,11 @@
           "path": "packages/cognate/tsconfig.json"
         },
         {
-          "hash": "dc47e06a73beaf7df2e154d618c7e74e51b0b93f10a76bfa61298dab14714c25",
+          "hash": "e669a5f5af298ee820c5cc73cf6b4d1ca49bd013000514932476b4236cdc3f9e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -2255,11 +2255,11 @@
           "path": "packages/cognate/tsup.config.ts"
         },
         {
-          "hash": "316a7807e4cf85ddb1af7c951b9fbd4c42c900386402069711d4da9f547c5285",
+          "hash": "cad6e9892813b91728e826e73cb96b6a25bb09a2c2d580f9dd6619cad3a2bee6",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -2361,69 +2361,69 @@
             {
               "in": "appendOrThrow",
               "kind": "catch",
-              "line": 74
+              "line": 76
             },
             {
               "in": "appendOrThrow",
               "kind": "throw",
-              "line": 75
+              "line": 77
             },
             {
               "in": "attestEvaluation",
               "kind": "throw",
-              "line": 97
+              "line": 99
             },
             {
               "in": "attestTransitionVersion",
               "kind": "catch",
-              "line": 214
+              "line": 216
             },
             {
               "in": "attestTransitionVersion",
               "kind": "throw",
-              "line": 215
+              "line": 217
             },
             {
               "in": "attestRunPreRegistered",
               "kind": "throw",
-              "line": 253
+              "line": 255
             },
             {
               "in": "attestRunPreRegistered",
               "kind": "catch",
-              "line": 271
+              "line": 273
             },
             {
               "in": "attestRunPreRegistered",
               "kind": "throw",
-              "line": 272
+              "line": 274
             },
             {
               "in": "attestRunCompleted",
               "kind": "throw",
-              "line": 318
+              "line": 320
             },
             {
               "in": "attestRunCompleted",
               "kind": "throw",
-              "line": 332
+              "line": 334
             },
             {
               "in": "attestRunCompleted",
               "kind": "catch",
-              "line": 355
+              "line": 357
             },
             {
               "in": "attestRunCompleted",
               "kind": "throw",
-              "line": 356
+              "line": 358
             }
           ],
-          "hash": "2ecd494d71e22feacdd6d38cbcac132d479535233559ea4698f04d869b1c5009",
+          "hash": "24239fa4c0aab118934c989b1c797268237c45480d86bf806484ccc90b46b0a9",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "Evaluation",
@@ -2452,7 +2452,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -2469,7 +2469,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "MerkleTree"
@@ -2503,7 +2503,7 @@
           "path": "packages/model-registry/src/attestation.ts"
         },
         {
-          "hash": "e90c273f9c59123cd747ec3a306e934203c3d5f85182456ca3bbc5312bc6cf36",
+          "hash": "42b8059ebfecf0fad26d39951bdd3570620341a4a926f56efdc6e26601c26edf",
           "importOrder": [
             "packages/model-registry/src/registry.ts",
             "packages/model-registry/src/types.ts",
@@ -2540,184 +2540,184 @@
             {
               "in": "registerModel",
               "kind": "throw",
-              "line": 130
+              "line": 132
             },
             {
               "in": "registerVersion",
               "kind": "throw",
-              "line": 155
+              "line": 157
             },
             {
               "in": "registerVersion",
               "kind": "throw",
-              "line": 164
+              "line": 166
             },
             {
               "in": "registerVersion",
               "kind": "throw",
-              "line": 172
+              "line": 174
             },
             {
               "in": "registerVersion",
               "kind": "throw",
-              "line": 179
+              "line": 181
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 217
+              "line": 219
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 225
+              "line": 227
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 234
+              "line": 236
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 244
+              "line": 246
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 252
+              "line": 254
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 260
+              "line": 262
             },
             {
               "in": "transitionVersion",
               "kind": "throw",
-              "line": 269
+              "line": 271
             },
             {
               "in": "recordEvaluation",
               "kind": "throw",
-              "line": 320
+              "line": 322
             },
             {
               "in": "recordEvaluation",
               "kind": "throw",
-              "line": 327
+              "line": 329
             },
             {
               "in": "recordEvaluation",
               "kind": "throw",
-              "line": 334
+              "line": 336
             },
             {
               "in": "recordEvaluation",
               "kind": "throw",
-              "line": 343
+              "line": 345
             },
             {
               "in": "requireNonEmptyString",
               "kind": "throw",
-              "line": 422
+              "line": 424
             },
             {
               "in": "validateHashedIdentifiers",
               "kind": "throw",
-              "line": 449
+              "line": 451
             },
             {
               "in": "validateHashedIdentifiers",
               "kind": "throw",
-              "line": 467
+              "line": 469
             },
             {
               "in": "validateHashedIdentifiers",
               "kind": "throw",
-              "line": 474
+              "line": 476
             },
             {
               "in": "validateHashedIdentifiers",
               "kind": "throw",
-              "line": 482
+              "line": 484
             },
             {
               "in": "validateHashedIdentifiers",
               "kind": "throw",
-              "line": 494
+              "line": 496
             },
             {
               "in": "validateRunPreRegistration",
               "kind": "throw",
-              "line": 542
+              "line": 544
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 584
+              "line": 586
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 591
+              "line": 593
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 600
+              "line": 602
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 616
+              "line": 618
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 627
+              "line": 629
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 637
+              "line": 639
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 644
+              "line": 646
             },
             {
               "in": "validateRunOutcome",
               "kind": "throw",
-              "line": 665
+              "line": 667
             },
             {
               "in": "preRegisterRun",
               "kind": "throw",
-              "line": 699
+              "line": 701
             },
             {
               "in": "recordRunOutcome",
               "kind": "throw",
-              "line": 749
+              "line": 751
             },
             {
               "in": "recordRunOutcome",
               "kind": "throw",
-              "line": 759
+              "line": 761
             },
             {
               "in": "recordRunOutcome",
               "kind": "throw",
-              "line": 769
+              "line": 771
             }
           ],
-          "hash": "49f30f74438e2193d8d4d3ea51a303e76ed95016a1ce8d3c32108b6823dc2ec1",
+          "hash": "a456438e0f722e7d3166bad9f7c7e867d118b30ebf633c80b0654269a38eed54",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "Evaluation",
@@ -2778,11 +2778,11 @@
           "path": "packages/model-registry/src/registry.ts"
         },
         {
-          "hash": "3fbe492ec60cdaba16986759f12bacc3d5029bc2958a9bcd2f6725007c74b6ea",
+          "hash": "43d560951c17e93708b4734a0279936d5f4f73e0dc50233df74a3d49ef5cf3cc",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "ModelVersionStatus",
@@ -2795,7 +2795,7 @@
             },
             {
               "form": "type-import",
-              "line": 52,
+              "line": 54,
               "names": [
                 {
                   "name": "Model",
@@ -2808,7 +2808,7 @@
             },
             {
               "form": "type-import",
-              "line": 54,
+              "line": 56,
               "names": [
                 {
                   "name": "ModelVersion",
@@ -2821,7 +2821,7 @@
             },
             {
               "form": "type-import",
-              "line": 61,
+              "line": 63,
               "names": [
                 {
                   "name": "*",
@@ -2834,7 +2834,7 @@
             },
             {
               "form": "type-import",
-              "line": 64,
+              "line": 66,
               "names": [
                 {
                   "name": "RunPreRegistration",
@@ -2847,7 +2847,7 @@
             },
             {
               "form": "type-import",
-              "line": 67,
+              "line": 69,
               "names": [
                 {
                   "name": "RunOutcome",
@@ -2871,11 +2871,11 @@
           "path": "packages/model-registry/src/types.ts"
         },
         {
-          "hash": "540da9ef33a3a627e381f628651ac8cfc6be6099e752cb574ec396e0755e71b8",
+          "hash": "aed9858d0f1c4dccda0c92a85a50e6723706b5f71a1e13101b0acad5dc577cd7",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -2893,7 +2893,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "Model",
@@ -2935,11 +2935,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "94320161e64d4073e3de7bf8d006470648d30f5382c89f920171f5c002306fe2",
+          "hash": "8a471d725ae68c76b16fe85d04f368c1b559de971ce208b5f3f8d886c75610f0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -2957,7 +2957,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "Evaluation",
@@ -2978,7 +2978,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "MerkleTree"
@@ -3017,11 +3017,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "5f776a3eccebb7cc6256506218652415b447beabecdcd8b1a2e132d869472056",
+          "hash": "7b6c7b3a3d05ddaa2ffdb1a92c3a8346720c379107da843800d1dfdeb7d667dd",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -3039,7 +3039,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "default"
@@ -3051,7 +3051,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "HashId",
@@ -3105,11 +3105,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a12335eb8b5ce842553862439521c22bbf338933ed12af475371a6cab64e25a3",
+          "hash": "b0ee773e97d27a52f612fa0aaa5cb8aa183609b7f5c681d12d035810a7bbb66e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -3127,7 +3127,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "Model",
@@ -3162,11 +3162,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "66e13e685a9590fd271ff9e982ab8edd5c5d803fc9c7e8eb7b895ecef532d9dd",
+          "hash": "2fb2d9b374162d624ecabc695e33565e490bca3d87141f0f9f31a6dea90a58a5",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -3184,7 +3184,7 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 19,
               "names": [
                 {
                   "name": "ActorId",
@@ -3241,11 +3241,11 @@
           "path": "packages/model-registry/tsconfig.json"
         },
         {
-          "hash": "89887b2efb76eb9f28b6efc881740d2823e60524efc56c631108c3da013a9b40",
+          "hash": "7bda75194c956873d25bd942949d3bb5317a03b64c2b15d0c7fb33bab9c772cc",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -3301,7 +3301,7 @@
             "createSignedClient",
             "signHttpRequest"
           ],
-          "hash": "2f352faf1e9141e08733f79eeb4184685913faca3d20160e230a23fc79562785",
+          "hash": "1c3a209dde78a5a21a5ba2f3bdeffc03b4a4a8a2e4cbd2253b72bf045c45ee48",
           "importsFiles": [
             "packages/node/src/middleware/signature.ts"
           ],
@@ -3318,19 +3318,19 @@
             {
               "in": "attestedEvent",
               "kind": "throw",
-              "line": 72
+              "line": 74
             },
             {
               "in": "proveRecordedEvent",
               "kind": "catch",
-              "line": 129
+              "line": 131
             }
           ],
-          "hash": "f34c08b224b71fc94c4b88c4ac933edf97e49ec12e414f695c65e757718c5be2",
+          "hash": "d1cb0c4e30445979dfe860e488cf9f4f4818b737aabfef24c861a7b3ea0252f5",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "StoredEvent",
@@ -3343,7 +3343,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "hashAttestation"
@@ -3375,14 +3375,14 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 47
+              "line": 49
             }
           ],
-          "hash": "d6b794cf67c5bf83b4229f0fe73bbc2d989326c1e0266e0c0973be00d6676d14",
+          "hash": "0f155b9869271ad531781daf897b24a3e8a576b1f33867061825129269ca4bc0",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "verifyRelease"
@@ -3418,35 +3418,35 @@
                 {
                   "inner": [
                     {
-                      "line": 39,
+                      "line": 41,
                       "name": "loadSnapshots",
                       "target": {
                         "file": "packages/node/src/snapshot.ts"
                       }
                     }
                   ],
-                  "line": 18,
+                  "line": 20,
                   "name": "openRuntime",
                   "target": {
                     "file": "packages/node/src/runtime.ts"
                   }
                 },
                 {
-                  "line": 19,
+                  "line": 21,
                   "name": "releaseConfigFromEnv",
                   "target": {
                     "file": "packages/node/src/release-gate.ts"
                   }
                 },
                 {
-                  "line": 20,
+                  "line": 22,
                   "name": "signedRequestsConfigFromEnv",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 29,
+                  "line": 31,
                   "name": "citationRuleFromEnv",
                   "target": {
                     "file": "packages/node/src/routes/evaluations.ts"
@@ -3455,35 +3455,35 @@
                 {
                   "inner": [
                     {
-                      "line": 302,
+                      "line": 304,
                       "name": "validateSignedRequestsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 309,
+                      "line": 311,
                       "name": "validateTenantRootsList",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 322,
+                      "line": 324,
                       "name": "loadTenantRootsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 329,
+                      "line": 331,
                       "name": "createReplayStore",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 360,
+                      "line": 362,
                       "name": "normalizeRequestPathname",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
@@ -3491,27 +3491,27 @@
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 208,
+                      "line": 210,
                       "name": "writeHead",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 209,
+                      "line": 211,
                       "name": "end",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
-                      "line": 181,
+                      "line": 183,
                       "name": "on",
                       "target": null,
                       "via": "readRawBody"
                     },
                     {
                       "branch": "pathname === \"/health\" && method === \"GET\"",
-                      "line": 380,
+                      "line": 382,
                       "name": "handleHealth",
                       "target": {
                         "file": "packages/node/src/routes/health.ts"
@@ -3519,7 +3519,7 @@
                     },
                     {
                       "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                      "line": 401,
+                      "line": 403,
                       "name": "verifySignedRequestAsync",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
@@ -3527,13 +3527,13 @@
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 414,
+                      "line": 416,
                       "name": "onAuthLog",
                       "target": null
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 422,
+                      "line": 424,
                       "name": "UNIFORM_UNAUTHENTICATED_BODY",
                       "passed": true,
                       "target": {
@@ -3542,7 +3542,7 @@
                     }
                   ],
                   "innerTruncated": true,
-                  "line": 38,
+                  "line": 40,
                   "name": "createCognateServer",
                   "target": {
                     "file": "packages/node/src/server.ts"
@@ -3561,11 +3561,11 @@
             "authenticate",
             "extractCredentials"
           ],
-          "hash": "cc25803c02d42b701d923efdd5934f44678524527d5fdcfddcf9b8a3a83c2fb2",
+          "hash": "45a7589ccca8bf6d768eb9faf239d0e8385d4793bacde27b0c94e343c5f8d2a0",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "ActorId",
@@ -3586,7 +3586,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "IdentityRegistryState",
@@ -3599,7 +3599,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 14,
               "names": [
                 {
                   "name": "getAgent"
@@ -3638,7 +3638,7 @@
             "checkRateLimit",
             "createRateLimitState"
           ],
-          "hash": "78b437ba8d02e04e1db11292ca384921dedb8cbdb6f399d3578628108ceeb5de",
+          "hash": "f1788d497d733a1a9cb9bc097d96113d4860f0535f2f863e77ebde11223c1b00",
           "path": "packages/node/src/middleware/rate-limit.ts"
         },
         {
@@ -3675,129 +3675,129 @@
             {
               "in": "deriveKid",
               "kind": "throw",
-              "line": 122
+              "line": 124
             },
             {
               "in": "createEd25519PrivateKeyFromSeedHex",
               "kind": "throw",
-              "line": 129
+              "line": 131
             },
             {
               "in": "createEd25519PublicKeyFromBase64Url",
               "kind": "throw",
-              "line": 141
+              "line": 143
             },
             {
               "in": "normalizeRequestPathname",
               "kind": "catch",
-              "line": 239
+              "line": 241
             },
             {
               "in": "verifyCanonicalRequestSignature",
               "kind": "catch",
-              "line": 358
+              "line": 360
             },
             {
               "in": "isJcsCanonicalJsonBytes",
               "kind": "catch",
-              "line": 377
+              "line": 379
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 553
+              "line": 555
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 560
+              "line": 562
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 569
+              "line": 571
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 576
+              "line": 578
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 583
+              "line": 585
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 590
+              "line": 592
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 602
+              "line": 604
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 630
+              "line": 632
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 637
+              "line": 639
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "catch",
-              "line": 647
+              "line": 649
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 648
+              "line": 650
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 655
+              "line": 657
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 663
+              "line": 665
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 671
+              "line": 673
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 689
+              "line": 691
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 697
+              "line": 699
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 703
+              "line": 705
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 708
+              "line": 710
             }
           ],
-          "hash": "f04a02dd61fd5e57432c44987f2a176d7f144dbc7536fc983e338a30569a8e88",
+          "hash": "2b694df65781b612e925591f1eae961b5e0809f7fc8b135e012338d494ba5b13",
           "importNames": [
             {
               "form": "import",
-              "line": 20,
+              "line": 22,
               "names": [
                 {
                   "name": "canonicalize"
@@ -3809,7 +3809,7 @@
             },
             {
               "form": "import",
-              "line": 21,
+              "line": 23,
               "names": [
                 {
                   "name": "ActorId",
@@ -3846,7 +3846,7 @@
             },
             {
               "form": "import",
-              "line": 30,
+              "line": 32,
               "names": [
                 {
                   "name": "getAgent"
@@ -3888,7 +3888,7 @@
             {
               "calls": [
                 {
-                  "line": 269,
+                  "line": 271,
                   "name": "charCodeAt",
                   "target": null
                 }
@@ -3901,7 +3901,7 @@
             {
               "calls": [
                 {
-                  "line": 376,
+                  "line": 378,
                   "name": "equals",
                   "target": null
                 }
@@ -3914,14 +3914,14 @@
             {
               "calls": [
                 {
-                  "line": 269,
+                  "line": 271,
                   "name": "charCodeAt",
                   "target": null,
                   "via": "isValidRequestPath"
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 821,
+                  "line": 823,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
@@ -3929,31 +3929,31 @@
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 828,
+                  "line": 830,
                   "name": "onLogModeWarning",
                   "target": null
                 },
                 {
                   "branch": "rootEntry.kid !== keyIdHeader",
-                  "line": 874,
+                  "line": 876,
                   "name": "hasSeen",
                   "target": null,
                   "via": "refuseAfterDummyVerify"
                 },
                 {
-                  "line": 899,
+                  "line": 901,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
                   }
                 },
                 {
-                  "line": 934,
+                  "line": 936,
                   "name": "hasSeen",
                   "target": null
                 },
                 {
-                  "line": 944,
+                  "line": 946,
                   "name": "recordVerified",
                   "target": null
                 }
@@ -3966,14 +3966,14 @@
             {
               "calls": [
                 {
-                  "line": 269,
+                  "line": 271,
                   "name": "charCodeAt",
                   "target": null,
                   "via": "isValidRequestPath"
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 821,
+                  "line": 823,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
@@ -3982,21 +3982,21 @@
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 828,
+                  "line": 830,
                   "name": "onLogModeWarning",
                   "target": null,
                   "via": "verifySignedRequest"
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 874,
+                  "line": 876,
                   "name": "hasSeen",
                   "target": null,
                   "via": "refuseAfterDummyVerify"
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 899,
+                  "line": 901,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
@@ -4005,39 +4005,39 @@
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 934,
+                  "line": 936,
                   "name": "hasSeen",
                   "target": null,
                   "via": "verifySignedRequest"
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 944,
+                  "line": 946,
                   "name": "recordVerified",
                   "target": null,
                   "via": "verifySignedRequest"
                 },
                 {
                   "branch": "rootEntry.kid !== keyIdHeader",
-                  "line": 1042,
+                  "line": 1043,
                   "name": "hasSeen",
                   "target": null,
                   "via": "refuseAfterDummyVerify"
                 },
                 {
-                  "line": 1066,
+                  "line": 1067,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
                   }
                 },
                 {
-                  "line": 1099,
+                  "line": 1100,
                   "name": "hasSeen",
                   "target": null
                 },
                 {
-                  "line": 1107,
+                  "line": 1108,
                   "name": "recordVerified",
                   "target": null
                 }
@@ -4063,19 +4063,19 @@
             {
               "in": "checkDeploy",
               "kind": "catch",
-              "line": 104
+              "line": 106
             },
             {
               "in": "checkDeploy",
               "kind": "catch",
-              "line": 133
+              "line": 135
             }
           ],
-          "hash": "5e9c48fc0cbec95fd43d169cba17a843e1086049c3a3c643f3d07fb1e4c963b2",
+          "hash": "50dfae9e461636406d5e0905afdb1e209519a0855c7233b34171500ec0740472",
           "importNames": [
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -4102,7 +4102,7 @@
             {
               "calls": [
                 {
-                  "line": 102,
+                  "line": 104,
                   "name": "verifyRelease",
                   "target": null
                 }
@@ -4123,14 +4123,14 @@
             {
               "in": "citationRuleFromEnv",
               "kind": "throw",
-              "line": 19
+              "line": 21
             }
           ],
-          "hash": "a2cb7514256f5b54e0938709bcb49245ce1500e2f85ba68218db8a7c6667381d",
+          "hash": "078408781e46cfb50309f7311354ea667e84307c7e2dbe4666b680b124759c9c",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "RequireEvaluationCitations",
@@ -4143,7 +4143,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "Evaluation",
@@ -4175,18 +4175,18 @@
           "exports": [
             "handleHealth"
           ],
-          "hash": "a01b6cb430f713fddb3bcc724f9ad25fe652889e6d0759155a7b6817ad48c2e2",
+          "hash": "cb4c7f6207e5f65cf7a121fedb032c10f4e0cb0a9fab06e38bd361b1d85563fa",
           "path": "packages/node/src/routes/health.ts"
         },
         {
           "exports": [
             "handleIdentity"
           ],
-          "hash": "bdb1b2345b1f5ee12c96f69ed8128bd55705d6d5a9fc17c11c9e3ea93630787f",
+          "hash": "83a6c1faea1596ea96ab4719cdefe81615490fab22d23714666adf69c77ff844",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "createRegistry"
@@ -4216,7 +4216,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "ActorId",
@@ -4278,14 +4278,14 @@
             {
               "in": "handlePolicy",
               "kind": "catch",
-              "line": 54
+              "line": 56
             }
           ],
-          "hash": "7d164ceac08a260d38a918623749b3a46dc46a42d5991a83ef50855e48ac3589",
+          "hash": "e9ab8adc73a64b7fd3097ca312847503f9064c0bd814e488e2401d4f7295976b",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "evaluatePolicy"
@@ -4297,7 +4297,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "Policy",
@@ -4310,7 +4310,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "EvaluationContext",
@@ -4323,7 +4323,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -4363,11 +4363,11 @@
           "exports": [
             "handlePrompts"
           ],
-          "hash": "9a80ca098b07abe487bee8ac2b2d75366c8bd1497dedb4fa8af0061e500a857a",
+          "hash": "eaa73a328b7b5fb9d514343ffd8645b1b7022d837d49607c29bba4bf68d839c3",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "createStore"
@@ -4385,7 +4385,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "Prompt",
@@ -4431,29 +4431,29 @@
             {
               "in": "toRegistryFailure",
               "kind": "throw",
-              "line": 22
+              "line": 24
             },
             {
               "in": "handleRegistry",
               "kind": "catch",
-              "line": 39
+              "line": 41
             },
             {
               "in": "handleRegistry",
               "kind": "catch",
-              "line": 59
+              "line": 61
             },
             {
               "in": "handleRegistry",
               "kind": "catch",
-              "line": 75
+              "line": 77
             }
           ],
-          "hash": "e9bb40816a3214c0764350457c13e8a3bd537b195febf8a5bea2ff366ed66053",
+          "hash": "668fd077bd492d7f05b3de6fe5b4f9195fef6990b73b60fdc88538bc957deaf0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "createRegistry"
@@ -4474,7 +4474,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "RegistryError"
@@ -4486,7 +4486,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "Model",
@@ -4503,7 +4503,7 @@
             },
             {
               "form": "dynamic",
-              "line": 69,
+              "line": 71,
               "names": [
                 {
                   "name": "*"
@@ -4515,7 +4515,7 @@
             },
             {
               "form": "dynamic",
-              "line": 70,
+              "line": 72,
               "names": [
                 {
                   "name": "*"
@@ -4555,11 +4555,11 @@
             "openRuntime",
             "resolveRuntimePaths"
           ],
-          "hash": "efe8fe1d889e4073447f79ba5a30549b5b0ec47d5a5cb9d2aaa41b5b2d46055a",
+          "hash": "6ec79449ffee42b0004e990f51431320e9bf4849a93258191509a7b34842ba54",
           "importNames": [
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "JsonlEventStore"
@@ -4571,7 +4571,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "EventStore",
@@ -4597,7 +4597,7 @@
             {
               "calls": [
                 {
-                  "line": 39,
+                  "line": 41,
                   "name": "loadSnapshots",
                   "target": {
                     "file": "packages/node/src/snapshot.ts"
@@ -4621,79 +4621,79 @@
             {
               "in": "checkHashedValue",
               "kind": "catch",
-              "line": 226
+              "line": 228
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 311
+              "line": 313
             },
             {
               "in": "keep",
               "kind": "catch",
-              "line": 349
+              "line": 351
             },
             {
               "in": "keep",
               "kind": "throw",
-              "line": 353
+              "line": 355
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 393
+              "line": 395
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 451
+              "line": 453
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 537
+              "line": 539
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 695
+              "line": 697
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 700
+              "line": 702
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 861
+              "line": 863
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 866
+              "line": 868
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 894
+              "line": 896
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 899
+              "line": 901
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 1307
+              "line": 1309
             }
           ],
-          "hash": "7d664288df3a2d69dcca199d5e238c77307155fa55dbf418dbdcdcd11f383006",
+          "hash": "ff4fc060d2e0a588dd0422ab29c47bffec24933d39fab61e29c2a546af7f3979",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "ActorId",
@@ -4746,7 +4746,7 @@
             },
             {
               "form": "import",
-              "line": 19,
+              "line": 21,
               "names": [
                 {
                   "name": "EvaluationContext",
@@ -4759,7 +4759,7 @@
             },
             {
               "form": "import",
-              "line": 20,
+              "line": 22,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -4776,7 +4776,7 @@
             },
             {
               "form": "import",
-              "line": 21,
+              "line": 23,
               "names": [
                 {
                   "name": "getActiveCapabilities"
@@ -4794,7 +4794,7 @@
             },
             {
               "form": "import",
-              "line": 22,
+              "line": 24,
               "names": [
                 {
                   "name": "RegistryError"
@@ -4822,7 +4822,7 @@
             },
             {
               "form": "import",
-              "line": 30,
+              "line": 32,
               "names": [
                 {
                   "name": "attestLogOutput"
@@ -4837,7 +4837,7 @@
             },
             {
               "form": "dynamic",
-              "line": 603,
+              "line": 605,
               "names": [
                 {
                   "name": "*"
@@ -4849,7 +4849,7 @@
             },
             {
               "form": "dynamic",
-              "line": 628,
+              "line": 630,
               "names": [
                 {
                   "name": "*"
@@ -4861,7 +4861,7 @@
             },
             {
               "form": "dynamic",
-              "line": 889,
+              "line": 891,
               "names": [
                 {
                   "name": "*"
@@ -4873,7 +4873,7 @@
             },
             {
               "form": "dynamic",
-              "line": 947,
+              "line": 949,
               "names": [
                 {
                   "name": "*"
@@ -4885,7 +4885,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1053,
+              "line": 1055,
               "names": [
                 {
                   "name": "*"
@@ -4897,7 +4897,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1069,
+              "line": 1071,
               "names": [
                 {
                   "name": "*"
@@ -4909,7 +4909,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1141,
+              "line": 1143,
               "names": [
                 {
                   "name": "*"
@@ -4921,7 +4921,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1185,
+              "line": 1187,
               "names": [
                 {
                   "name": "*"
@@ -4983,14 +4983,14 @@
             {
               "calls": [
                 {
-                  "line": 159,
+                  "line": 161,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
                   }
                 },
                 {
-                  "line": 163,
+                  "line": 165,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5005,7 +5005,7 @@
             {
               "calls": [
                 {
-                  "line": 181,
+                  "line": 183,
                   "name": "on",
                   "target": null
                 }
@@ -5018,12 +5018,12 @@
             {
               "calls": [
                 {
-                  "line": 208,
+                  "line": 210,
                   "name": "writeHead",
                   "target": null
                 },
                 {
-                  "line": 209,
+                  "line": 211,
                   "name": "end",
                   "target": null
                 }
@@ -5036,13 +5036,13 @@
             {
               "calls": [
                 {
-                  "line": 208,
+                  "line": 210,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 209,
+                  "line": 211,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5056,20 +5056,20 @@
             {
               "calls": [
                 {
-                  "line": 224,
+                  "line": 226,
                   "name": "validateHashedIdentifiers",
                   "target": {
                     "file": "packages/model-registry/src/index.ts"
                   }
                 },
                 {
-                  "line": 208,
+                  "line": 210,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 209,
+                  "line": 211,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5083,13 +5083,13 @@
             {
               "calls": [
                 {
-                  "line": 208,
+                  "line": 210,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 209,
+                  "line": 211,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5103,35 +5103,35 @@
             {
               "calls": [
                 {
-                  "line": 302,
+                  "line": 304,
                   "name": "validateSignedRequestsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 309,
+                  "line": 311,
                   "name": "validateTenantRootsList",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 322,
+                  "line": 324,
                   "name": "loadTenantRootsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 331,
                   "name": "createReplayStore",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 360,
+                  "line": 362,
                   "name": "normalizeRequestPathname",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5139,27 +5139,27 @@
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 208,
+                  "line": 210,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 209,
+                  "line": 211,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 181,
+                  "line": 183,
                   "name": "on",
                   "target": null,
                   "via": "readRawBody"
                 },
                 {
                   "branch": "pathname === \"/health\" && method === \"GET\"",
-                  "line": 380,
+                  "line": 382,
                   "name": "handleHealth",
                   "target": {
                     "file": "packages/node/src/routes/health.ts"
@@ -5167,7 +5167,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 401,
+                  "line": 403,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5175,13 +5175,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 414,
+                  "line": 416,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 422,
+                  "line": 424,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5190,7 +5190,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 159,
+                  "line": 161,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5199,7 +5199,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 163,
+                  "line": 165,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5208,7 +5208,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 460,
+                  "line": 462,
                   "name": "proveRecordedEvent",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5216,7 +5216,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 462,
+                  "line": 464,
                   "name": "statusForProof",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5224,7 +5224,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 462,
+                  "line": 464,
                   "name": "proofErrorBody",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5232,7 +5232,7 @@
                 },
                 {
                   "branch": "method !== \"POST\"",
-                  "line": 475,
+                  "line": 477,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5240,13 +5240,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 488,
+                  "line": 490,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 496,
+                  "line": 498,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5254,7 +5254,7 @@
                   }
                 },
                 {
-                  "line": 503,
+                  "line": 505,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5262,13 +5262,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 516,
+                  "line": 518,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 524,
+                  "line": 526,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5276,7 +5276,7 @@
                   }
                 },
                 {
-                  "line": 549,
+                  "line": 551,
                   "name": "isJcsCanonicalJsonBytes",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5300,29 +5300,29 @@
             {
               "in": "readJson",
               "kind": "catch",
-              "line": 38
+              "line": 40
             },
             {
               "in": "readJson",
               "kind": "throw",
-              "line": 41
+              "line": 43
             },
             {
               "in": "loadPrompts",
               "kind": "throw",
-              "line": 98
+              "line": 100
             },
             {
               "in": "loadPrompts",
               "kind": "throw",
-              "line": 105
+              "line": 107
             }
           ],
-          "hash": "681c03f1a8325111aa44b96ad968d843dd445b706aaffaee3dd7529cc6cbe690",
+          "hash": "ef94f2510c9e0216e8423490b0bdbae2199a456722e4b898a8b81a5c29ce0658",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5334,7 +5334,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "RegistryState",
@@ -5347,7 +5347,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5359,7 +5359,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "IdentityRegistryState",
@@ -5372,7 +5372,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 14,
               "names": [
                 {
                   "name": "createStore"
@@ -5390,7 +5390,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 15,
               "names": [
                 {
                   "name": "PromptStoreState",
@@ -5403,7 +5403,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "Agent",
@@ -5465,7 +5465,7 @@
             "formatStartupFailure",
             "isDebug"
           ],
-          "hash": "b6f9051218bce11c48d3bfe13cb435f6649932c444ca5347c506db923ecab089",
+          "hash": "51f384689e31b0034eb42ad194379837d65f1e4c3bfdb38980adb3040774515b",
           "path": "packages/node/src/startup-errors.ts"
         },
         {
@@ -5479,11 +5479,11 @@
             "refuseHiddenVersion",
             "versionNotFound"
           ],
-          "hash": "844eb7cecfbb16afae523dbc233c81a0ed65976163b1627088e7b65c56ff0c95",
+          "hash": "fa638981983dfcf9d2c5aa0166d82d86aa62b1d97514d40c1d113fae8453e7ca",
           "importNames": [
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "ActorId",
@@ -5516,11 +5516,11 @@
           "path": "packages/node/src/tenant.ts"
         },
         {
-          "hash": "5cdb9e981d177c59f53115243bd23aff10c6a07bfeb14276d9c67dc55219821a",
+          "hash": "5b4fd280da593d473a7e93506dc0fea282f795db1e6568ed2393d447a5edaabd",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -5538,7 +5538,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "InMemoryEventStore"
@@ -5550,7 +5550,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "attestDecision"
@@ -5586,11 +5586,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "328688e8ba8f222431adde18dd56a8e902834234c26245741dcf59b350892722",
+          "hash": "d2c4b1f05a9de17bf69f4393fd4a0e5a9c7c5c8ffdb5ad38b41b48ebb87a5b48",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -5608,7 +5608,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5629,7 +5629,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 15,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5644,7 +5644,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "createStore"
@@ -5697,11 +5697,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "0a932f04be8577ebdad54bf191f1a3fbcd6a91e2539eb6594aa74f061edbbf5d",
+          "hash": "a2fc3f2e4d6ffdfbc645a95fbabd84cd4fea6add7f511dce910fcabb54a6c2b7",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -5719,7 +5719,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "InMemoryEventStore"
@@ -5731,7 +5731,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5747,7 +5747,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5762,7 +5762,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "createStore"
@@ -5821,11 +5821,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "988ad1387b77ca2f2d6206dbbfd435dafcf2639b27f37089ba9aa9a24d6aa0ef",
+          "hash": "50689b089c5bf2a7e8c359586fc4b7e07f55f857a58c985ba09ee2b6b964204d",
           "importNames": [
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -5843,7 +5843,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "JsonlEventStore"
@@ -5859,7 +5859,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "hashAttestation"
@@ -5878,7 +5878,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5893,7 +5893,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "createRegistry"
@@ -5905,7 +5905,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "createStore"
@@ -5966,11 +5966,11 @@
           "path": "packages/node/tests/fixtures/test-only-tenant-roots.json"
         },
         {
-          "hash": "481f06666f1c8e08b5600d801f7ff2ebf2dc6d243d3ded7457dccd8c8c4e314c",
+          "hash": "1091e3635130cc20ff228efbbe563faf1e29e38d768392bcaa57167e1cdc3df9",
           "importNames": [
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "TenantRootKeyEntry",
@@ -5998,11 +5998,11 @@
           "path": "packages/node/tests/fixtures/test-only-tenant-roots.ts"
         },
         {
-          "hash": "40fa01e4e1b285122b98e63981f08c4fe59560fcea53fe1175d137b61bbb3b56",
+          "hash": "cefa66f8c7c6092adb60a0c6e405dbdeb7401c70a4e0167022513cc070b6e67d",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "afterEach"
@@ -6038,11 +6038,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a26f4e4fa4850a15dbfcab749962627ec83df3b3b854ba18e5a187953d2b904d",
+          "hash": "acd0707984721d944bb881b16a76cdf6c811064f342a053fd36fbb5372ad5e7f",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -6063,7 +6063,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "IdentityRegistryState",
@@ -6076,7 +6076,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6114,11 +6114,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1ff8bb0d316d7304797a48ece501dc32058b61c888d1a0a01674d0ab46d5d346",
+          "hash": "01a3b68f07517532d9c7df293ef763868ada596761f48a7b83fcc1ca53d10ecb",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -6136,7 +6136,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6148,7 +6148,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6163,7 +6163,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "createStore"
@@ -6210,11 +6210,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "8e6d306963ff824cfaefe2d3b00ee1241d1367ee44d0556f414beec58b613f5b",
+          "hash": "3ef511bc07eb2adb899f1a4f8014247dd066c2deb2825ceca99413fa4a9158d2",
           "importNames": [
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "describe"
@@ -6232,7 +6232,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6244,7 +6244,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6259,7 +6259,7 @@
             },
             {
               "form": "import",
-              "line": 11,
+              "line": 13,
               "names": [
                 {
                   "name": "createStore"
@@ -6316,11 +6316,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6f405ddcfb626f0f2eac2f29b0db15806fbe284d10e6f07d7f0b8c48b9729edf",
+          "hash": "c4d6df95bf4f8ba0214ec2197f18e7c98c179884dde194a7500a9d2093897e98",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -6338,7 +6338,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -6366,11 +6366,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "78b65772c35e93810f75c2f13e03bd892ddc2c147bc7b458645ace147bc2b858",
+          "hash": "a44a7f6707c19985e0fde83f95a3f7c03082f54e0f95bae0426edd4f9f12378f",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "afterEach"
@@ -6391,7 +6391,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "ActorId",
@@ -6420,7 +6420,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6439,7 +6439,7 @@
             },
             {
               "form": "import",
-              "line": 12,
+              "line": 14,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6451,7 +6451,7 @@
             },
             {
               "form": "import",
-              "line": 13,
+              "line": 15,
               "names": [
                 {
                   "name": "createStore"
@@ -6521,11 +6521,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "6662472ff1eb00a0ee17d35e68b830970eb64ebf09e20061a0490ac0d0370a03",
+          "hash": "eb656525762ac81db5f0bf74534c3855399060088045a2260bb530671806c5f2",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "afterEach"
@@ -6546,7 +6546,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6573,7 +6573,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "createStore"
@@ -6591,7 +6591,7 @@
             },
             {
               "form": "import",
-              "line": 17,
+              "line": 19,
               "names": [
                 {
                   "name": "Agent",
@@ -6663,11 +6663,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "68378be305359854c894832519d520a9f18743df29595050fdac0b6b07ba87b8",
+          "hash": "46c0bd47156e0cea81d24f34d7f7342edde102b2edf701c3c48ef5cf3eae4890",
           "importNames": [
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "afterAll"
@@ -6709,11 +6709,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bee88f2b59ad664d8d13dc47a3c36153f96f6cc8540e4daba1384ec5008a9ee0",
+          "hash": "e1adb04f58a52cea05bd47197b07745d50dd4165ece231a353f893fba23c27e7",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "describe"
@@ -6731,7 +6731,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6752,7 +6752,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6770,7 +6770,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "createStore"
@@ -6785,7 +6785,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "Agent",
@@ -6871,11 +6871,11 @@
           "path": "packages/node/tsconfig.json"
         },
         {
-          "hash": "b09d93275100976d2f7a9f4953ba4afcbe9126129091b01efa335c953b9d2398",
+          "hash": "15d6a4b2cabc37cb9cbc946c2b27684dbdcb82d62eb3a1b10d2ca2020b1d2936",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -6950,19 +6950,19 @@
             {
               "in": "evaluateRegex",
               "kind": "catch",
-              "line": 227
+              "line": 229
             },
             {
               "in": "evaluateRegex",
               "kind": "catch",
-              "line": 244
+              "line": 246
             }
           ],
-          "hash": "ab3a7287d3d9b88158a5c4e1e56118dfedcd6d91aa74a952776328c7590baf80",
+          "hash": "65ee909cb1a83a0c1f5a9ba45d7fedff553b04bbf94251859462ea98ca203554",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "Capability",
@@ -7011,7 +7011,7 @@
           "path": "packages/policy/src/evaluator.ts"
         },
         {
-          "hash": "8098020bd8c9c58f47959d202fd2e2bebf87dfe02bda1ed302b88f3d9cc29f0d",
+          "hash": "1368aa4ca95f792e782f99dece50909863b04bd9e19e652b750e5de5af502b29",
           "importsFiles": [
             "packages/policy/src/evaluator.ts",
             "packages/policy/src/types.ts"
@@ -7020,11 +7020,11 @@
           "reexportsOnly": true
         },
         {
-          "hash": "74dbb2a867ea940d84c82d16286a554ed843919b28d7e6a910aff4737d4bec00",
+          "hash": "8c5d7e1c440d4085a13163b54a5f5fd64dba2459f1f01a4a6fe1f8da46d1643b",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "ActorId",
@@ -7053,7 +7053,7 @@
             },
             {
               "form": "type-import",
-              "line": 38,
+              "line": 40,
               "names": [
                 {
                   "name": "*",
@@ -7077,11 +7077,11 @@
           "path": "packages/policy/src/types.ts"
         },
         {
-          "hash": "44b03366c2641e195dc2144e196e9e13d6282ef98c3f66bda7d49cf668c9be3a",
+          "hash": "0fcb4e9296dfb313a89fe47d7627a709c660a4cca65f85172c499036b71330f0",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7099,7 +7099,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -7111,7 +7111,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "Capability",
@@ -7170,11 +7170,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "0e52be5ddf00e8aab604ceaa646f12ac3783d8b87b415352f3d1654241b6e146",
+          "hash": "fbcb97fa130f09b90e480ccb91e32b91beb60a5161ff0529106e3dc61bc91f41",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7209,11 +7209,11 @@
           "path": "packages/policy/tsconfig.json"
         },
         {
-          "hash": "d8caa0b977b7e062cb6892a6766828f2a547aa81a5f9a3c964fe92546e03a429",
+          "hash": "d4e29df1447b1e48e44a3d06f76d26ba41aa43f5c2249a3397dcfbfae4d8615e",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -7269,19 +7269,19 @@
             {
               "in": "attestLogPrompt",
               "kind": "catch",
-              "line": 84
+              "line": 86
             },
             {
               "in": "attestLogOutput",
               "kind": "catch",
-              "line": 133
+              "line": 135
             }
           ],
-          "hash": "614b4d54835722c1ee5aba7fe07c9ecdf56d42cb44673d037bc723ae79cf5db9",
+          "hash": "49ac9813d88d4b18dd3a9984f30081f96cda086dd60396330072eac0ede91405",
           "importNames": [
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "Prompt",
@@ -7298,7 +7298,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "DomainEvent",
@@ -7342,11 +7342,11 @@
             "hashPlaintext",
             "serializePayload"
           ],
-          "hash": "1e3b78e5601d68e1e074fe81e471f6a5c8e967d2f7006ed1cc17694f684a3555",
+          "hash": "1e52a86dc97ac12c21f16a9a15bb473b100aec3922e28090bc739cc3ea3ee4c4",
           "path": "packages/prompt-store/src/crypto.ts"
         },
         {
-          "hash": "92aed6c92177bee1496d5dc2051b14928535f748f1dfbb72e33ee7ea7d6b5357",
+          "hash": "e1949604b3522718d141526dd294fccc0c0930fe6decc1b6d225c4cf9f9efd59",
           "importOrder": [
             "packages/prompt-store/src/store.ts",
             "packages/prompt-store/src/crypto.ts",
@@ -7373,11 +7373,11 @@
             "logOutput",
             "logPrompt"
           ],
-          "hash": "907a1791e9e64460c1d3fa7cc4cd88d087bf88dc32ca15d22ae55ad0cd40fda6",
+          "hash": "0489df81decb50d706ddfea6a6e7c3eac47934827b1843e08386774747f18475",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "ActorId",
@@ -7417,11 +7417,11 @@
           "path": "packages/prompt-store/src/store.ts"
         },
         {
-          "hash": "d9dfc53228f59cf076a6fc54938b0f7c89adec7bc5899a2cb85d594c97ea0834",
+          "hash": "28abe3c3c18efa97512d4ecd18fc2a8e2ec59160ec2f3c5464379ac4026fb39f",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7439,7 +7439,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "Prompt",
@@ -7479,11 +7479,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "7ac856dc2b83720c48cd97d08f95da9131f07ab19243803f62307ce969452b92",
+          "hash": "0cf072b718ccb852e9a6d21e2d2db2852d829e5970a089746c3d2deaacb657cd",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7501,7 +7501,7 @@
             },
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "default"
@@ -7529,11 +7529,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "e4e11f5f2f48720756b645b300b4a57cd22d9ad3ef278e5c2a8776a963071454",
+          "hash": "d394732726bd7e7eb4cef2b66d8c31132f9540c28a9e07212dca6998d5a04db1",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7563,11 +7563,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "9e2834c724061fef0da5cd9304443f73f1a26e1e5be2377337a251d17a50c20b",
+          "hash": "6e58639e046b28a8e0502e1ff3115c80cf8e7746d6db2c024ea5bae557dcc9be",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7601,11 +7601,11 @@
           "path": "packages/prompt-store/tsconfig.json"
         },
         {
-          "hash": "8c33ca1451776fbd01505ade38ced1da215fe2cbfd1275782d84e426941bfa74",
+          "hash": "84c5d794e06252490babfaa46eeaf89d53bf77de20d982b4b1c35d344edcc4c2",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -7663,7 +7663,7 @@
           "path": "packages/repomesh-bridge/package.json"
         },
         {
-          "hash": "48871d6e7900580202e4f0386f1c45a9c3fc57d85c2e91f42fdbaa3ae02986cd",
+          "hash": "acb10e5ea9a90e343bee0e95f94995dcd08550e3bc4d9d9c8691bc087b48719b",
           "importsFiles": [
             "packages/repomesh-bridge/src/types.ts",
             "packages/repomesh-bridge/src/verify.ts"
@@ -7676,7 +7676,7 @@
           "path": "packages/repomesh-bridge/src/repomesh.d.ts"
         },
         {
-          "hash": "877e325d7a64db206f78602ce35774efcebc79e3669da9e3f2727fa349c9abc4",
+          "hash": "c4b922970f899909ae18edab9c7c7ca97a5a2a431a933aa3b360335fc89f9505",
           "path": "packages/repomesh-bridge/src/types.ts"
         },
         {
@@ -7686,11 +7686,11 @@
             "verifyAll",
             "verifyRelease"
           ],
-          "hash": "4889396e814a34835c16495cfdadf913f1389f76db0cb4bdd299725ff0502e7a",
+          "hash": "80460703d904ae0d2b31f3598157da36eed7c9230ab77145cf7fb4ab3d301733",
           "importNames": [
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "computeVerifyResult"
@@ -7722,11 +7722,11 @@
           "path": "packages/repomesh-bridge/src/verify.ts"
         },
         {
-          "hash": "fec05fcd41ecbe56bd4e61b96a5e7def779c067ce804d7be23941cc16e026810",
+          "hash": "6886dafc67b95082580e86c9316256f245b7bbd2a643e7d7c96cf473a319de03",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "describe"
@@ -7750,7 +7750,7 @@
             },
             {
               "form": "import",
-              "line": 14,
+              "line": 16,
               "names": [
                 {
                   "name": "computeVerifyResult"
@@ -7785,11 +7785,11 @@
           "path": "packages/repomesh-bridge/tsconfig.json"
         },
         {
-          "hash": "4f38866d5e76aa2e29c2567b72b65a55a291103b0535ce47b254593516eab0d8",
+          "hash": "7a99e2d2c0da4ec0d7565ef62ec42fc3cd172a906f2158f828f9a68d9145bdf8",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "defineConfig"
@@ -7843,7 +7843,7 @@
           "path": "CHANGELOG.md"
         },
         {
-          "hash": "4f26e24dd19cb60433751de6e81baa575d3120fab326aad9cacae0d8f8d94961",
+          "hash": "30c60c1edb4b9607466de2a7179b6b802a2a6919c662d9546c70333b60d3a082",
           "path": "CONTRIBUTING.md"
         },
         {
@@ -7855,12 +7855,20 @@
           "path": "Dockerfile"
         },
         {
+          "hash": "892bcb7f11642fc41b4acb47b9cba77a2dc0fd620d4462cf281a8fbaffbcc9df",
+          "path": "GOVERNANCE.md"
+        },
+        {
           "hash": "61d4f2883e4a23888b2470425c77062e9f30b106d3a72bad0f75eb1cce138930",
           "path": "HANDBOOK.md"
         },
         {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
+        },
+        {
+          "hash": "864e46fb1d3959d5ee0003b7253290e24eac5a09f68de0d056da09e9244daac1",
+          "path": "MAINTAINERS.md"
         },
         {
           "hash": "283bb6896449745cbd412f6f9d4b6cb24937e39236d16768152f8f9a3433c215",
@@ -7950,19 +7958,19 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 1,
+      "dynamicReads": 2,
       "dynamicSpawns": 4,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 0,
+      "dynamicWrites": 1,
       "entryPoints": [],
       "externals": 0,
       "files": [
         {
-          "hash": "cd1b0c27332c2bae1a03bd05ccf51beb2bfe153b7c2700d417546268306720be",
+          "hash": "d97ef4932e50d6b83c9a7805d9fe61c95fe3ca7d3cd2be44b4bbee2fb67a93bd",
           "importNames": [
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "civilityKernel"
@@ -7980,7 +7988,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "TenantId",
@@ -7993,7 +8001,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 7,
               "names": [
                 {
                   "name": "evaluatePolicy"
@@ -8009,7 +8017,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 8,
               "names": [
                 {
                   "name": "createRegistry"
@@ -8025,7 +8033,7 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 9,
               "names": [
                 {
                   "name": "registerAgent"
@@ -8037,7 +8045,7 @@
             },
             {
               "form": "import",
-              "line": 8,
+              "line": 10,
               "names": [
                 {
                   "name": "createStore"
@@ -8053,7 +8061,7 @@
             },
             {
               "form": "import",
-              "line": 9,
+              "line": 11,
               "names": [
                 {
                   "name": "verifyRelease"
@@ -8069,7 +8077,7 @@
             },
             {
               "form": "import",
-              "line": 10,
+              "line": 12,
               "names": [
                 {
                   "name": "computeDecisionDigests"
@@ -8114,19 +8122,26 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 84
+              "line": 86
             }
           ],
-          "hash": "911794213b93fbba7484f428d8769912baa499b2a7016131a817df53965aab48",
+          "hash": "0728014a43ad8632cb868e3098efecdc32474f3a03e8928d7608a5758239acab",
           "path": "scripts/check-bundle-types.mjs",
           "sequences": []
         },
         {
-          "hash": "270c1277ae1cc75b8b042ac74c650e9e47f346c9545a1cc5592e20b5c9edc98f",
+          "entry": "listTrackedSources",
+          "entryRule": 1,
+          "hash": "bc025d212241e6a6d71437dec0ad310dd0e441a7d937d9fab24e66885b388466",
+          "path": "scripts/check-spdx.mjs",
+          "sequences": []
+        },
+        {
+          "hash": "d9bac1d6b5f25b535eba2be8febb9811c4770677057f28f58b647790a3ffd22e",
           "path": "scripts/health-server.mjs"
         },
         {
-          "hash": "b2118f1c00195c21b891fabf50aec4863c895cccac6e6fbbd9967881e175c58c",
+          "hash": "717c563334a3c2eccb4a7e420c3020253e55b06a01ad635571d5c20fae540c3a",
           "importsFiles": [
             "packages/node/src/server.ts"
           ],
@@ -8183,11 +8198,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "575dab9521cadb0df71c652f64e117c22aaa04a5b6ac02a19c0453f00e944080",
+          "hash": "e879b014c0a249b0fe8e9fca211921b392d8efc0e0708d1084c18da294f042b8",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "defineConfig"
@@ -8199,7 +8214,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "default"
@@ -8211,7 +8226,7 @@
             },
             {
               "form": "import",
-              "line": 4,
+              "line": 6,
               "names": [
                 {
                   "name": "default"
@@ -8256,11 +8271,11 @@
         },
         {
           "constantOnly": true,
-          "hash": "ee756dfba4122d2acc94a39b2555d9f200fff56a87a8c0b10f9cd01df26a8b62",
+          "hash": "ae6ec01d9243594801047aedc9383cda917410bf1b0dd0629cd00db4c0c5272e",
           "importNames": [
             {
               "form": "import",
-              "line": 2,
+              "line": 4,
               "names": [
                 {
                   "name": "docsLoader"
@@ -8272,7 +8287,7 @@
             },
             {
               "form": "import",
-              "line": 3,
+              "line": 5,
               "names": [
                 {
                   "name": "docsSchema"
@@ -8425,11 +8440,11 @@
         },
         {
           "constantOnly": true,
-          "hash": "c9564e79e55afb6b4f502cf78022ed92967cabfa284ffb8cb09bb41b5d123957",
+          "hash": "ceec37cad51114cb92c894cc1ad4d381fa0563de7d82ebd25c509594e8a783f2",
           "importNames": [
             {
               "form": "import",
-              "line": 1,
+              "line": 3,
               "names": [
                 {
                   "name": "SiteConfig",
@@ -8510,7 +8525,7 @@
           "path": "packages/types/package.json"
         },
         {
-          "hash": "b705afaf5cb0f023df00eeab160f8f75e142471afe19f868da220126c1cde36d",
+          "hash": "1a63c869940080d353edaf74638c81d60e64db76b810999b9b3f3e411c5ec7ea",
           "path": "packages/types/src/index.ts"
         },
         {
@@ -8548,9 +8563,17 @@
           "dir": "",
           "job": "build-and-test",
           "programs": [
+            "node"
+          ],
+          "step": "Check SPDX headers"
+        },
+        {
+          "dir": "",
+          "job": "build-and-test",
+          "programs": [
             "pnpm"
           ],
-          "step": "4"
+          "step": "5"
         },
         {
           "dir": "",
@@ -8683,6 +8706,9 @@
       "permissions": [
         "contents:read"
       ],
+      "programs": [
+        "git"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -8728,7 +8754,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "types",
@@ -9017,11 +9043,16 @@
         },
         {
           "job": "build-and-test",
+          "path": "scripts/check-spdx.mjs",
+          "runKind": "executes"
+        },
+        {
+          "job": "build-and-test",
           "path": "scripts/make-tenant-root.mjs",
           "runKind": "executes"
         }
       ],
-      "runsCount": 39,
+      "runsCount": 40,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10746,8 +10777,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
-    "tracked": 216
+    "commit": "81814d89a358c61683a12fb01d81d8b228602f4a",
+    "tracked": 219
   },
   "landings": [
     {

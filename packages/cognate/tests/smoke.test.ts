@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import * as root from "../src/index.js";
 import * as policy from "../src/policy.js";

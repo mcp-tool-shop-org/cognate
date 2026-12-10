@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { Plan } from "./types.js";
 
 export function extractTags(plan: Plan): string[] {

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * POST /registry/versions/:id/evaluations — request parsing for recording an evaluation on a version.
  *

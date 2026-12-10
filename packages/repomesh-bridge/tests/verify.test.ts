@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { verifyRelease, verifyAll, checkTrust, anchorPartition } from "../src/verify.js";
 

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { canonicalize } from "json-canonicalize";
 import { PreferencePolicy, Plan, ConstraintSpec, AppliedContextRule } from "./types.js";
 

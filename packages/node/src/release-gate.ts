@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Deploy gate. RepoMesh reports a status. Cognate decides whether that
  * status may move an approved version to deployed.

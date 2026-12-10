@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // Make a tenant root key for a local @cognate/node server.
 //
 // Usage, from the repository root after `pnpm install && pnpm -r build`:

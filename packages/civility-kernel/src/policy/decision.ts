@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { randomUUID } from "node:crypto";
 import { ConstraintRegistry } from "./constraints.js";
 import { compileEffectivePolicy } from "./context.js";

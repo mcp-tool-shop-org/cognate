@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Tenant scoping. Every route acts in the authenticated agent's tenant and refuses anything else.
  *

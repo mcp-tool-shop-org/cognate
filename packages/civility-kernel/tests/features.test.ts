@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, it, expect } from "vitest";
 import { extractTags, annotatePlanWithTags } from "../src/policy/features.js";
 import { Plan } from "../src/policy/types.js";

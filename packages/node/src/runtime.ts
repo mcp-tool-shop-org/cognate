@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * Process paths. Docker sets the same event-log variable Attestia's compose uses.
  * The three snapshots sit beside that log, under cognate/, and are not a second log.

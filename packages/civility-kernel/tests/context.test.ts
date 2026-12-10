@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, it, expect } from "vitest";
 import { matchesContext, computeCacheKey, compileEffectivePolicy } from "../src/policy/context.js";
 import { PreferencePolicy, Plan } from "../src/policy/types.js";
