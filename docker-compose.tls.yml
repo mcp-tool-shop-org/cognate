@@ -1,0 +1,12 @@
+# Docker Compose — Cognate TLS 1.2+/1.3 Ingress Template
+#
+# Alias of the hardened production TLS stack (`docker-compose.prod.yml`):
+# terminates TLS 1.2+/1.3 in Caddy with strict security headers and isolates
+# `@cognate/node` (port 4000) on an `internal: true` Docker network.
+#
+# Usage:
+#   DOMAIN=governance.example.com TENANT_ROOTS_FILE=./tenant-roots.json \
+#     docker compose -f docker-compose.tls.yml up -d
+
+include:
+  - docker-compose.prod.yml

@@ -1,29 +1,19 @@
 # cognate: how it works
 
-Mapped at 2026-12-08 from commit 3630119 by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 71d2720 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly TypeScript (124 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
+15 parts, mostly TypeScript (125 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
 
-## What changed since 2026-12-05 (c4ea0fa)
+## What changed since 2026-12-10 (288b4dc)
 
-- civility-kernel now imports model-registry.
-- civility-kernel now imports types.
-- cognate now imports civility-kernel.
-- And 1 more new import between parts.
-- CI now also runs packages/node/tests/signature.fuzz.test.ts.
-- Release now also starts by hand.
-- Release now also runs packages/node/tests/signature.fuzz.test.ts and scripts/check-bundle-types.mjs.
-- And 1 more change to a door.
-- CHANGELOG.md is now read by .github/workflows/release.yml.
-- civility-kernel is a new part, drawn from `packages/civility-kernel/**`.
-- 8 files added, 41 given a part and 17 changed content, across 8 parts.
+Nothing structural changed since 2026-12-10; 2 files changed content.
 
 ## What comes in
 
-1. **Release.** When a tag matching `v*` is pushed; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, scripts/check-bundle-types.mjs and 47 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
-2. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/make-tenant-root.mjs and 47 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more.
+1. **Release.** When a tag matching `v*` is pushed; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, packages/node/src/index.ts, scripts/check-bundle-types.mjs and 48 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
+2. **CI.** On a pull request to main; on a push to main touching 10 paths; or by hand. Runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/make-tenant-root.mjs and 48 more; builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more.
 3. **Publish to GHCR.** When a release is published; on a `workflow_call` event; or by hand. Runs packages/node/src/index.ts; builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more; packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image.
 4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`47 6 * * 2`), Tuesday at 06:47 UTC; or by hand. Runs no file this map can see.
@@ -31,7 +21,7 @@ Mapped at 2026-12-08 from commit 3630119 by Atlas 1.28.0.
 
 ## What happens through Release
 
-1. The workflow runs packages/cognate/scripts/vendor-types.mjs and packages/cognate/tests/ in cognate, 13 files in node, scripts/check-bundle-types.mjs in scripts, packages/agent-identity/tests/ in agent-identity, packages/civility-kernel/tests/ in civility-kernel, and 12 files in 4 more parts; it builds 8 files in cognate, packages/agent-identity/src/ in agent-identity, packages/civility-kernel/src/ in civility-kernel, packages/model-registry/src/ in model-registry, packages/node/src/ in node, and 12 files in 4 more parts; it packs packages/agent-identity/package.json in agent-identity, packages/civility-kernel/package.json in civility-kernel, packages/cognate/package.json in cognate, packages/model-registry/package.json in model-registry, packages/node/package.json in node, and 130 files in 6 more places into an image.
+1. The workflow runs packages/cognate/scripts/vendor-types.mjs and packages/cognate/tests/ in cognate, 14 files in node, scripts/check-bundle-types.mjs in scripts, packages/agent-identity/tests/ in agent-identity, packages/civility-kernel/tests/ in civility-kernel, and 12 files in 4 more parts; it builds 8 files in cognate, packages/agent-identity/src/ in agent-identity, packages/civility-kernel/src/ in civility-kernel, packages/model-registry/src/ in model-registry, packages/node/src/ in node, and 12 files in 4 more parts; it packs packages/agent-identity/package.json in agent-identity, packages/civility-kernel/package.json in civility-kernel, packages/cognate/package.json in cognate, packages/model-registry/package.json in model-registry, packages/node/package.json in node, and 131 files in 6 more places into an image.
    1. Inside packages/node/src/index.ts, `start` does, in order: `openRuntime`, `releaseConfigFromEnv`, `signedRequestsConfigFromEnv`, `citationRuleFromEnv` and `createCognateServer`.
 2. It writes to packages/cognate/dist/, which is not tracked.
 3. It publishes @mcptoolshop/cognate to npm.
@@ -44,7 +34,7 @@ Release writes only to packages/cognate/dist/, which is not tracked.
 
 ## The other doors
 
-**CI** runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/make-tenant-root.mjs and 47 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, and writes to packages/cognate/dist/, which is not tracked.
+**CI** runs packages/cognate/scripts/vendor-types.mjs, scripts/check-bundle-types.mjs, scripts/make-tenant-root.mjs and 48 more, builds packages/cognate/src/agent-identity.ts, packages/cognate/src/civility-kernel.ts, packages/cognate/src/index.ts and 61 more, and writes to packages/cognate/dist/, which is not tracked.
 
 **Publish to GHCR** runs packages/node/src/index.ts, builds packages/agent-identity/src/, packages/civility-kernel/src/, packages/model-registry/src/ and 30 more, packs package.json, packages/, packages/agent-identity/package.json and 11 more into an image, and publishes a container image on a tag push.
 
@@ -69,7 +59,7 @@ Release writes only to packages/cognate/dist/, which is not tracked.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 
 ## What no test touches
 

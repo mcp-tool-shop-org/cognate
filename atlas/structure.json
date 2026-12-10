@@ -347,7 +347,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 12,
+      "testedBy": 13,
       "unresolvedSites": 0
     },
     {
@@ -1801,7 +1801,7 @@
           "path": "packages/cognate/README.zh.md"
         },
         {
-          "hash": "9500898d24b4635f7fa3ec7bc1da554dde765c8a72fcb566fc439c2511736498",
+          "hash": "0f34d267a039532511faf20ae894d8e99048624fdea0f60741fdb5e8fab46551",
           "path": "packages/cognate/package.json"
         },
         {
@@ -3275,7 +3275,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -3455,35 +3455,35 @@
                 {
                   "inner": [
                     {
-                      "line": 280,
+                      "line": 302,
                       "name": "validateSignedRequestsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 287,
+                      "line": 309,
                       "name": "validateTenantRootsList",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 300,
+                      "line": 322,
                       "name": "loadTenantRootsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 307,
+                      "line": 329,
                       "name": "createReplayStore",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 338,
+                      "line": 360,
                       "name": "normalizeRequestPathname",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
@@ -3491,27 +3491,27 @@
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 201,
+                      "line": 208,
                       "name": "writeHead",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 202,
+                      "line": 209,
                       "name": "end",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
-                      "line": 174,
+                      "line": 181,
                       "name": "on",
                       "target": null,
                       "via": "readRawBody"
                     },
                     {
                       "branch": "pathname === \"/health\" && method === \"GET\"",
-                      "line": 358,
+                      "line": 380,
                       "name": "handleHealth",
                       "target": {
                         "file": "packages/node/src/routes/health.ts"
@@ -3519,21 +3519,21 @@
                     },
                     {
                       "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                      "line": 379,
-                      "name": "verifySignedRequest",
+                      "line": 401,
+                      "name": "verifySignedRequestAsync",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 392,
+                      "line": 414,
                       "name": "onAuthLog",
                       "target": null
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 400,
+                      "line": 422,
                       "name": "UNIFORM_UNAUTHENTICATED_BODY",
                       "passed": true,
                       "target": {
@@ -3668,7 +3668,8 @@
             "validateSignedRequestsConfig",
             "validateTenantRootsList",
             "verifyCanonicalRequestSignature",
-            "verifySignedRequest"
+            "verifySignedRequest",
+            "verifySignedRequestAsync"
           ],
           "failurePaths": [
             {
@@ -3704,95 +3705,95 @@
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 536
+              "line": 553
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 543
+              "line": 560
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 552
+              "line": 569
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 559
+              "line": 576
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 566
+              "line": 583
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 573
+              "line": 590
             },
             {
               "in": "validateTenantRootsList",
               "kind": "throw",
-              "line": 585
+              "line": 602
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 613
-            },
-            {
-              "in": "loadTenantRootsConfig",
-              "kind": "throw",
-              "line": 620
-            },
-            {
-              "in": "loadTenantRootsConfig",
-              "kind": "catch",
               "line": 630
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 631
+              "line": 637
+            },
+            {
+              "in": "loadTenantRootsConfig",
+              "kind": "catch",
+              "line": 647
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 638
+              "line": 648
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 646
+              "line": 655
             },
             {
               "in": "loadTenantRootsConfig",
               "kind": "throw",
-              "line": 654
+              "line": 663
+            },
+            {
+              "in": "loadTenantRootsConfig",
+              "kind": "throw",
+              "line": 671
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 672
+              "line": 689
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 680
+              "line": 697
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 686
+              "line": 703
             },
             {
               "in": "validateSignedRequestsConfig",
               "kind": "throw",
-              "line": 691
+              "line": 708
             }
           ],
-          "hash": "7cb04f1657ba25aaa075ae111a5349a34096ec3a027677c8d11a2079a79cceec",
+          "hash": "f04a02dd61fd5e57432c44987f2a176d7f144dbc7536fc983e338a30569a8e88",
           "importNames": [
             {
               "form": "import",
@@ -3920,7 +3921,7 @@
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 804,
+                  "line": 821,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
@@ -3928,31 +3929,31 @@
                 },
                 {
                   "branch": "!hasAnySignatureHeader",
-                  "line": 811,
+                  "line": 828,
                   "name": "onLogModeWarning",
                   "target": null
                 },
                 {
                   "branch": "rootEntry.kid !== keyIdHeader",
-                  "line": 857,
+                  "line": 874,
                   "name": "hasSeen",
                   "target": null,
                   "via": "refuseAfterDummyVerify"
                 },
                 {
-                  "line": 882,
+                  "line": 899,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
                   }
                 },
                 {
-                  "line": 917,
+                  "line": 934,
                   "name": "hasSeen",
                   "target": null
                 },
                 {
-                  "line": 927,
+                  "line": 944,
                   "name": "recordVerified",
                   "target": null
                 }
@@ -3961,6 +3962,90 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "verifySignedRequest"
+            },
+            {
+              "calls": [
+                {
+                  "line": 269,
+                  "name": "charCodeAt",
+                  "target": null,
+                  "via": "isValidRequestPath"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 821,
+                  "name": "getAgent",
+                  "target": {
+                    "file": "packages/agent-identity/src/index.ts"
+                  },
+                  "via": "verifySignedRequest"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 828,
+                  "name": "onLogModeWarning",
+                  "target": null,
+                  "via": "verifySignedRequest"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 874,
+                  "name": "hasSeen",
+                  "target": null,
+                  "via": "refuseAfterDummyVerify"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 899,
+                  "name": "getAgent",
+                  "target": {
+                    "file": "packages/agent-identity/src/index.ts"
+                  },
+                  "via": "verifySignedRequest"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 934,
+                  "name": "hasSeen",
+                  "target": null,
+                  "via": "verifySignedRequest"
+                },
+                {
+                  "branch": "!hasAnySignatureHeader",
+                  "line": 944,
+                  "name": "recordVerified",
+                  "target": null,
+                  "via": "verifySignedRequest"
+                },
+                {
+                  "branch": "rootEntry.kid !== keyIdHeader",
+                  "line": 1042,
+                  "name": "hasSeen",
+                  "target": null,
+                  "via": "refuseAfterDummyVerify"
+                },
+                {
+                  "line": 1066,
+                  "name": "getAgent",
+                  "target": {
+                    "file": "packages/agent-identity/src/index.ts"
+                  }
+                },
+                {
+                  "line": 1099,
+                  "name": "hasSeen",
+                  "target": null
+                },
+                {
+                  "line": 1107,
+                  "name": "recordVerified",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "verifySignedRequestAsync"
             }
           ]
         },
@@ -3986,7 +4071,7 @@
               "line": 133
             }
           ],
-          "hash": "fe09e6118949904bfcc08840df3d186eb31e158bc5ce3891ce29cfc071be3032",
+          "hash": "5e9c48fc0cbec95fd43d169cba17a843e1086049c3a3c643f3d07fb1e4c963b2",
           "importNames": [
             {
               "form": "import",
@@ -4196,7 +4281,7 @@
               "line": 54
             }
           ],
-          "hash": "9fd96e85b8d6978bf638a289c9b74311326a7c6da237a48a3ca7513d37863fae",
+          "hash": "7d164ceac08a260d38a918623749b3a46dc46a42d5991a83ef50855e48ac3589",
           "importNames": [
             {
               "form": "import",
@@ -4344,22 +4429,27 @@
           ],
           "failurePaths": [
             {
-              "in": "handleRegistry",
-              "kind": "catch",
-              "line": 32
+              "in": "toRegistryFailure",
+              "kind": "throw",
+              "line": 22
             },
             {
               "in": "handleRegistry",
               "kind": "catch",
-              "line": 53
+              "line": 39
             },
             {
               "in": "handleRegistry",
               "kind": "catch",
-              "line": 70
+              "line": 59
+            },
+            {
+              "in": "handleRegistry",
+              "kind": "catch",
+              "line": 75
             }
           ],
-          "hash": "96229a8a14aed41812a4efb1e4a8f8a8d64b950f50c8d01ff6bb6fe63ae58e70",
+          "hash": "e9bb40816a3214c0764350457c13e8a3bd537b195febf8a5bea2ff366ed66053",
           "importNames": [
             {
               "form": "import",
@@ -4413,7 +4503,7 @@
             },
             {
               "form": "dynamic",
-              "line": 64,
+              "line": 69,
               "names": [
                 {
                   "name": "*"
@@ -4425,7 +4515,7 @@
             },
             {
               "form": "dynamic",
-              "line": 65,
+              "line": 70,
               "names": [
                 {
                   "name": "*"
@@ -4531,80 +4621,75 @@
             {
               "in": "checkHashedValue",
               "kind": "catch",
-              "line": 219
+              "line": 226
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 289
+              "line": 311
             },
             {
               "in": "keep",
               "kind": "catch",
-              "line": 327
+              "line": 349
             },
             {
               "in": "keep",
               "kind": "throw",
-              "line": 331
+              "line": 353
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 371
+              "line": 393
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 429
+              "line": 451
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 515
+              "line": 537
+            },
+            {
+              "in": "createCognateServer",
+              "kind": "catch",
+              "line": 695
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 516
+              "line": 700
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 667
+              "line": 861
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 672
-            },
-            {
-              "in": "createCognateServer",
-              "kind": "catch",
-              "line": 833
-            },
-            {
-              "in": "createCognateServer",
-              "kind": "throw",
-              "line": 838
-            },
-            {
-              "in": "createCognateServer",
-              "kind": "catch",
               "line": 866
             },
             {
               "in": "createCognateServer",
+              "kind": "catch",
+              "line": 894
+            },
+            {
+              "in": "createCognateServer",
               "kind": "throw",
-              "line": 871
+              "line": 899
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 1279
+              "line": 1307
             }
           ],
-          "hash": "f4b6ee4305907f65d42c1a6159b80685d363204481d254e20cbe1af4f7a55436",
+          "hash": "7d664288df3a2d69dcca199d5e238c77307155fa55dbf418dbdcdcd11f383006",
           "importNames": [
             {
               "form": "import",
@@ -4752,7 +4837,7 @@
             },
             {
               "form": "dynamic",
-              "line": 575,
+              "line": 603,
               "names": [
                 {
                   "name": "*"
@@ -4764,7 +4849,7 @@
             },
             {
               "form": "dynamic",
-              "line": 600,
+              "line": 628,
               "names": [
                 {
                   "name": "*"
@@ -4776,7 +4861,7 @@
             },
             {
               "form": "dynamic",
-              "line": 861,
+              "line": 889,
               "names": [
                 {
                   "name": "*"
@@ -4788,7 +4873,7 @@
             },
             {
               "form": "dynamic",
-              "line": 919,
+              "line": 947,
               "names": [
                 {
                   "name": "*"
@@ -4800,7 +4885,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1025,
+              "line": 1053,
               "names": [
                 {
                   "name": "*"
@@ -4812,7 +4897,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1041,
+              "line": 1069,
               "names": [
                 {
                   "name": "*"
@@ -4824,7 +4909,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1113,
+              "line": 1141,
               "names": [
                 {
                   "name": "*"
@@ -4836,7 +4921,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1157,
+              "line": 1185,
               "names": [
                 {
                   "name": "*"
@@ -4898,14 +4983,14 @@
             {
               "calls": [
                 {
-                  "line": 152,
+                  "line": 159,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
                   }
                 },
                 {
-                  "line": 156,
+                  "line": 163,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -4920,7 +5005,7 @@
             {
               "calls": [
                 {
-                  "line": 174,
+                  "line": 181,
                   "name": "on",
                   "target": null
                 }
@@ -4933,12 +5018,12 @@
             {
               "calls": [
                 {
-                  "line": 201,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null
                 },
                 {
-                  "line": 202,
+                  "line": 209,
                   "name": "end",
                   "target": null
                 }
@@ -4951,13 +5036,13 @@
             {
               "calls": [
                 {
-                  "line": 201,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 202,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -4971,20 +5056,20 @@
             {
               "calls": [
                 {
-                  "line": 217,
+                  "line": 224,
                   "name": "validateHashedIdentifiers",
                   "target": {
                     "file": "packages/model-registry/src/index.ts"
                   }
                 },
                 {
-                  "line": 201,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 202,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -4998,13 +5083,13 @@
             {
               "calls": [
                 {
-                  "line": 201,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 202,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5018,35 +5103,35 @@
             {
               "calls": [
                 {
-                  "line": 280,
+                  "line": 302,
                   "name": "validateSignedRequestsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 287,
+                  "line": 309,
                   "name": "validateTenantRootsList",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 300,
+                  "line": 322,
                   "name": "loadTenantRootsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 307,
+                  "line": 329,
                   "name": "createReplayStore",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 338,
+                  "line": 360,
                   "name": "normalizeRequestPathname",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5054,27 +5139,27 @@
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 201,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 202,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 174,
+                  "line": 181,
                   "name": "on",
                   "target": null,
                   "via": "readRawBody"
                 },
                 {
                   "branch": "pathname === \"/health\" && method === \"GET\"",
-                  "line": 358,
+                  "line": 380,
                   "name": "handleHealth",
                   "target": {
                     "file": "packages/node/src/routes/health.ts"
@@ -5082,21 +5167,21 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 379,
-                  "name": "verifySignedRequest",
+                  "line": 401,
+                  "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 392,
+                  "line": 414,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 400,
+                  "line": 422,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5105,7 +5190,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 152,
+                  "line": 159,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5114,7 +5199,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 156,
+                  "line": 163,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5123,7 +5208,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 438,
+                  "line": 460,
                   "name": "proveRecordedEvent",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5131,7 +5216,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 440,
+                  "line": 462,
                   "name": "statusForProof",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5139,7 +5224,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 440,
+                  "line": 462,
                   "name": "proofErrorBody",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5147,21 +5232,21 @@
                 },
                 {
                   "branch": "method !== \"POST\"",
-                  "line": 453,
-                  "name": "verifySignedRequest",
+                  "line": 475,
+                  "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 466,
+                  "line": 488,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 474,
+                  "line": 496,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5169,21 +5254,21 @@
                   }
                 },
                 {
-                  "line": 481,
-                  "name": "verifySignedRequest",
+                  "line": 503,
+                  "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 494,
+                  "line": 516,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 502,
+                  "line": 524,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5191,7 +5276,7 @@
                   }
                 },
                 {
-                  "line": 521,
+                  "line": 549,
                   "name": "isJcsCanonicalJsonBytes",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5501,7 +5586,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "d18559ad6093924397130376e91bb1c1b30e8ba69bb85e5b3bcef65af956b9b7",
+          "hash": "328688e8ba8f222431adde18dd56a8e902834234c26245741dcf59b350892722",
           "importNames": [
             {
               "form": "import",
@@ -5612,7 +5697,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "bf5969589d0a0b31fc45857ce3a48ca11fe8d6e2002f18f3940765fdd6a4dd01",
+          "hash": "0a932f04be8577ebdad54bf191f1a3fbcd6a91e2539eb6594aa74f061edbbf5d",
           "importNames": [
             {
               "form": "import",
@@ -5736,7 +5821,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "a74a29749f1ab5a98214bb5780c279ddd32762fb472dd4faa8e4f46342f752bf",
+          "hash": "988ad1387b77ca2f2d6206dbbfd435dafcf2639b27f37089ba9aa9a24d6aa0ef",
           "importNames": [
             {
               "form": "import",
@@ -6029,7 +6114,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "7271cb859fb1d5ac1b015863befa9b02b9faf458354fec65182c2458eebee5e3",
+          "hash": "1ff8bb0d316d7304797a48ece501dc32058b61c888d1a0a01674d0ab46d5d346",
           "importNames": [
             {
               "form": "import",
@@ -6051,7 +6136,7 @@
             },
             {
               "form": "import",
-              "line": 5,
+              "line": 2,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6063,7 +6148,7 @@
             },
             {
               "form": "import",
-              "line": 6,
+              "line": 3,
               "names": [
                 {
                   "name": "createRegistry"
@@ -6078,7 +6163,103 @@
             },
             {
               "form": "import",
-              "line": 7,
+              "line": 4,
+              "names": [
+                {
+                  "name": "createStore"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/prompt-store",
+              "specifier": "@cognate/prompt-store",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/model-registry/src/index.ts",
+            "packages/agent-identity/src/index.ts",
+            "packages/prompt-store/src/index.ts",
+            "packages/node/src/server.ts",
+            "packages/node/tests/fixtures/test-only-tenant-roots.ts"
+          ],
+          "importsFiles": [
+            "packages/agent-identity/src/index.ts",
+            "packages/model-registry/src/index.ts",
+            "packages/node/src/server.ts",
+            "packages/node/tests/fixtures/test-only-tenant-roots.ts",
+            "packages/prompt-store/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/agent-identity"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/model-registry"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/%40cognate/prompt-store"
+            },
+            {
+              "manifest": "packages/node/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/node/tests/replay-store.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "8e6d306963ff824cfaefe2d3b00ee1241d1367ee44d0556f414beec58b613f5b",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "createRegistry"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/model-registry",
+              "specifier": "@cognate/model-registry",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "createRegistry"
+                },
+                {
+                  "name": "registerAgent"
+                }
+              ],
+              "purl": "pkg:npm/%40cognate/agent-identity",
+              "specifier": "@cognate/agent-identity",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 11,
               "names": [
                 {
                   "name": "createStore"
@@ -6091,6 +6272,7 @@
           ],
           "importOrder": [
             "packages/node/src/server.ts",
+            "packages/node/src/snapshot.ts",
             "packages/node/src/routes/registry.ts",
             "packages/node/src/routes/prompts.ts",
             "packages/model-registry/src/index.ts",
@@ -6108,6 +6290,7 @@
             "packages/node/src/routes/prompts.ts",
             "packages/node/src/routes/registry.ts",
             "packages/node/src/server.ts",
+            "packages/node/src/snapshot.ts",
             "packages/node/tests/fixtures/test-only-tenant-roots.ts",
             "packages/prompt-store/src/index.ts"
           ],
@@ -6740,7 +6923,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 15,
+      "testedBy": 16,
       "unresolvedSites": 0
     },
     {
@@ -7060,7 +7243,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 9,
+      "testedBy": 10,
       "unresolvedSites": 0
     },
     {
@@ -7462,7 +7645,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -7656,7 +7839,7 @@
           "path": ".gitignore"
         },
         {
-          "hash": "614fb72869ff5584c647f250848871556371a93c0645304705f64ecae917b127",
+          "hash": "169c6b9ad4e73a5af24a8608dfdad98a569375ee6d4f6f00dbfeeae83b51fa4a",
           "path": "CHANGELOG.md"
         },
         {
@@ -7664,7 +7847,7 @@
           "path": "CONTRIBUTING.md"
         },
         {
-          "hash": "9e5c0d8f1152719164c2be4418765573cf33d0381047ca7efc605dab9e750035",
+          "hash": "81c737da7e73bb726101aaa7b1b6cd19f4886b25b3e64d3555dd8769658043cb",
           "path": "Caddyfile"
         },
         {
@@ -7700,7 +7883,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "04f984dd7b22a5cec334b831483867881b883c423de37c56ef1327999258623a",
+          "hash": "54b7b598e86c7bde9dc944b9008eba4a1d729883eecfdcf48255df7eecbdc12e",
           "path": "README.md"
         },
         {
@@ -7716,7 +7899,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "4e0d70579f784c95619f51d4c4f83230bb84544e2b5b8332f390c0961d9a5e24",
+          "hash": "9f4eb979182a9c5844af0bdd8819407cfa546bdf4c106db2c47d6e5b6044261d",
           "path": "SECURITY.md"
         },
         {
@@ -7724,8 +7907,12 @@
           "path": "SHIP_GATE.md"
         },
         {
-          "hash": "7d859aef05caef2f9dfdcd302aaf2390c8d5617384c3008d32e905f7c9ebf31f",
+          "hash": "6406d454c0787546fe0caf73c799fb7e29c4cebc032e7c9dea5fba8132b4c6d5",
           "path": "docker-compose.prod.yml"
+        },
+        {
+          "hash": "14491e5f4bdcc15bb4cfdfec8d0a43e51e4926f0e9e69ba4f9f6652398ca1399",
+          "path": "docker-compose.tls.yml"
         },
         {
           "hash": "756a215a01deba23723e50ff0e730f999b20a556e1546bff35c45291cc0650b0",
@@ -7736,7 +7923,7 @@
           "path": "node.json"
         },
         {
-          "hash": "34fdbe2dcce14093fa1fb67ecaa471794c4875299964998d53fb2600b1bde945",
+          "hash": "b2b248aa3e9c65b197873b2fd71318cb35bebb85ca22eb54daa9a7f4e637e7cd",
           "path": "package.json"
         },
         {
@@ -8121,7 +8308,7 @@
           "path": "site/src/content/docs/handbook/reference.md"
         },
         {
-          "hash": "893820ca7ffe99a2bec9fc6622114e8ef893d96a66b38d3786bd4235fa21e768",
+          "hash": "542c376be767f4006f62f60255b154c9b3fb396e3864caf31fd74c64f85b8f77",
           "path": "site/src/content/docs/handbook/security.md"
         },
         {
@@ -8341,7 +8528,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 23,
+      "testedBy": 24,
       "unresolvedSites": 0
     }
   ],
@@ -8521,7 +8708,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "policy",
@@ -8717,6 +8904,13 @@
         {
           "job": "build-and-test",
           "matched": true,
+          "path": "packages/node/tests/replay-store.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/node/vitest.config.ts"
+        },
+        {
+          "job": "build-and-test",
+          "matched": true,
           "path": "packages/node/tests/server.test.ts",
           "runKind": "executes",
           "via": "vitest packages/node/vitest.config.ts"
@@ -8827,7 +9021,7 @@
           "runKind": "executes"
         }
       ],
-      "runsCount": 38,
+      "runsCount": 39,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -8896,7 +9090,7 @@
           "config": "packages/node/vitest.config.ts",
           "coverage": true,
           "dir": "packages/node",
-          "files": 12,
+          "files": 13,
           "job": "build-and-test",
           "runner": "vitest",
           "step": "Test with coverage",
@@ -9067,7 +9261,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "policy",
@@ -9693,7 +9887,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "policy",
@@ -9986,6 +10180,13 @@
         {
           "job": "release",
           "matched": true,
+          "path": "packages/node/tests/replay-store.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/node/vitest.config.ts"
+        },
+        {
+          "job": "release",
+          "matched": true,
           "path": "packages/node/tests/server.test.ts",
           "runKind": "executes",
           "via": "vitest packages/node/vitest.config.ts"
@@ -10176,7 +10377,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 52,
+      "runsCount": 53,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -10250,7 +10451,7 @@
         {
           "config": "packages/node/vitest.config.ts",
           "dir": "packages/node",
-          "files": 12,
+          "files": 13,
           "job": "release",
           "runner": "vitest",
           "step": "Run tests",
@@ -10545,8 +10746,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "36301198ce513085be214a590e0e5c20e785d907",
-    "tracked": 214
+    "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
+    "tracked": 216
   },
   "landings": [
     {
@@ -10875,7 +11076,7 @@
       "private": true,
       "role": "root",
       "roleFrom": "the root manifest",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "name": "@cognate/agent-identity",
@@ -10896,7 +11097,7 @@
       "path": "packages/cognate/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "name": "@cognate/model-registry",
@@ -11780,12 +11981,12 @@
       "name": "@mcptoolshop/cognate",
       "purl": "pkg:npm/%40mcptoolshop/cognate",
       "repository": "https://github.com/mcp-tool-shop-org/cognate",
-      "version": "1.1.0"
+      "version": "1.1.1"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 49,
+  "testFiles": 50,
   "unassigned": [],
   "workspaces": [
     "packages/agent-identity",
