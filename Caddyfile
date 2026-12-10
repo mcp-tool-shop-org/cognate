@@ -1,22 +1,25 @@
-{
-	# Caddyfile — auto-TLS reverse proxy for Cognate
-	# Replace {} with your actual domain via env var or hardcode.
-}
+# Caddyfile â€” Hardened TLS 1.2+/1.3 reverse proxy for @cognate/node
+# Set DOMAIN in the environment (e.g., export DOMAIN=governance.example.com).
 
-{:localhost} {
-	reverse_proxy cognate-node:4000
+{$DOMAIN:localhost} {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+
 	encode gzip
 
 	header {
-		# Security headers
-		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
-		Referrer-Policy "strict-origin-when-cross-origin"
+		Referrer-Policy "no-referrer"
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		-Server
 	}
 
-	# Health endpoint passthrough (Caddy handles TLS, Cognate handles /health)
-	handle /health {
-		reverse_proxy cognate-node:4000
+	reverse_proxy cognate-node:4000 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
 	}
 }

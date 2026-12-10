@@ -105,108 +105,66 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 8,
-      "assigned": 41,
+      "added": 2,
+      "assigned": 0,
       "changed": 17,
       "moved": 0,
-      "parts": 8,
+      "parts": 4,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "civility-kernel now imports model-registry.",
-        "subjects": [
-          "civility-kernel",
-          "model-registry"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "civility-kernel now imports types.",
-        "subjects": [
-          "civility-kernel",
-          "types"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "cognate now imports civility-kernel.",
-        "subjects": [
-          "cognate",
-          "civility-kernel"
-        ]
-      },
-      {
-        "kind": "import-added",
-        "sentence": "And 1 more new import between parts.",
-        "subjects": []
-      },
-      {
         "kind": "door",
-        "sentence": "CI now also runs packages/node/tests/signature.fuzz.test.ts.",
+        "sentence": "CI now also runs packages/node/tests/replay-store.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/node/tests/signature.fuzz.test.ts"
+          "packages/node/tests/replay-store.test.ts"
         ]
       },
       {
         "kind": "door",
-        "sentence": "Release now also starts by hand.",
-        "subjects": [
-          ".github/workflows/release.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also runs packages/node/tests/signature.fuzz.test.ts and scripts/check-bundle-types.mjs.",
+        "sentence": "Release now also runs packages/node/tests/replay-store.test.ts.",
         "subjects": [
           ".github/workflows/release.yml",
-          "packages/node/tests/signature.fuzz.test.ts",
-          "scripts/check-bundle-types.mjs"
+          "packages/node/tests/replay-store.test.ts"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "CHANGELOG.md is now read by .github/workflows/release.yml.",
+        "kind": "sequence",
+        "sentence": "In packages/node/src/server.ts, `createCognateServer` gained a step, `verifySignedRequestAsync`, before `onAuthLog`.",
         "subjects": [
-          "CHANGELOG.md",
-          ".github/workflows/release.yml"
+          "packages/node/src/server.ts"
         ]
       },
       {
-        "kind": "part",
-        "sentence": "civility-kernel is a new part, drawn from `packages/civility-kernel/**`.",
+        "kind": "sequence",
+        "sentence": "In packages/node/src/server.ts, `createCognateServer` lost a step, `verifySignedRequest`.",
         "subjects": [
-          "civility-kernel"
+          "packages/node/src/server.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "8 files added, 41 given a part and 17 changed content, across 8 parts.",
+        "sentence": "2 files added and 17 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "c4ea0fa2827a9a4ee836230f00535466d5b39006",
-      "generatedAt": "2026-12-05T18:47:38.750Z"
+      "commit": "36301198ce513085be214a590e0e5c20e785d907",
+      "generatedAt": "2026-12-08T06:35:45.592Z"
     },
     "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "1 file changed together with its own test, as expected.",
+    "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 0,
-  "commit": "36301198ce513085be214a590e0e5c20e785d907",
+  "changesTogetherWithTests": 1,
+  "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (124 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
+  "derived": "15 parts, mostly TypeScript (125 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
   "doors": [
     {
       "builds": [
@@ -275,7 +233,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "policy",
@@ -322,6 +280,7 @@
         "packages/node/tests/event-proof.test.ts",
         "packages/node/tests/make-tenant-root.test.ts",
         "packages/node/tests/middleware.test.ts",
+        "packages/node/tests/replay-store.test.ts",
         "packages/node/tests/server.test.ts",
         "packages/node/tests/signature.fuzz.test.ts",
         "packages/node/tests/signed-requests.test.ts",
@@ -332,8 +291,8 @@
         "packages/prompt-store/tests/",
         "packages/repomesh-bridge/tests/"
       ],
-      "runsCount": 22,
-      "runsMore": 47,
+      "runsCount": 23,
+      "runsMore": 48,
       "sends": [
         "publishes @mcptoolshop/cognate to npm",
         "creates a GitHub release",
@@ -397,7 +356,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 31
+          "files": 32
         },
         {
           "boundary": "policy",
@@ -439,6 +398,7 @@
         "packages/node/tests/event-proof.test.ts",
         "packages/node/tests/make-tenant-root.test.ts",
         "packages/node/tests/middleware.test.ts",
+        "packages/node/tests/replay-store.test.ts",
         "packages/node/tests/server.test.ts",
         "packages/node/tests/signature.fuzz.test.ts",
         "packages/node/tests/signed-requests.test.ts",
@@ -449,8 +409,8 @@
         "packages/prompt-store/tests/",
         "packages/repomesh-bridge/tests/"
       ],
-      "runsCount": 22,
-      "runsMore": 47,
+      "runsCount": 23,
+      "runsMore": 48,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -519,7 +479,7 @@
         {
           "boundary": "node",
           "depth": 0,
-          "files": 33
+          "files": 34
         },
         {
           "boundary": "policy",
@@ -708,7 +668,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T06:35:45.592Z",
+  "generatedAt": "2026-12-10T16:06:28.879Z",
   "limits": [
     "8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.",
     "3 reads use paths built at run time and are not named here.",
@@ -790,18 +750,18 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 49,
+  "testFiles": 50,
   "testedBy": {
-    "agent-identity": 12,
+    "agent-identity": 13,
     "civility-kernel": 24,
     "cognate": 1,
-    "model-registry": 15,
-    "node": 15,
-    "policy": 9,
-    "prompt-store": 14,
+    "model-registry": 16,
+    "node": 16,
+    "policy": 10,
+    "prompt-store": 15,
     "repomesh-bridge": 4,
     "scripts": 1,
-    "types": 23
+    "types": 24
   },
   "testedCodeParts": 10,
   "unnamedWrites": 0,

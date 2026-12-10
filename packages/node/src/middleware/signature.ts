@@ -392,6 +392,23 @@ export interface ReplayStore {
   size(): number;
 }
 
+/**
+ * Pluggable replay store interface supporting asynchronous backends (e.g. Redis
+ * or SQLite) for multi-replica `@cognate/node` deployments behind a load balancer.
+ */
+export interface AsyncReplayStore {
+  hasSeen(agentId: string, nonce: string, nowMs?: number): boolean | Promise<boolean>;
+  recordVerified(
+    agentId: string,
+    nonce: string,
+    timestampMs: number,
+    nowMs?: number,
+  ): void | Promise<void>;
+  size?(): number | Promise<number>;
+}
+
+export type PluggableReplayStore = ReplayStore | AsyncReplayStore;
+
 interface ReplayExpiryEntry {
   readonly key: string;
   readonly expiryMs: number;
@@ -925,6 +942,170 @@ export function verifySignedRequest(params: {
 
   // Step 7: Record `(agentId, nonce)` in replay store only after signature verifies (Ruling 4)
   replayStore.recordVerified(agentIdHeader, nonceHeader, timestampMs, nowMs);
+
+  return {
+    ok: true,
+    principal: {
+      ...resolvedPrincipal,
+      unsigned: false,
+    },
+  };
+}
+
+/**
+ * Asynchronous counterpart to {@link verifySignedRequest} supporting pluggable
+ * external replay stores (`AsyncReplayStore`, e.g. Redis or SQLite) for
+ * multi-replica deployments.
+ */
+export async function verifySignedRequestAsync(params: {
+  readonly method: string;
+  readonly rawUrl: string;
+  readonly headers: Record<string, string | string[] | undefined>;
+  readonly rawBody: Buffer;
+  readonly identity: IdentityRegistryState;
+  readonly tenantRoots: readonly TenantRootKeyEntry[];
+  readonly replayStore: PluggableReplayStore;
+  readonly mode: SignedRequestsMode;
+  readonly logUntilMs: number | null;
+  readonly nowMs?: number;
+  readonly onLogModeWarning?: (entry: {
+    readonly method: string;
+    readonly pathname: string;
+    readonly agentId: string;
+    readonly code: string;
+  }) => void;
+}): Promise<SignatureAuthResult> {
+  const nowMs = params.nowMs ?? Date.now();
+  const { method, rawUrl, headers, rawBody, identity, tenantRoots, replayStore } = params;
+
+  if (!isValidRequestMethod(method)) {
+    return { ok: false, reason: "invalid-method" };
+  }
+  const normalizedPath = normalizeRequestPathname(rawUrl);
+  if (!normalizedPath.ok || !isValidRequestPath(rawUrl)) {
+    return { ok: false, reason: "invalid-path" };
+  }
+  const pathname = normalizedPath.pathname;
+  if (method === "GET" && rawBody.length > 0) {
+    return { ok: false, reason: "get-with-body" };
+  }
+
+  const agentIdHeader = headers["x-agent-id"];
+  const timestampHeader = headers["x-timestamp"];
+  const nonceHeader = headers["x-nonce"];
+  const keyIdHeader = headers["x-key-id"];
+  const signatureHeader = headers["x-signature"];
+
+  if (typeof agentIdHeader !== "string" || !isValidAgentIdHeader(agentIdHeader)) {
+    return { ok: false, reason: "missing-or-invalid-agent-id" };
+  }
+  if (typeof timestampHeader !== "string" || !isValidTimestampHeader(timestampHeader)) {
+    return { ok: false, reason: "missing-or-invalid-timestamp" };
+  }
+
+  const timestampMs = Date.parse(timestampHeader);
+  const hasAnySignatureHeader =
+    nonceHeader !== undefined || keyIdHeader !== undefined || signatureHeader !== undefined;
+  const isIdentityRoute = pathname === "/identity" || pathname.startsWith("/identity/");
+
+  if (!hasAnySignatureHeader) {
+    return verifySignedRequest({
+      ...params,
+      replayStore: createReplayStore(),
+      nowMs,
+    });
+  }
+
+  if (
+    typeof nonceHeader !== "string" ||
+    !isValidNonceHeader(nonceHeader) ||
+    typeof keyIdHeader !== "string" ||
+    !isValidKeyIdHeader(keyIdHeader) ||
+    typeof signatureHeader !== "string" ||
+    !isValidSignatureHeader(signatureHeader)
+  ) {
+    return { ok: false, reason: "malformed-signature-headers" };
+  }
+
+  const bodySha256 = rawBody.length === 0 ? EMPTY_BODY_SHA256 : sha256HexBytes(rawBody);
+  const canonical = buildCanonicalRequestString({
+    method,
+    path: rawUrl,
+    bodySha256,
+    timestamp: timestampHeader,
+    nonce: nonceHeader,
+    agentId: agentIdHeader,
+    keyId: keyIdHeader,
+  });
+
+  async function refuseAfterDummyVerify(reason: string, replayChecked = false): Promise<SignatureAuthResult> {
+    if (!replayChecked) {
+      await replayStore.hasSeen(agentIdHeader as string, nonceHeader as string, nowMs);
+    }
+    verifyCanonicalRequestSignature(canonical, signatureHeader as string, DUMMY_VERIFY_PUBLIC_KEY_B64URL);
+    return { ok: false, reason };
+  }
+
+  let publicKeyBase64Url: string | null = null;
+  let resolvedPrincipal: Omit<VerifiedPrincipal, "unsigned"> | null = null;
+
+  const rootEntry = tenantRoots.find((r) => r.actorId === agentIdHeader);
+  if (rootEntry) {
+    if (rootEntry.kid !== keyIdHeader) {
+      return refuseAfterDummyVerify("root-kid-mismatch");
+    }
+    publicKeyBase64Url = rootEntry.publicKey;
+    resolvedPrincipal = {
+      agentId: rootEntry.actorId,
+      actorId: rootEntry.actorId,
+      tenantId: rootEntry.tenantId,
+      kid: rootEntry.kid,
+      principal: "human",
+      isTenantRoot: true,
+    };
+  } else {
+    const agent = getAgent(identity, agentIdHeader as ActorId);
+    if (!agent) {
+      return refuseAfterDummyVerify("unknown-principal");
+    }
+    if (agent.status !== "active") {
+      return refuseAfterDummyVerify("inactive-agent");
+    }
+    if (agent.publicKey === null || !isValidPublicKeyBase64Url(agent.publicKey)) {
+      return refuseAfterDummyVerify("missing-or-invalid-agent-public-key");
+    }
+    if (agent.revokedKids?.includes(keyIdHeader)) {
+      return refuseAfterDummyVerify("revoked-kid");
+    }
+    const expectedKid = agent.kid ?? tryDeriveKid(agent.publicKey);
+    if (expectedKid === null || expectedKid !== keyIdHeader) {
+      return refuseAfterDummyVerify("kid-mismatch");
+    }
+    publicKeyBase64Url = agent.publicKey;
+    resolvedPrincipal = {
+      agentId: agent.id,
+      actorId: agent.id,
+      tenantId: agent.tenantId,
+      kid: keyIdHeader,
+      principal: agent.principal ?? "agent",
+      isTenantRoot: false,
+      agent,
+    };
+  }
+
+  if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
+    return refuseAfterDummyVerify("stale-timestamp");
+  }
+
+  if (await replayStore.hasSeen(agentIdHeader, nonceHeader, nowMs)) {
+    return refuseAfterDummyVerify("replay-detected", true);
+  }
+
+  if (!verifyCanonicalRequestSignature(canonical, signatureHeader, publicKeyBase64Url)) {
+    return { ok: false, reason: "invalid-signature" };
+  }
+
+  await replayStore.recordVerified(agentIdHeader, nonceHeader, timestampMs, nowMs);
 
   return {
     ok: true,

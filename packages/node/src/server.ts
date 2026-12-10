@@ -47,6 +47,8 @@ import {
   validateSignedRequestsConfig,
   validateTenantRootsList,
   verifySignedRequest,
+  verifySignedRequestAsync,
+  type PluggableReplayStore,
 } from "./middleware/signature.js";
 import { saveSnapshots, type SnapshotPaths, type SnapshotState } from "./snapshot.js";
 import { checkDeploy, resolveDeployRelease, type ReleaseFailOn } from "./release-gate.js";
@@ -118,6 +120,12 @@ export interface ServerContext {
    * Explicit test-only flag allowing test fixture root keys (`testOnly: true` or test-seed keys).
    */
   readonly allowTestOnlyRoots?: boolean;
+  /**
+   * Optional pluggable `(agentId, nonce)` replay store (supports sync or async
+   * backends such as Redis/SQLite for multi-replica deployments). Defaults to
+   * an in-memory 600 s store per server instance.
+   */
+  readonly replayStore?: PluggableReplayStore;
   /**
    * Optional server-side callback for sanitized authentication and `log`-mode warnings.
    */
@@ -319,7 +327,7 @@ export function createCognateServer(ctx: ServerContext) {
   } else {
     tenantRoots = [];
   }
-  const replayStore = createReplayStore();
+  const replayStore: PluggableReplayStore = ctx.replayStore ?? createReplayStore();
 
   const mutableState: ServerState = {
     registry: ctx.state.registry,
@@ -391,7 +399,7 @@ export function createCognateServer(ctx: ServerContext) {
           sendJson(res, 404, { error: "Not found", path: pathname, method });
           return;
         }
-        const authResult = verifySignedRequest({
+        const authResult = await verifySignedRequestAsync({
           method,
           rawUrl,
           headers: req.headers,
@@ -465,7 +473,7 @@ export function createCognateServer(ctx: ServerContext) {
       }
 
       if (method !== "POST") {
-        const authResult = verifySignedRequest({
+        const authResult = await verifySignedRequestAsync({
           method,
           rawUrl,
           headers: req.headers,
@@ -493,7 +501,7 @@ export function createCognateServer(ctx: ServerContext) {
         return;
       }
 
-      const authResult = verifySignedRequest({
+      const authResult = await verifySignedRequestAsync({
         method,
         rawUrl,
         headers: req.headers,
@@ -1340,8 +1348,11 @@ export {
   validateTenantRootsList,
   verifyCanonicalRequestSignature,
   verifySignedRequest,
+  verifySignedRequestAsync,
+  type AsyncReplayStore,
   type CanonicalRequestFields,
   type Ed25519KeyPairMaterial,
+  type PluggableReplayStore,
   type ReplayStore,
   type SignatureAuthResult,
   type VerifiedPrincipal,
