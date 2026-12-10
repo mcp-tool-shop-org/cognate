@@ -46,7 +46,6 @@ import {
   normalizeRequestPathname,
   validateSignedRequestsConfig,
   validateTenantRootsList,
-  verifySignedRequest,
   verifySignedRequestAsync,
   type PluggableReplayStore,
 } from "./middleware/signature.js";

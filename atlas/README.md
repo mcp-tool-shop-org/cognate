@@ -1,18 +1,14 @@
 # cognate: how it works
 
-Mapped at 2026-12-10 from commit 288b4dc by Atlas 1.28.0.
+Mapped at 2026-12-10 from commit 71d2720 by Atlas 1.28.0.
 
 ## What this is
 
 15 parts, mostly TypeScript (125 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.
 
-## What changed since 2026-12-08 (3630119)
+## What changed since 2026-12-10 (288b4dc)
 
-- CI now also runs packages/node/tests/replay-store.test.ts.
-- Release now also runs packages/node/tests/replay-store.test.ts.
-- In packages/node/src/server.ts, `createCognateServer` gained a step, `verifySignedRequestAsync`, before `onAuthLog`.
-- In packages/node/src/server.ts, `createCognateServer` lost a step, `verifySignedRequest`.
-- 2 files added and 17 changed content, across 4 parts.
+Nothing structural changed since 2026-12-10; 2 files changed content.
 
 ## What comes in
 
@@ -61,9 +57,7 @@ Release writes only to packages/cognate/dist/, which is not tracked.
 
 ## What tends to change together
 
-No two source files, other than a file and its own test, changed together often enough to name.
-
-1 file changed together with its own test, as expected.
+No two source files changed together often enough to name.
 
 Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do.
 

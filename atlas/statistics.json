@@ -120,12 +120,12 @@
           "scripts"
         ]
       },
-      "cohesion": 1,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "node",
-      "qualifyingSourceCommits": 17,
+      "qualifyingSourceCommits": 18,
       "rebaseline": null
     },
     {
@@ -333,8 +333,8 @@
         "path": "CONTRIBUTING.md"
       },
       {
-        "commits": 1,
-        "lines": 22,
+        "commits": 2,
+        "lines": 49,
         "path": "Caddyfile"
       },
       {
@@ -398,8 +398,8 @@
         "path": "SCORECARD.md"
       },
       {
-        "commits": 6,
-        "lines": 70,
+        "commits": 7,
+        "lines": 80,
         "path": "SECURITY.md"
       },
       {
@@ -408,8 +408,8 @@
         "path": "SHIP_GATE.md"
       },
       {
-        "commits": 13,
-        "lines": 492,
+        "commits": 14,
+        "lines": 528,
         "path": "atlas/README.md"
       },
       {
@@ -418,24 +418,29 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 13,
-        "lines": 2735,
+        "commits": 14,
+        "lines": 2851,
         "path": "atlas/page.json"
       },
       {
-        "commits": 13,
-        "lines": 4444,
+        "commits": 14,
+        "lines": 4715,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 13,
-        "lines": 30290,
+        "commits": 14,
+        "lines": 30787,
         "path": "atlas/structure.json"
       },
       {
-        "commits": 2,
-        "lines": 77,
+        "commits": 3,
+        "lines": 127,
         "path": "docker-compose.prod.yml"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "docker-compose.tls.yml"
       },
       {
         "commits": 3,
@@ -938,8 +943,8 @@
         "path": "packages/node/src/middleware/rate-limit.ts"
       },
       {
-        "commits": 1,
-        "lines": 936,
+        "commits": 2,
+        "lines": 1117,
         "path": "packages/node/src/middleware/signature.ts"
       },
       {
@@ -983,8 +988,8 @@
         "path": "packages/node/src/runtime.ts"
       },
       {
-        "commits": 11,
-        "lines": 1667,
+        "commits": 12,
+        "lines": 1686,
         "path": "packages/node/src/server.ts"
       },
       {
@@ -1041,6 +1046,11 @@
         "commits": 1,
         "lines": 92,
         "path": "packages/node/tests/middleware.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 134,
+        "path": "packages/node/tests/replay-store.test.ts"
       },
       {
         "commits": 9,
@@ -1328,8 +1338,8 @@
         "path": "site/src/content/docs/handbook/reference.md"
       },
       {
-        "commits": 11,
-        "lines": 65,
+        "commits": 12,
+        "lines": 72,
         "path": "site/src/content/docs/handbook/security.md"
       },
       {
@@ -1383,9 +1393,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T16:06:28.879Z",
+  "generatedAt": "2026-12-10T16:07:12.223Z",
   "generatedFrom": {
-    "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9"
+    "commit": "71d272073589000ba4c8c53b76353be65de2e01e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1399,30 +1409,30 @@
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/README.md",
-      "either": 13,
+      "either": 14,
       "shared": 7,
-      "strength": 0.538462
+      "strength": 0.5
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/page.json",
-      "either": 13,
+      "either": 14,
       "shared": 7,
-      "strength": 0.538462
+      "strength": 0.5
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/statistics.json",
-      "either": 13,
+      "either": 14,
       "shared": 7,
-      "strength": 0.538462
+      "strength": 0.5
     },
     {
       "a": ".github/workflows/ci.yml",
       "b": "atlas/structure.json",
-      "either": 13,
+      "either": 14,
       "shared": 7,
-      "strength": 0.538462
+      "strength": 0.5
     },
     {
       "a": "CHANGELOG.md",
@@ -1595,43 +1605,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
@@ -1663,13 +1673,6 @@
       "strength": 0.727273
     },
     {
-      "a": "packages/node/src/server.ts",
-      "b": "packages/node/tests/server.test.ts",
-      "either": 12,
-      "shared": 6,
-      "strength": 0.5
-    },
-    {
       "a": "site/src/content/docs/handbook/architecture.md",
       "b": "site/src/content/docs/handbook/index.md",
       "either": 6,
@@ -1687,16 +1690,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-08T22:02:24-05:00",
+    "headDate": "2026-12-10T11:06:32-05:00",
     "inScopeFiles": 221,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 61,
+    "qualifyingCommits": 62,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-12T03:02:24.000Z",
+    "since": "2026-06-13T16:06:32.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

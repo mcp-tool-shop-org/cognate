@@ -105,64 +105,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 0,
       "assigned": 0,
-      "changed": 17,
+      "changed": 2,
       "moved": 0,
-      "parts": 4,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/node/tests/replay-store.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/node/tests/replay-store.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "Release now also runs packages/node/tests/replay-store.test.ts.",
-        "subjects": [
-          ".github/workflows/release.yml",
-          "packages/node/tests/replay-store.test.ts"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In packages/node/src/server.ts, `createCognateServer` gained a step, `verifySignedRequestAsync`, before `onAuthLog`.",
-        "subjects": [
-          "packages/node/src/server.ts"
-        ]
-      },
-      {
-        "kind": "sequence",
-        "sentence": "In packages/node/src/server.ts, `createCognateServer` lost a step, `verifySignedRequest`.",
-        "subjects": [
-          "packages/node/src/server.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "2 files added and 17 changed content, across 4 parts.",
+        "sentence": "Nothing structural changed since 2026-12-10; 2 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "36301198ce513085be214a590e0e5c20e785d907",
-      "generatedAt": "2026-12-08T06:35:45.592Z"
+      "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9",
+      "generatedAt": "2026-12-10T16:06:28.879Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9",
+  "changesTogetherWithTests": 0,
+  "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
   "defaultBranch": "main",
   "derived": "15 parts, mostly TypeScript (125 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
   "doors": [
@@ -668,7 +637,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T16:06:28.879Z",
+  "generatedAt": "2026-12-10T16:07:12.223Z",
   "limits": [
     "8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.",
     "3 reads use paths built at run time and are not named here.",

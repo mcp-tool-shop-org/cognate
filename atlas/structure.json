@@ -3455,35 +3455,35 @@
                 {
                   "inner": [
                     {
-                      "line": 303,
+                      "line": 302,
                       "name": "validateSignedRequestsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 310,
+                      "line": 309,
                       "name": "validateTenantRootsList",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 323,
+                      "line": 322,
                       "name": "loadTenantRootsConfig",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 330,
+                      "line": 329,
                       "name": "createReplayStore",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
                       }
                     },
                     {
-                      "line": 361,
+                      "line": 360,
                       "name": "normalizeRequestPathname",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
@@ -3491,27 +3491,27 @@
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 209,
+                      "line": 208,
                       "name": "writeHead",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
                       "branch": "!normalizedPath.ok",
-                      "line": 210,
+                      "line": 209,
                       "name": "end",
                       "target": null,
                       "via": "sendJson"
                     },
                     {
-                      "line": 182,
+                      "line": 181,
                       "name": "on",
                       "target": null,
                       "via": "readRawBody"
                     },
                     {
                       "branch": "pathname === \"/health\" && method === \"GET\"",
-                      "line": 381,
+                      "line": 380,
                       "name": "handleHealth",
                       "target": {
                         "file": "packages/node/src/routes/health.ts"
@@ -3519,7 +3519,7 @@
                     },
                     {
                       "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                      "line": 402,
+                      "line": 401,
                       "name": "verifySignedRequestAsync",
                       "target": {
                         "file": "packages/node/src/middleware/signature.ts"
@@ -3527,13 +3527,13 @@
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 415,
+                      "line": 414,
                       "name": "onAuthLog",
                       "target": null
                     },
                     {
                       "branch": "!authResult.ok",
-                      "line": 423,
+                      "line": 422,
                       "name": "UNIFORM_UNAUTHENTICATED_BODY",
                       "passed": true,
                       "target": {
@@ -3793,7 +3793,7 @@
               "line": 708
             }
           ],
-          "hash": "637b70efe8b6eaa8aa1f48dda7d052b7ee5973e4457f90ce65ab1473a1576fa6",
+          "hash": "f04a02dd61fd5e57432c44987f2a176d7f144dbc7536fc983e338a30569a8e88",
           "importNames": [
             {
               "form": "import",
@@ -4019,25 +4019,25 @@
                 },
                 {
                   "branch": "rootEntry.kid !== keyIdHeader",
-                  "line": 1043,
+                  "line": 1042,
                   "name": "hasSeen",
                   "target": null,
                   "via": "refuseAfterDummyVerify"
                 },
                 {
-                  "line": 1067,
+                  "line": 1066,
                   "name": "getAgent",
                   "target": {
                     "file": "packages/agent-identity/src/index.ts"
                   }
                 },
                 {
-                  "line": 1100,
+                  "line": 1099,
                   "name": "hasSeen",
                   "target": null
                 },
                 {
-                  "line": 1108,
+                  "line": 1107,
                   "name": "recordVerified",
                   "target": null
                 }
@@ -4621,75 +4621,75 @@
             {
               "in": "checkHashedValue",
               "kind": "catch",
-              "line": 227
+              "line": 226
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 312
+              "line": 311
             },
             {
               "in": "keep",
               "kind": "catch",
-              "line": 350
+              "line": 349
             },
             {
               "in": "keep",
               "kind": "throw",
-              "line": 354
+              "line": 353
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 394
+              "line": 393
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 452
+              "line": 451
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 538
+              "line": 537
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 696
+              "line": 695
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 701
+              "line": 700
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 862
+              "line": 861
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 867
+              "line": 866
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 895
+              "line": 894
             },
             {
               "in": "createCognateServer",
               "kind": "throw",
-              "line": 900
+              "line": 899
             },
             {
               "in": "createCognateServer",
               "kind": "catch",
-              "line": 1308
+              "line": 1307
             }
           ],
-          "hash": "6b407b8a429330d8ecc7718797aaf1a7149552100f7b4a0b410c75c5a9ecdcc1",
+          "hash": "7d664288df3a2d69dcca199d5e238c77307155fa55dbf418dbdcdcd11f383006",
           "importNames": [
             {
               "form": "import",
@@ -4837,7 +4837,7 @@
             },
             {
               "form": "dynamic",
-              "line": 604,
+              "line": 603,
               "names": [
                 {
                   "name": "*"
@@ -4849,7 +4849,7 @@
             },
             {
               "form": "dynamic",
-              "line": 629,
+              "line": 628,
               "names": [
                 {
                   "name": "*"
@@ -4861,7 +4861,7 @@
             },
             {
               "form": "dynamic",
-              "line": 890,
+              "line": 889,
               "names": [
                 {
                   "name": "*"
@@ -4873,7 +4873,7 @@
             },
             {
               "form": "dynamic",
-              "line": 948,
+              "line": 947,
               "names": [
                 {
                   "name": "*"
@@ -4885,7 +4885,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1054,
+              "line": 1053,
               "names": [
                 {
                   "name": "*"
@@ -4897,7 +4897,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1070,
+              "line": 1069,
               "names": [
                 {
                   "name": "*"
@@ -4909,7 +4909,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1142,
+              "line": 1141,
               "names": [
                 {
                   "name": "*"
@@ -4921,7 +4921,7 @@
             },
             {
               "form": "dynamic",
-              "line": 1186,
+              "line": 1185,
               "names": [
                 {
                   "name": "*"
@@ -4983,14 +4983,14 @@
             {
               "calls": [
                 {
-                  "line": 160,
+                  "line": 159,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
                   }
                 },
                 {
-                  "line": 164,
+                  "line": 163,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5005,7 +5005,7 @@
             {
               "calls": [
                 {
-                  "line": 182,
+                  "line": 181,
                   "name": "on",
                   "target": null
                 }
@@ -5018,12 +5018,12 @@
             {
               "calls": [
                 {
-                  "line": 209,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null
                 },
                 {
-                  "line": 210,
+                  "line": 209,
                   "name": "end",
                   "target": null
                 }
@@ -5036,13 +5036,13 @@
             {
               "calls": [
                 {
-                  "line": 209,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 210,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5056,20 +5056,20 @@
             {
               "calls": [
                 {
-                  "line": 225,
+                  "line": 224,
                   "name": "validateHashedIdentifiers",
                   "target": {
                     "file": "packages/model-registry/src/index.ts"
                   }
                 },
                 {
-                  "line": 209,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 210,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5083,13 +5083,13 @@
             {
               "calls": [
                 {
-                  "line": 209,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 210,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
@@ -5103,35 +5103,35 @@
             {
               "calls": [
                 {
-                  "line": 303,
+                  "line": 302,
                   "name": "validateSignedRequestsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 310,
+                  "line": 309,
                   "name": "validateTenantRootsList",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 323,
+                  "line": 322,
                   "name": "loadTenantRootsConfig",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 330,
+                  "line": 329,
                   "name": "createReplayStore",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
                   }
                 },
                 {
-                  "line": 361,
+                  "line": 360,
                   "name": "normalizeRequestPathname",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5139,27 +5139,27 @@
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 209,
+                  "line": 208,
                   "name": "writeHead",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
                   "branch": "!normalizedPath.ok",
-                  "line": 210,
+                  "line": 209,
                   "name": "end",
                   "target": null,
                   "via": "sendJson"
                 },
                 {
-                  "line": 182,
+                  "line": 181,
                   "name": "on",
                   "target": null,
                   "via": "readRawBody"
                 },
                 {
                   "branch": "pathname === \"/health\" && method === \"GET\"",
-                  "line": 381,
+                  "line": 380,
                   "name": "handleHealth",
                   "target": {
                     "file": "packages/node/src/routes/health.ts"
@@ -5167,7 +5167,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 402,
+                  "line": 401,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5175,13 +5175,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 415,
+                  "line": 414,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 423,
+                  "line": 422,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5190,7 +5190,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 160,
+                  "line": 159,
                   "name": "createRateLimitState",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5199,7 +5199,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 164,
+                  "line": 163,
                   "name": "checkRateLimit",
                   "target": {
                     "file": "packages/node/src/middleware/rate-limit.ts"
@@ -5208,7 +5208,7 @@
                 },
                 {
                   "branch": "pathname.startsWith(\"/events/\") && method === \"GET\"",
-                  "line": 461,
+                  "line": 460,
                   "name": "proveRecordedEvent",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5216,7 +5216,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 463,
+                  "line": 462,
                   "name": "statusForProof",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5224,7 +5224,7 @@
                 },
                 {
                   "branch": "!proved.ok",
-                  "line": 463,
+                  "line": 462,
                   "name": "proofErrorBody",
                   "target": {
                     "file": "packages/node/src/event-proof.ts"
@@ -5232,7 +5232,7 @@
                 },
                 {
                   "branch": "method !== \"POST\"",
-                  "line": 476,
+                  "line": 475,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5240,13 +5240,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 489,
+                  "line": 488,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 497,
+                  "line": 496,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5254,7 +5254,7 @@
                   }
                 },
                 {
-                  "line": 504,
+                  "line": 503,
                   "name": "verifySignedRequestAsync",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -5262,13 +5262,13 @@
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 517,
+                  "line": 516,
                   "name": "onAuthLog",
                   "target": null
                 },
                 {
                   "branch": "!authResult.ok",
-                  "line": 525,
+                  "line": 524,
                   "name": "UNIFORM_UNAUTHENTICATED_BODY",
                   "passed": true,
                   "target": {
@@ -5276,7 +5276,7 @@
                   }
                 },
                 {
-                  "line": 550,
+                  "line": 549,
                   "name": "isJcsCanonicalJsonBytes",
                   "target": {
                     "file": "packages/node/src/middleware/signature.ts"
@@ -10746,7 +10746,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9",
+    "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
     "tracked": 216
   },
   "landings": [

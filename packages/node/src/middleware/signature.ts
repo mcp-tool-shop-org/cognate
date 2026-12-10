@@ -1006,7 +1006,6 @@ export async function verifySignedRequestAsync(params: {
   const timestampMs = Date.parse(timestampHeader);
   const hasAnySignatureHeader =
     nonceHeader !== undefined || keyIdHeader !== undefined || signatureHeader !== undefined;
-  const isIdentityRoute = pathname === "/identity" || pathname.startsWith("/identity/");
 
   if (!hasAnySignatureHeader) {
     return verifySignedRequest({
