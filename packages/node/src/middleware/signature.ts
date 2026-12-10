@@ -985,7 +985,6 @@ export async function verifySignedRequestAsync(params: {
   if (!normalizedPath.ok || !isValidRequestPath(rawUrl)) {
     return { ok: false, reason: "invalid-path" };
   }
-  const pathname = normalizedPath.pathname;
   if (method === "GET" && rawBody.length > 0) {
     return { ok: false, reason: "get-with-body" };
   }
