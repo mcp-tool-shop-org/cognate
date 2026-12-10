@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { InMemoryEventStore } from "@mcptoolshop/attestia/event-store";
 import { attestDecision, createKernel } from "@cognate/civility-kernel";

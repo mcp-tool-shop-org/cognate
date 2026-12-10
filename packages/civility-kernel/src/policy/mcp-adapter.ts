@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import type { Plan } from "./types.js";
 import type { FeedbackEvent } from "./learning.js";
 

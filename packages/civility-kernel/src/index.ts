@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 export * from "./policy/explain.js";
 export * from "./policy/features.js";
 export * from "./policy/types.js";

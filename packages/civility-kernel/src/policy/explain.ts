@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { PreferencePolicy, ConstraintSpec } from "./types.js";
 import { ConstraintRegistry } from "./constraints.js";
 

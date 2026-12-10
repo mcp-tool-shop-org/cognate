@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // The three fixes made when civility-kernel moved into Cognate: the compile cache, caller-supplied ids and times,
 // and a utility that survives JSON.
 import { describe, it, expect } from "vitest";

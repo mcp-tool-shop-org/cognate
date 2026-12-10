@@ -54,6 +54,9 @@ jobs:
       - name: Atlas check
         run: npx --yes @dogfood-lab/atlas@1.28.0 check
 
+      - name: Check SPDX headers
+        run: node scripts/check-spdx.mjs
+
       - run: pnpm install --frozen-lockfile
 
       - name: Build

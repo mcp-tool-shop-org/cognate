@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { ConstraintRegistry, registerDefaultConstraints } from "./constraints.js";
 import { ScorerRegistry, registerDefaultScorers } from "./scoring.js";
 import { DecisionEngine, DecideOptions } from "./decision.js";

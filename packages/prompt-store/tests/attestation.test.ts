@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { createStore } from "../src/store.js";
 import { attestLogPrompt, attestLogOutput } from "../src/attestation.js";

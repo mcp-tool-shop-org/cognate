@@ -105,35 +105,43 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 3,
       "assigned": 0,
-      "changed": 2,
+      "changed": 131,
       "moved": 0,
-      "parts": 1,
+      "parts": 13,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "CI now also runs scripts/check-spdx.mjs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "scripts/check-spdx.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-10; 2 files changed content.",
+        "sentence": "3 files added and 131 changed content, across 13 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "288b4dc4dcfb0ded4e8a96e5285c1ee67ba070b9",
-      "generatedAt": "2026-12-10T16:06:28.879Z"
+      "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
+      "generatedAt": "2026-12-10T16:07:12.223Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 1 source file reaches 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "71d272073589000ba4c8c53b76353be65de2e01e",
+  "commit": "81814d89a358c61683a12fb01d81d8b228602f4a",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly TypeScript (125 files), JavaScript (5), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
+  "derived": "15 parts, mostly TypeScript (125 files), JavaScript (6), CSS (2) and Astro (1). Work enters through 6 doors; the busiest is Release, which reaches 11 parts. It publishes @mcptoolshop/cognate to npm and a container image. It deploys a site to GitHub Pages. People import @mcptoolshop/cognate.",
   "doors": [
     {
       "builds": [
@@ -300,6 +308,9 @@
       "id": ".github/workflows/ci.yml",
       "landings": [],
       "name": "CI",
+      "programs": [
+        "git"
+      ],
       "pushes": false,
       "reach": [
         {
@@ -345,7 +356,7 @@
         {
           "boundary": "scripts",
           "depth": 0,
-          "files": 2
+          "files": 3
         },
         {
           "boundary": "types",
@@ -356,6 +367,7 @@
       "runs": [
         "packages/cognate/scripts/vendor-types.mjs",
         "scripts/check-bundle-types.mjs",
+        "scripts/check-spdx.mjs",
         "scripts/make-tenant-root.mjs",
         "packages/agent-identity/tests/",
         "packages/civility-kernel/tests/",
@@ -378,8 +390,8 @@
         "packages/prompt-store/tests/",
         "packages/repomesh-bridge/tests/"
       ],
-      "runsCount": 23,
-      "runsMore": 48,
+      "runsCount": 24,
+      "runsMore": 49,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -637,10 +649,10 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-10T16:07:12.223Z",
+  "generatedAt": "2026-12-10T17:07:45.432Z",
   "limits": [
     "8 imports could not be resolved: `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/policy`, which a build generates; `scripts/bundle-types-fixture/consumer.ts` imports `@mcptoolshop/cognate/types`, which a build generates; and 5 more.",
-    "3 reads use paths built at run time and are not named here.",
+    "1 write and 4 reads use paths built at run time and are not named here.",
     "3 writes go to places this repository does not track, so they are not listed as generated.",
     "6 writes and 26 reads go to a path their caller passes, not to this repository.",
     "3 reads go to the directory the command is run in, not to this repository.",
@@ -733,7 +745,7 @@
     "types": 24
   },
   "testedCodeParts": 10,
-  "unnamedWrites": 0,
+  "unnamedWrites": 1,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],

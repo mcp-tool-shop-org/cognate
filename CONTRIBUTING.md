@@ -25,10 +25,13 @@ npx --yes @dogfood-lab/atlas@1.28.0 check
 
 ## Pull Request Guidelines
 
+- Look for issues labeled **`good first issue`** for self-contained starter tasks.
+- Sign off commits under the Developer Certificate of Origin (`git commit -s`).
 - Keep changes focused, deterministic, and covered by unit and/or `fast-check` property-based tests.
 - Maintain strict TypeScript (`tsc --noEmit`) with zero unused locals/parameters and `>= 90%` line coverage across governed packages.
+- Ensure every new `.ts`/`.mjs` file carries the Copyright + `SPDX-License-Identifier: MIT` header (`node scripts/check-spdx.mjs`).
 - Never commit secrets, tenant root keys (`tenant-roots.json`, `tenant-root.secret.json`), personal identifiers, or local machine paths.
-- Follow structured error conventions (`{ code, message, hint }`) without leaking raw stack traces.
+- Follow structured error conventions (`{ code, message, hint }`) without leaking raw stack traces. See [GOVERNANCE.md](GOVERNANCE.md) for the full review checklist.
 
 ## Security Vulnerabilities
 

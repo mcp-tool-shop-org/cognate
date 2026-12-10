@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import type { Evaluation, Model, ModelVersion } from "@cognate/types";

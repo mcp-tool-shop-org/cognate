@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { Plan, PreferencePolicy, WeightKey } from "./types.js";
 
 export type ScorerFn = (plan: Plan, policy: PreferencePolicy) => number;

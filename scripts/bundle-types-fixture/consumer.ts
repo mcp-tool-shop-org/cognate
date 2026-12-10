@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // Imports a type and a value from the root entry and from every subpath of @mcptoolshop/cognate, as a consumer
 // who installed it from npm would. scripts/check-bundle-types.mjs compiles this with tsc --noEmit.
 import { civilityKernel, policy, modelRegistry } from "@mcptoolshop/cognate";

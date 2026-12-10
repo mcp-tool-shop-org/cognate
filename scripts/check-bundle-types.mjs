@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // Checks that @mcptoolshop/cognate's type declarations work for someone who installs it from npm.
 //
 // The @cognate/* workspace packages are inlined into the bundle's JS but are not on npm, so a .d.ts that still

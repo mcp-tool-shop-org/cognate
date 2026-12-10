@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it, beforeEach } from "vitest";
 import { extractCredentials, authenticate } from "../src/middleware/auth.js";
 import { checkRateLimit, createRateLimitState } from "../src/middleware/rate-limit.js";

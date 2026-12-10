@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { createRegistry as createModelRegistry } from "@cognate/model-registry";
 import { createRegistry as createIdentityRegistry, registerAgent } from "@cognate/agent-identity";

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 /**
  * W3C Verifiable Credential v2.0 export for approved Cognate capability grants.
  *

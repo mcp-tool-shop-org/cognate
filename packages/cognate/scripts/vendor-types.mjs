@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 // Makes the bundle's declarations self-contained, after tsup has built dist/.
 //
 // tsup inlines the @cognate/* workspace packages (and attestia, which the bundle doesn't depend on) into the JS, but

@@ -409,7 +409,7 @@
       },
       {
         "commits": 14,
-        "lines": 528,
+        "lines": 520,
         "path": "atlas/README.md"
       },
       {
@@ -419,12 +419,12 @@
       },
       {
         "commits": 14,
-        "lines": 2851,
+        "lines": 2862,
         "path": "atlas/page.json"
       },
       {
         "commits": 14,
-        "lines": 4715,
+        "lines": 4718,
         "path": "atlas/statistics.json"
       },
       {
@@ -944,7 +944,7 @@
       },
       {
         "commits": 2,
-        "lines": 1117,
+        "lines": 1115,
         "path": "packages/node/src/middleware/signature.ts"
       },
       {
@@ -989,7 +989,7 @@
       },
       {
         "commits": 12,
-        "lines": 1686,
+        "lines": 1687,
         "path": "packages/node/src/server.ts"
       },
       {
@@ -1393,9 +1393,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-10T16:07:12.223Z",
+  "generatedAt": "2026-12-10T17:07:45.432Z",
   "generatedFrom": {
-    "commit": "71d272073589000ba4c8c53b76353be65de2e01e"
+    "commit": "81814d89a358c61683a12fb01d81d8b228602f4a"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1690,8 +1690,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-10T11:06:32-05:00",
-    "inScopeFiles": 221,
+    "headDate": "2026-12-10T11:12:33-05:00",
+    "inScopeFiles": 224,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 62,
@@ -1699,7 +1699,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-13T16:06:32.000Z",
+    "since": "2026-06-13T16:12:33.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

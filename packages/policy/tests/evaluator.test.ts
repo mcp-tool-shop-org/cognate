@@ -1,3 +1,5 @@
+// Copyright (c) 2026 MCP Tool Shop
+// SPDX-License-Identifier: MIT
 import { describe, expect, it } from "vitest";
 import { evaluatePolicy, hasCapability, isCapabilityActive } from "../src/evaluator.js";
 import type { Policy, EvaluationContext } from "../src/index.js";
