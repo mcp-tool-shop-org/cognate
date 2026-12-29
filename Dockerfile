@@ -1,6 +1,6 @@
 # Cognate governance API.
-# The process stays root, matching Attestia's server image, so the /app/data
-# volume is writable. RepoMesh's image is a CLI and runs as the node user.
+# The process runs as the unprivileged `node` user (uid 1000) with /app/data
+# owned by node:node so named volumes stay writable without root privileges.
 # ATTESTIA_EVENTS_FILE is this container's log on its own volume. Attestia
 # uses the same variable on the attestia-data volume. Do not point both
 # processes at one file: the log lock fails closed.
@@ -38,7 +38,7 @@ RUN pnpm --filter "@cognate/types" build && \
     pnpm --filter "@cognate/prompt-store" build && \
     pnpm --filter "@cognate/repomesh-bridge" build && \
     pnpm --filter "@cognate/node" build && \
-    pnpm --filter "cognate" build
+    pnpm --filter "@mcptoolshop/cognate" build
 
 # Stage 2: Production
 # -------------------------------
@@ -75,6 +75,8 @@ COPY --from=builder /build/packages/repomesh-bridge/dist packages/repomesh-bridg
 COPY --from=builder /build/packages/node/dist packages/node/dist
 COPY --from=builder /build/packages/cognate/dist packages/cognate/dist
 
+RUN chown -R node:node /app/data
+
 ENV NODE_ENV=production
 ENV PORT=4000
 ENV HOST=0.0.0.0
@@ -84,6 +86,8 @@ ENV COGNATE_MODEL_REGISTRY_PATH=/app/data/cognate/registry.json
 ENV COGNATE_AGENT_REGISTRY_PATH=/app/data/cognate/agents.json
 ENV COGNATE_PROMPT_STORE_PATH=/app/data/cognate/prompts.json
 ENV REPOMESH_FAIL_ON=unverified
+
+USER node
 
 EXPOSE 4000
 

@@ -9,7 +9,7 @@ This page covers the 1.1 releases through **1.1.2**, and 1.0.0. Nothing in the 1
 
 ## 1.1.2
 
-- **Pluggable distributed `AsyncReplayStore`:** `@cognate/node` adds `AsyncReplayStore` and `verifySignedRequestAsync`, wired into `ServerContext.replayStore` with cross-replica replay tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep `InMemoryReplayStore` as the default; multi-replica deployments can plug in Redis or PostgreSQL.
+- **Pluggable distributed `AsyncReplayStore`:** `@cognate/node` adds `AsyncReplayStore` and `verifySignedRequestAsync`, wired into `ServerContext.replayStore` with cross-replica replay tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep the built-in in-memory `createReplayStore()` as the default; multi-replica deployments can plug in Redis or PostgreSQL.
 - **Hardened TLS 1.2/1.3 Compose & KMS docs:** Hardened `Caddyfile`, `docker-compose.prod.yml`, and `docker-compose.tls.yml` (`protocols tls1.2 tls1.3`, HSTS/CSP/Permissions-Policy, `internal: true` network, read-only container filesystem and `COGNATE_TENANT_ROOTS_PATH` mount), and added shared replay store and external KMS/Vault DEK rotation guidance to `SECURITY.md` and the [security page](/cognate/handbook/security/).
 - **SPDX, version-sync & governance gates:** Added CI-enforced per-file Copyright + `SPDX-License-Identifier: MIT` headers (`scripts/check-spdx.mjs`), dynamic landing-page version binding (`scripts/check-site-version.mjs`), `MAINTAINERS.md`, `GOVERNANCE.md`, and `ROADMAP.md`. **506 tests** pass across all packages.
 

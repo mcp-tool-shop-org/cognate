@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-`@mcptoolshop/cognate` is `1.1.0`. The `@cognate/*` packages stay in this workspace and are inlined into that bundle, with their type declarations inside it (from 1.1.0).
+`@mcptoolshop/cognate` is `1.1.2`. The `@cognate/*` workspace packages stay in this repository and are inlined into that bundle, with their type declarations vendored inside it.
 
 ## @cognate/policy
 
@@ -21,7 +21,7 @@ sidebar:
 
 ## @cognate/civility-kernel
 
-New in 1.1.0. From npm: `@mcptoolshop/cognate/civility-kernel`, or the `civilityKernel` namespace on the root entry.
+From npm: `@mcptoolshop/cognate/civility-kernel`, or the `civilityKernel` namespace on the root entry.
 
 | Export | Role |
 |--------|------|
@@ -47,17 +47,20 @@ New in 1.1.0. From npm: `@mcptoolshop/cognate/civility-kernel`, or the `civility
 |--------|------|
 | `createRegistry` | Empty registry state |
 | `registerModel` | Record a model and its owner |
-| `registerVersion` | Record weights, config, and manifest hashes |
+| `registerVersion` | Record weights, config, and manifest hashes (requires initial `status: "registered"`) |
+| `attestRegisterVersion` | `registerVersion` plus one `cognate.model.version.registered` append on `cognate-<tenantId>-transitions` |
 | `transitionVersion` | Move a version through the lifecycle, optionally citing `evaluationIds` |
+| `attestTransitionVersion` | `transitionVersion` plus one `cognate.model.transitioned` append on `cognate-<tenantId>-transitions` |
+| `buildTransitionProof` | Build an Attestia `MerkleTree` lineage root over all recorded transitions for a model version |
 | `recordEvaluation` | Attach an evaluation to a version; not a transition |
-| `attestEvaluation` | `recordEvaluation` plus one `cognate.evaluation.recorded` append |
+| `attestEvaluation` | `recordEvaluation` plus one `cognate.evaluation.recorded` append on `cognate-<tenantId>-evaluations` |
 | `getEvaluations` | A version's evaluations, in recorded order |
 | `getVersionHistory` | Prior transitions |
 | `getCurrentDeployedVersion` | The version whose state is `deployed` |
 | `preRegisterRun` | Record a `RunPreRegistration` before launch |
 | `recordRunOutcome` | Record a `RunOutcome` linked to a pre-registered run |
 | `getRunPreRegistration` / `getRunOutcomes` | Read pre-registrations and outcomes from the registry snapshot |
-| `attestRunPreRegistered` / `attestRunCompleted` | Append `cognate.run.preregistered` and `cognate.run.completed` on the `cognate-${tenantId}-runs` stream |
+| `attestRunPreRegistered` / `attestRunCompleted` | Append `cognate.run.preregistered` and `cognate.run.completed` on the `cognate-<tenantId>-runs` stream |
 | `isSha256Hex` / `validateHashedIdentifiers` / `validateRunPreRegistration` / `validateRunOutcome` | Enforce the hashed-identifier rule and reject plaintext identifiers or account balance fields |
 | `RegistryError` | `code`, `message`, `hint` |
 
@@ -84,6 +87,10 @@ Run statuses: `in_progress`, `completed`, `cancelled`, `lost`.
 | `getActiveCapabilities` | Live capabilities for an agent |
 | `isCapabilityActive` / `hasCapability` | Predicates over the state you pass |
 | `getGrantsForAgent` | Grant history |
+| `exportGrantAsVC` | Export an approved capability grant as an unsigned W3C Verifiable Credential v2.0 plus its `canonicalHash` |
+| `attachProof` | Attach a `DataIntegrityProof` signature block to an unsigned credential |
+| `verifyProofStructure` | Validate a credential's `DataIntegrityProof` envelope and canonical hash format |
+| `canonicalizeCredential` / `hashCanonical` | Deterministically serialize and SHA-256 hash a credential payload |
 
 ## @cognate/prompt-store
 
@@ -91,6 +98,7 @@ Run statuses: `in_progress`, `completed`, `cancelled`, `lost`.
 |--------|------|
 | `createStore` | Empty store state |
 | `logPrompt` / `logOutput` | Append a record |
+| `attestLogPrompt` / `attestLogOutput` | Append a prompt or output record plus `cognate.prompt.logged` / `cognate.output.logged` on `cognate-<tenantId>-prompts` / `cognate-<tenantId>-outputs` |
 | `getPrompt` / `getOutput` | Read one record |
 | `getOutputsForPrompt` | Outputs tied to a prompt |
 | `getSessionPrompts` | Prompts in a session |
@@ -101,9 +109,55 @@ Run statuses: `in_progress`, `completed`, `cancelled`, `lost`.
 | `hashPlaintext` | SHA-256 |
 | `serializePayload` / `deserializePayload` | Encrypted payload codec |
 
-## @cognate/node: tenant scoping
+## @cognate/repomesh-bridge
 
-Every POST acts in the authenticated agent's tenant.
+From npm: `@mcptoolshop/cognate/repomesh-bridge`, or the `repomeshBridge` namespace on the root entry.
+
+| Export | Role |
+|--------|------|
+| `verifyRelease(repo, version, config?)` | Verify a named release against the RepoMesh RFC 6962 ledger (`ledgerUrl` or local directory) and return a `RepomeshResult` (`status`, `trust`, `exitCode`, `checkedAt`) |
+| `verifyAll(config?)` | Run verification across all configured releases on the RepoMesh ledger |
+| `checkTrust(repo, version?, config?)` | Compute a `RepomeshTrustScore` (`integrity`, `assurance`, `anchored`, `profile`) |
+| `anchorPartition(partitionId, merkleRoot, manifestHash, eventCount)` | Return anchor submission status (`pending`) for partition anchoring handled by the RepoMesh XRPL anchor node |
+
+Types: `RepomeshResult`, `RepomeshTrustScore`, `RepomeshConfig`.
+
+## @cognate/node
+
+Not published to npm; runs from the repository or the GHCR container image on port 4000.
+
+### Server, signing & replay exports
+
+| Export | Role |
+|--------|------|
+| `createCognateServer(ctx)` | Create the HTTP governance server (`ServerContext` supports `replayStore`, `tenantRootsPath`, `tenantRoots`, `signedRequests`, `requireEvaluationCitations`, `verifyRelease`, `releaseFailOn`) |
+| `createReplayStore(windowMs?)` | Built-in in-memory 600 s `(agentId, nonce)` `ReplayStore` factory (default for single-process deployments) |
+| `verifySignedRequest` / `verifySignedRequestAsync` | Verify `cognate-request-v1` Ed25519 signatures synchronously or against an `AsyncReplayStore` (`PluggableReplayStore`) |
+| `createSignedClient` / `signHttpRequest` | Client helpers that canonicalize bodies with RFC 8785 JCS, sign requests, and sync clock offset from `GET /health` |
+| `generateEd25519KeyPair` / `deriveKid` / `tryDeriveKid` | Ed25519 key material generation and SHA-256 `kid` derivation |
+| `buildCanonicalRequestString` / `canonicalizeJsonBody` / `isJcsCanonicalJsonBytes` / `signCanonicalRequest` / `verifyCanonicalRequestSignature` | Low-level `cognate-request-v1` signing and verification primitives |
+| `loadTenantRootsConfig` / `validateTenantRootsList` / `validateSignedRequestsConfig` / `signedRequestsConfigFromEnv` | Startup validation for operator tenant roots and sunset-gated `log` mode |
+
+### HTTP endpoints (14 routes)
+
+- `GET /health` — Public health check (`status`, `service`, `mode: "api"`, `serverTime`)
+- `GET /events/:eventId` — Signed read returning a tenant-visible event with Attestia Merkle inclusion proof and root
+- `POST /policy/evaluate` — Evaluate policy and append `cognate.policy.evaluated`
+- `POST /registry/models` — Register a model
+- `POST /registry/versions/:id` — Register or transition a version (RepoMesh gate on `approved → deployed`)
+- `POST /registry/versions/:id/evaluations` — Record an evaluation and append `cognate.evaluation.recorded`
+- `POST /identity/agents` — Register an agent (`delegate` or tenant root bootstrap)
+- `POST /identity/agents/:id/key` — Rotate an agent's or human principal's Ed25519 key
+- `POST /identity/agents/:id/revoke` — Revoke an agent and invalidate its keys
+- `POST /identity/grants` — Request a pending capability grant
+- `POST /identity/grants/:id/approve` — Approve a grant (`delegate`; no self-approval)
+- `POST /identity/grants/:id/vc` — Export an approved grant as an unsigned W3C VC 2.0
+- `POST /prompts` — Log an encrypted prompt and append `cognate.prompt.logged`
+- `POST /prompts/:id/outputs` — Log an encrypted output and append `cognate.output.logged`
+
+### Tenant scoping
+
+Every `POST` acts in the authenticated agent's tenant.
 
 | Request names | Answer |
 |---------------|--------|
@@ -111,11 +165,11 @@ Every POST acts in the authenticated agent's tenant.
 | Another tenant's version, model, prompt, agent or grant by id | The same 404 a missing id gets |
 | A body id that differs from the path id | 400 `registry.version-id-mismatch` or `prompts.prompt-id-mismatch` |
 
-A missing id is 404: `VERSION_NOT_FOUND`, `MODEL_NOT_FOUND`, `store.prompt-not-found`, `identity.agent-not-found`, `identity.grant-not-found`, `vc.grant-not-found`. Every write (`POST`) and `GET /events/:eventId` is authenticated with `cognate-request-v1` Ed25519 signatures (`signHttpRequest`, `createSignedClient`, `generateEd25519KeyPair`), and body actor fields must match the verified signer (`403 auth.actor-mismatch`).
+A missing id is 404: `VERSION_NOT_FOUND`, `MODEL_NOT_FOUND`, `store.prompt-not-found`, `identity.agent-not-found`, `identity.grant-not-found`, `vc.grant-not-found`. Every write (`POST`) and `GET /events/:eventId` is authenticated with `cognate-request-v1` Ed25519 signatures, and body actor fields must match the verified signer (`403 auth.actor-mismatch`).
 
 ## @cognate/types
 
-Shared types only. Notable nouns: `Model`, `ModelVersion`, `RunPreRegistration`, `RunOutcome`, `RunCost`, `RunCostBasis`, `RunStatus`, `RunRetirement`, `Policy`, `PolicyRule`, `DatasetRef`, and the branded ids `HashId`, `Timestamp`, `TenantId`, `ActorId`.
+Shared types only. Notable nouns: `Model`, `ModelVersion`, `RunPreRegistration`, `RunOutcome`, `RunCost`, `RunCostBasis`, `RunStatus`, `RunRetirement`, `Policy`, `PolicyRule`, `DatasetRef`, `TenantRootKeyEntry`, `TenantRootsConfig`, `SignedRequestsMode`, and the branded ids `HashId`, `Timestamp`, `TenantId`, `ActorId`.
 
 Model architectures: `transformer`, `diffusion`, `mamba`, `rnn`, `cnn`, `hybrid`, `other`.
 

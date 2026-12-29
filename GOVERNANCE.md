@@ -27,20 +27,25 @@ All pull requests targeting `main` must satisfy:
 - [ ] `node scripts/check-bundle-types.mjs` passes (packed `@mcptoolshop/cognate` declaration resolution check)
 - [ ] `node scripts/check-spdx.mjs` passes (per-file `Copyright` + `SPDX-License-Identifier: MIT` headers)
 - [ ] `npx --yes @dogfood-lab/atlas@1.28.0 check` passes
-- [ ] `pnpm audit --prod --audit-level=high` reports zero high/critical production advisories
+- [ ] `pnpm audit --prod --audit-level=high` reports zero high/critical production advisories (and `site/` passes `npm audit --audit-level=high` in `.github/workflows/pages.yml`)
 - [ ] Non-author peer review is required once `>= 2` active maintainers are onboarded (targeting `>= 50%` non-author review for OpenSSF Silver/Gold)
+
+## Dependency Update & Scorecard Policy
+
+- Production and site dependencies are audited in CI (`ci.yml`, `pages.yml`, and `release.yml`).
+- `.github/dependabot.yml` intentionally sets `open-pull-requests-limit: 0` across all ecosystems per organization OpenSSF Scorecard policy so automated PR spam is disabled and dependency/action bumps are curated in reviewed batches.
 
 ## Licensing & Developer Certificate of Origin (OSPS-LE-01.01)
 
 - Cognate is licensed under the [MIT License](LICENSE).
-- Every tracked `.ts`/`.mjs` source file begins with `Copyright (c) 2026 MCP Tool Shop` and `SPDX-License-Identifier: MIT`, verified in CI.
-- Contributors certify their right to submit changes under the **Developer Certificate of Origin (DCO 1.1)** via `git commit -s` (`Signed-off-by: Name <email>`).
+- Every tracked `.ts`/`.mjs` source file begins with `Copyright (c) 2026 MCP Tool Shop` and `SPDX-License-Identifier: MIT`, verified in CI (`scripts/check-spdx.mjs`).
+- Contributors are encouraged to sign off commits under the **Developer Certificate of Origin (DCO 1.1)** via `git commit -s` (`Signed-off-by: Name <email>`). Note: automated DCO status-check enforcement is not yet active in `ci.yml` and is tracked on [ROADMAP.md](ROADMAP.md).
 
 ## Reproducible Builds & Provenance Verification (`build_reproducible`)
 
 - Dependencies are pinned in `pnpm-lock.yaml` (`pnpm install --frozen-lockfile`) and GitHub Actions workflows are SHA-pinned with `persist-credentials: false`.
-- Production TLS ingress templates (`docker-compose.prod.yml`, `docker-compose.tls.yml`, `Caddyfile`) pin reverse-proxy versions and isolate `@cognate/node` on an `internal: true` Docker network.
-- Releases publish `@mcptoolshop/cognate` with npm OIDC provenance and Sigstore SLSA build provenance (`actions/attest-build-provenance`). To verify a local rebuild from a tagged release:
+- Production containers run as non-root `USER node` (`Dockerfile`), and production TLS ingress templates (`docker-compose.prod.yml`, `docker-compose.tls.yml`, `Caddyfile`) pin `caddy:2.9.1-alpine` by SHA-256 digest and isolate `@cognate/node` on an `internal: true` Docker network.
+- Releases pack and attest the `@mcptoolshop/cognate` tarball with Sigstore SLSA build provenance (`actions/attest-build-provenance`) before publishing via npm OIDC Trusted Publishing, and attach SLSA build provenance to pushed GHCR container digests in `.github/workflows/docker.yml`. To verify a local rebuild from a tagged release:
 
 ```bash
 git checkout v<version>
