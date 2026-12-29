@@ -7,10 +7,16 @@ on:
       - 'site/**'
       - 'package.json'
       - '.github/workflows/pages.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'package.json'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 permissions: {}
@@ -33,15 +39,46 @@ jobs:
         working-directory: site
         run: npm ci
 
+      - name: Audit site dependencies
+        working-directory: site
+        run: |
+          set -u
+          attempt=1
+          max_attempts=3
+          while [ "$attempt" -le "$max_attempts" ]; do
+            set +e
+            audit_out="$(npm audit --audit-level=high 2>&1)"
+            status=$?
+            set -e
+            echo "$audit_out"
+            if [ "$status" -eq 0 ]; then
+              echo "No high or critical site dependency vulnerabilities found."
+              exit 0
+            fi
+            if echo "$audit_out" | grep -qiE 'vulnerabilit(y|ies)'; then
+              echo "::error::High or critical site dependency vulnerabilities detected."
+              exit 1
+            fi
+            if [ "$attempt" -lt "$max_attempts" ]; then
+              echo "::warning::npm audit attempt ${attempt}/${max_attempts} failed (transient error); retrying in 5s..."
+              sleep 5
+            fi
+            attempt=$((attempt + 1))
+          done
+          echo "::error::npm audit failed after ${max_attempts} attempts; failing closed."
+          exit 1
+
       - name: Build site
         working-directory: site
         run: npm run build
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site/dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
