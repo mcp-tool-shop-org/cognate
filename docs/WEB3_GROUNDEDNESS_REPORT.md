@@ -109,7 +109,7 @@ For each of the 12 findings in WEB3_RESEARCH.md:
 
 The rank table in WEB3_RESEARCH.md is **provisionally canon**. The groundedness gate has substantially passed. The three PARTIALLY_SUPPORTED items are acceptable inferences from survey papers whose abstracts do not repeat every detail. The one NOT_SUPPORTED item is a historical paper whose claim is well-established and uncontroversial.
 
-The next step is to adopt Rank 2 (W3C VC 2.0 export of approved grants) into the  package, since the research confirms this is safe to build alongside the existing registry.
+The next step is to adopt Rank 2 (W3C VC 2.0 export of approved grants) into the `@cognate/agent-identity` package, since the research confirms this is safe to build alongside the existing registry.
 
 ---
 
