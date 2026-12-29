@@ -1689,6 +1689,7 @@ export {
 } from "./client.js";
 
 export {
+  COGNATE_STREAM_SUFFIXES,
   STREAM_SUFFIXES,
   createEventProofIndex,
   eventVisibleToTenant,

@@ -328,7 +328,7 @@ describe("evaluation events are provable", () => {
     store.append("cognate-tenant-1-evaluations", [
       {
         type: "cognate.evaluation.recorded",
-        metadata: { eventId: "ev-1", timestamp: TS, actor: "rnd", correlationId: "v1", source: "external" },
+        metadata: { eventId: "ev-1", timestamp: TS, actor: "rnd", correlationId: "v1", source: "cognate" },
         payload: { id: "e-19a", modelVersionId: "v1", overall: "pass" },
       },
     ]);

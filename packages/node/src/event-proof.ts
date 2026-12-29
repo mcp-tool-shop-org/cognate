@@ -13,18 +13,18 @@
  */
 
 import { createHash } from "node:crypto";
-import type { StoredEvent } from "@mcptoolshop/attestia/event-store";
-import { hashAttestation, MerkleTree, type MerkleProof, type MerkleProofStep } from "@mcptoolshop/attestia/proof";
+import { COGNATE_STREAM_SUFFIXES, formatCognateStreamId } from "@cognate/types";
+import { isHashedEvent, type StoredEvent } from "@mcptoolshop/attestia/event-store";
+import {
+  hashAttestation,
+  hashStoredEventLeaf,
+  MerkleTree,
+  type MerkleProof,
+  type MerkleProofStep,
+} from "@mcptoolshop/attestia/proof";
 
-export const STREAM_SUFFIXES = [
-  "policy",
-  "transitions",
-  "prompts",
-  "outputs",
-  "releases",
-  "evaluations",
-  "runs",
-] as const;
+export { COGNATE_STREAM_SUFFIXES };
+export const STREAM_SUFFIXES = COGNATE_STREAM_SUFFIXES;
 
 const PLAINTEXT_KEYS = ["plaintext", "promptText", "outputText"] as const;
 const LEAF_TAG = 0;
@@ -82,7 +82,9 @@ export function statusForProof(code: ProofFailureCode): number {
 }
 
 export function eventVisibleToTenant(streamId: string, tenantId: string): boolean {
-  return STREAM_SUFFIXES.some((suffix) => streamId === `cognate-${tenantId}-${suffix}`);
+  return COGNATE_STREAM_SUFFIXES.some(
+    (suffix) => streamId === formatCognateStreamId(tenantId, suffix),
+  );
 }
 
 function attestedEvent(stored: StoredEvent): RecordedEvent {
@@ -101,7 +103,18 @@ function holdsPlaintext(payload: Record<string, unknown>): boolean {
   return PLAINTEXT_KEYS.some((key) => key in payload);
 }
 
-function hashRecordedLeaf(event: RecordedEvent): string {
+function hashRecordedLeaf(stored: StoredEvent, event: RecordedEvent): string {
+  if (isHashedEvent(stored)) {
+    return hashStoredEventLeaf({
+      event,
+      streamId: stored.streamId,
+      version: stored.version,
+      globalPosition: stored.globalPosition,
+      appendedAt: stored.appendedAt,
+      hash: stored.hash,
+      previousHash: stored.previousHash,
+    });
+  }
   return hashAttestation(event);
 }
 
@@ -126,7 +139,7 @@ function hashMerklePair(leftHex: string, rightHex: string): string {
  * Maintains:
  * - Contiguous global-position integrity tracking
  * - An `O(1)` `eventId -> leafIndices` lookup table
- * - Precomputed leaf hashes (`hashAttestation`)
+ * - Precomputed leaf hashes (`hashStoredEventLeaf` for hash-chained stored events, `hashAttestation` fallback for unchained events)
  * - Incrementally updated Merkle tree levels (`O(log N)` per append, `O(log N)` per proof)
  */
 export interface EventProofIndex {
@@ -219,7 +232,7 @@ export function createEventProofIndex(): EventProofIndex {
 
     try {
       const recorded = attestedEvent(stored);
-      const leafHash = hashRecordedLeaf(recorded);
+      const leafHash = hashRecordedLeaf(stored, recorded);
       recordedEvents.push(recorded);
       leafHashes.push(leafHash);
       if (!hasMalformedEvent) {
@@ -414,7 +427,9 @@ export function createEventProofIndex(): EventProofIndex {
 
 /**
  * Prove `eventId` against `events` as Attestia stored them.
- * Leaves are `hashAttestation` of `{ type, metadata, payload }`.
+ * Leaves are `hashStoredEventLeaf(stored)` for hash-chained events (binding store
+ * envelope + chain link into the Merkle leaf) and `hashAttestation({ type, metadata, payload })`
+ * for legacy unchained events.
  */
 export function proveRecordedEvent(
   events: readonly StoredEvent[],

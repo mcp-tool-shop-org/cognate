@@ -4,8 +4,19 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { InMemoryEventStore, JsonlEventStore, type StoredEvent } from "@mcptoolshop/attestia/event-store";
-import { hashAttestation, MerkleTree, type MerkleProof } from "@mcptoolshop/attestia/proof";
+import {
+  InMemoryEventStore,
+  isHashedEvent,
+  JsonlEventStore,
+  type StoredEvent,
+} from "@mcptoolshop/attestia/event-store";
+import {
+  hashAttestation,
+  hashStoredEventLeaf,
+  MerkleTree,
+  type MerkleProof,
+} from "@mcptoolshop/attestia/proof";
+import { COGNATE_STREAM_SUFFIXES, type RunOutcome, type RunPreRegistration } from "@cognate/types";
 import { createRegistry as createIdentityRegistry, registerAgent } from "@cognate/agent-identity";
 import {
   attestRunCompleted,
@@ -13,7 +24,6 @@ import {
   createRegistry as createModelRegistry,
 } from "@cognate/model-registry";
 import { createStore as createPromptStore } from "@cognate/prompt-store";
-import type { RunOutcome, RunPreRegistration } from "@cognate/types";
 import {
   createEventProofIndex,
   eventVisibleToTenant,
@@ -52,7 +62,7 @@ function stored(fields: {
         timestamp: TIMESTAMP,
         actor: "actor-1",
         correlationId: "policy-1",
-        source: "external",
+        source: "cognate",
       },
       payload: fields.payload ?? { policyId: "policy-1", overall: "deny" },
     },
@@ -279,9 +289,17 @@ async function fetchJson(
   }
 }
 
-function expectVerified(json: Record<string, unknown>, eventId: string): void {
+function expectVerified(
+  json: Record<string, unknown>,
+  eventId: string,
+  storedEvent?: StoredEvent,
+): void {
   const proof = json.proof as MerkleProof;
-  expect(proof.leafHash).toBe(hashAttestation(json.event));
+  const expectedLeafHash =
+    storedEvent && isHashedEvent(storedEvent)
+      ? hashStoredEventLeaf(storedEvent)
+      : hashAttestation(json.event);
+  expect(proof.leafHash).toBe(expectedLeafHash);
   expect(proof.root).toBe(json.root);
   expect(MerkleTree.verifyProof(proof)).toBe(true);
   expect((json.event as { metadata: { eventId: string } }).metadata.eventId).toBe(eventId);
@@ -312,7 +330,10 @@ describe("GET /events/:eventId", () => {
       const eventId = posted.json.eventId as string;
       const proved = await fetchJson(port, `/events/${eventId}`, { agentId: "proof-agent-1" });
       expect(proved.status).toBe(200);
-      expectVerified(proved.json, eventId);
+      const firstStored = eventStore.readAll().find((e) => e.event.metadata.eventId === eventId);
+      expect(firstStored).toBeDefined();
+      expect(isHashedEvent(firstStored!)).toBe(true);
+      expectVerified(proved.json, eventId, firstStored);
       expect(proved.json.leafCount).toBe(1);
       expect(proved.json.event).toMatchObject({
         type: "cognate.policy.evaluated",
@@ -329,8 +350,14 @@ describe("GET /events/:eventId", () => {
       const secondId = again.json.eventId as string;
       const firstAfter = await fetchJson(port, `/events/${eventId}`, { agentId: "proof-agent-1" });
       const second = await fetchJson(port, `/events/${secondId}`, { agentId: "proof-agent-1" });
-      expectVerified(firstAfter.json, eventId);
-      expectVerified(second.json, secondId);
+      const allStored = eventStore.readAll();
+      const secondStored = allStored.find((e) => e.event.metadata.eventId === secondId);
+      expectVerified(firstAfter.json, eventId, firstStored);
+      expectVerified(second.json, secondId, secondStored);
+      const attestiaRoot = MerkleTree.build(
+        allStored.map((ev) => (isHashedEvent(ev) ? hashStoredEventLeaf(ev) : hashAttestation(ev.event))),
+      ).getRoot();
+      expect(firstAfter.json.root).toBe(attestiaRoot);
       expect(firstAfter.json.root).toBe(second.json.root);
       expect(firstAfter.json.root).not.toBe(proved.json.root);
       expect(firstAfter.json.leafCount).toBe(2);
@@ -486,6 +513,7 @@ describe("GET /events/:eventId", () => {
   });
 
   it("proves cognate.run.preregistered and cognate.run.completed events on the runs stream and enforces cross-tenant isolation (C18)", async () => {
+    expect(STREAM_SUFFIXES).toBe(COGNATE_STREAM_SUFFIXES);
     expect(STREAM_SUFFIXES).toContain("runs");
     expect(eventVisibleToTenant("cognate-tenant-1-runs", "tenant-1")).toBe(true);
     expect(eventVisibleToTenant("cognate-tenant-1-runs", "tenant-2")).toBe(false);
@@ -533,17 +561,30 @@ describe("GET /events/:eventId", () => {
       eventStore,
     });
     try {
+      const allRunStored = eventStore.readAll();
+      const s1 = allRunStored.find((e) => e.event.metadata.eventId === preRegAttested.eventId);
+      const s2 = allRunStored.find((e) => e.event.metadata.eventId === outcomeAttested.eventId);
       const p1 = await fetchJson(port, `/events/${preRegAttested.eventId}`, { agentId: "proof-run-t1" });
       expect(p1.status).toBe(200);
-      expectVerified(p1.json, preRegAttested.eventId);
+      expectVerified(p1.json, preRegAttested.eventId, s1);
       expect(p1.json.event).toMatchObject({ type: "cognate.run.preregistered" });
 
       const p2 = await fetchJson(port, `/events/${outcomeAttested.eventId}`, { agentId: "proof-run-t1" });
       expect(p2.status).toBe(200);
-      expectVerified(p2.json, outcomeAttested.eventId);
+      expectVerified(p2.json, outcomeAttested.eventId, s2);
       expect(p2.json.event).toMatchObject({ type: "cognate.run.completed" });
       expect(p1.json.root).toBe(p2.json.root);
       expect(p2.json.leafCount).toBe(2);
+
+      // Hash-chained envelope binding: mutating streamId/hash changes leafHash and Merkle root
+      expect(isHashedEvent(s1!)).toBe(true);
+      const tampered = { ...s1!, hash: "f".repeat(64) };
+      const tamperedProof = proveRecordedEvent([tampered, s2!], preRegAttested.eventId, "tenant-1");
+      expect(tamperedProof.ok).toBe(true);
+      if (tamperedProof.ok) {
+        expect(tamperedProof.proof.leafHash).not.toBe((p1.json.proof as MerkleProof).leafHash);
+        expect(tamperedProof.root).not.toBe(p1.json.root);
+      }
 
       // Cross-tenant isolation: tenant-2 must receive 404 for tenant-1's run events
       const cross1 = await fetchJson(port, `/events/${preRegAttested.eventId}`, { agentId: "proof-run-t2" });
@@ -589,16 +630,19 @@ describe("GET /events/:eventId", () => {
       }
 
       // First GET hydrates the index once
+      const storedById = () =>
+        new Map(inner.readAll().map((ev) => [ev.event.metadata.eventId, ev]));
       const first = await fetchJson(port, `/events/${ids[0]}`, { agentId: "proof-index-agent" });
       expect(first.status).toBe(200);
-      expectVerified(first.json, ids[0]!);
+      expectVerified(first.json, ids[0]!, storedById().get(ids[0]!));
       expect(readAllCalls).toBe(1);
 
       // Repeated GETs for all events use the in-memory index (zero extra readAll calls!)
+      const mapSix = storedById();
       for (const id of ids) {
         const res = await fetchJson(port, `/events/${id}`, { agentId: "proof-index-agent" });
         expect(res.status).toBe(200);
-        expectVerified(res.json, id);
+        expectVerified(res.json, id, mapSix.get(id));
         expect(res.json.root).toBe(first.json.root);
       }
       expect(readAllCalls).toBe(1);
@@ -612,18 +656,24 @@ describe("GET /events/:eventId", () => {
       const extraId = extra.json.eventId as string;
       const provedExtra = await fetchJson(port, `/events/${extraId}`, { agentId: "proof-index-agent" });
       expect(provedExtra.status).toBe(200);
-      expectVerified(provedExtra.json, extraId);
+      expectVerified(provedExtra.json, extraId, storedById().get(extraId));
       expect(provedExtra.json.leafCount).toBe(7);
       expect(provedExtra.json.root).not.toBe(first.json.root);
       expect(readAllCalls).toBe(1);
 
-      // Byte-for-byte parity with stateless MerkleTree.build reference implementation
-      const reference = proveRecordedEvent(inner.readAll(), extraId, "tenant-1");
+      // Byte-for-byte parity with stateless MerkleTree.build reference implementation using hashStoredEventLeaf
+      const allSeven = inner.readAll();
+      const reference = proveRecordedEvent(allSeven, extraId, "tenant-1");
       expect(reference.ok).toBe(true);
       if (reference.ok) {
         expect(provedExtra.json.root).toBe(reference.root);
         expect(provedExtra.json.proof).toEqual(reference.proof);
       }
+      const directTree = MerkleTree.build(
+        allSeven.map((ev) => (isHashedEvent(ev) ? hashStoredEventLeaf(ev) : hashAttestation(ev.event))),
+      );
+      expect(provedExtra.json.root).toBe(directTree.getRoot());
+      expect(provedExtra.json.proof).toEqual(directTree.getProof(6));
     } finally {
       stop();
     }

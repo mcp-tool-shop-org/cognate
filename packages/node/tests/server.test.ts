@@ -515,7 +515,7 @@ describe("Cognate HTTP API", () => {
       const entry = recorded.appended.at(-1);
       expect(entry?.streamId).toBe("cognate-tenant-1-policy");
       expect(entry?.events[0]?.type).toBe("cognate.policy.evaluated");
-      expect(entry?.events[0]?.metadata?.source).toBe("external");
+      expect(entry?.events[0]?.metadata?.source).toBe("cognate");
       expect(entry?.events[0]?.metadata?.eventId).toBe(json.eventId);
       expect(entry?.events[0]?.payload).toMatchObject({
         overall: "deny",

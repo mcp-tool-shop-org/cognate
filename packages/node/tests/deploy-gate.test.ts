@@ -329,7 +329,7 @@ describe("HTTP deploy gate", () => {
       const event = recorded.appended[0]?.events[0];
       expect(recorded.appended[0]?.streamId).toBe("cognate-tenant-1-releases");
       expect(event?.type).toBe("cognate.release.checked");
-      expect(event?.metadata?.source).toBe("external");
+      expect(event?.metadata?.source).toBe("cognate");
       expect(event?.metadata?.eventId).toBe(json.eventId);
       expect(event?.payload).toEqual({
         modelVersionId: "v1",
