@@ -4,6 +4,11 @@
  * RepoMesh bridge types.
  */
 
+export interface RepomeshReleaseTarget {
+  readonly repo: string;
+  readonly version: string;
+}
+
 export interface RepomeshConfig {
   /** Ledger endpoint. Defaults to GitHub-hosted ledger. */
   readonly ledgerUrl?: string;
@@ -13,13 +18,17 @@ export interface RepomeshConfig {
   readonly anchored?: boolean;
   /** Fail on UNVERIFIED (strict) or only on FAIL (relaxed). */
   readonly failOn?: "fail" | "unverified";
+  /** Optional explicit release targets for batch verification (defaults to registry/trust.json). */
+  readonly releases?: readonly RepomeshReleaseTarget[];
+  /** Optional path to a RepoMesh batch manifest file. */
+  readonly manifest?: string;
 }
 
 export interface RepomeshTrustScore {
-  readonly integrity: number;   // 0–100
-  readonly assurance: number;     // 0–100
+  readonly integrity: number;   // 0-100
+  readonly assurance: number;   // 0-100
   readonly anchored: boolean;
-  readonly profile: string;       // baseline | open-source | regulated
+  readonly profile: string;     // baseline | open-source | regulated
 }
 
 export interface RepomeshResult {
@@ -27,7 +36,7 @@ export interface RepomeshResult {
   readonly version: string;
   readonly status: "PASS" | "FAIL" | "UNVERIFIED";
   readonly trust: RepomeshTrustScore;
-  /** Exit code: 0 = PASS, 1 = FAIL, 3 = UNVERIFIED */
+  /** Exit code: 0 = PASS (or UNVERIFIED with failOn="fail"), 1 = FAIL, 3 = UNVERIFIED */
   readonly exitCode: number;
   readonly checkedAt: string;
 }

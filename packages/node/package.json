@@ -43,7 +43,7 @@
     "@cognate/prompt-store": "workspace:*",
     "@cognate/repomesh-bridge": "workspace:*",
     "@cognate/types": "workspace:*",
-    "@mcptoolshop/attestia": "^2.1.3",
+    "@mcptoolshop/attestia": "^2.3.0",
     "json-canonicalize": "^2.0.0"
   },
   "devDependencies": {

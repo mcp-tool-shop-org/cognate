@@ -168,7 +168,7 @@ describe("run lifecycle and attestRun* stream emitters", () => {
       payload: Record<string, unknown>;
     };
     expect(preregEvent.type).toBe("cognate.run.preregistered");
-    expect(preregEvent.metadata.source).toBe("external");
+    expect(preregEvent.metadata.source).toBe("cognate");
     expect(preregEvent.metadata.correlationId).toBe(prereg.id);
     expect(preregEvent.metadata.actor).toBe(APPROVER);
     expect(preregEvent.metadata.timestamp).toBe(T_PREREG);
@@ -188,7 +188,7 @@ describe("run lifecycle and attestRun* stream emitters", () => {
       payload: Record<string, unknown>;
     };
     expect(completedEvent.type).toBe("cognate.run.completed");
-    expect(completedEvent.metadata.source).toBe("external");
+    expect(completedEvent.metadata.source).toBe("cognate");
     expect(completedEvent.metadata.correlationId).toBe(prereg.id);
     expect(completedEvent.metadata.causationId).toBe(prereg.id);
     expect(completedEvent.payload.preRegistrationId).toBe(prereg.id);

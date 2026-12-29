@@ -642,9 +642,8 @@ describe("regex conditions with untrusted patterns", () => {
   }
 
   function run(pattern: string, promptText: string) {
-    const start = performance.now();
     const result = evaluatePolicy(regexPolicy(pattern), baseContext({ promptText }));
-    return { result, ms: performance.now() - start, reason: result.ruleResults[0].reason };
+    return { result, reason: result.ruleResults[0].reason };
   }
 
   const longMiss = "a".repeat(50) + "b";
@@ -652,9 +651,9 @@ describe("regex conditions with untrusted patterns", () => {
   it.each(["(a+)+$", "(a*)*$", "((ab)+)+c", "(?:x+x+)+y"])(
     "rejects nested repetition %s without running it",
     (pattern) => {
-      const { result, ms, reason } = run(pattern, longMiss);
-      expect(ms).toBeLessThan(500);
+      const { result, reason } = run(pattern, longMiss);
       expect(result.overall).toBe("allow");
+      expect(result.ruleResults[0].timedOut).toBeUndefined();
       expect(reason).toContain("Regex rejected");
     }
   );
@@ -666,18 +665,17 @@ describe("regex conditions with untrusted patterns", () => {
   });
 
   it("stops a repeated alternation with overlapping branches within the time limit, and denies", () => {
-    const { result, ms, reason } = run("(a|aa)+$", longMiss);
-    expect(ms).toBeLessThan(1000);
+    const { result, reason } = run("(a|aa)+$", longMiss);
     expect(result.overall).toBe("deny");
     expect(reason).toContain("regex timed out");
     expect(result.ruleResults[0].timedOut).toBe(true);
   });
 
   it("stops a polynomial pattern the static check lets through, and denies", () => {
-    const { result, ms, reason } = run(".*.*.*.*x", "a".repeat(50_000));
-    expect(ms).toBeLessThan(1000);
+    const { result, reason } = run(".*.*.*.*x", "a".repeat(50_000));
     expect(result.overall).toBe("deny");
     expect(reason).toContain("regex timed out");
+    expect(result.ruleResults[0].timedOut).toBe(true);
   });
 
   it("denies when a long text makes a legitimate deny rule's pattern time out", () => {

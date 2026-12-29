@@ -142,6 +142,7 @@ describe("attestDecision", () => {
       timestamp: ID.timestamp,
       actor: "agent-7",
       correlationId: ID.decisionId,
+      source: "cognate",
     });
     expect(stored.event.payload).toEqual({
       decisionId: ID.decisionId,
