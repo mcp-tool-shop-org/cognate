@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-`@mcptoolshop/cognate` is `1.1.2`. The `@cognate/*` workspace packages stay in this repository and are inlined into that bundle, with their type declarations vendored inside it.
+`@mcptoolshop/cognate` is `1.2.0`. The `@cognate/*` workspace packages stay in this repository and are inlined into that bundle, with their type declarations vendored inside it.
 
 ## @cognate/policy
 
