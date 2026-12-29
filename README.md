@@ -16,7 +16,7 @@
 
 <p align="center"><strong>Structural governance for autonomous intelligence.</strong></p>
 
-**Version 1.1.2.** The 1.1 line adds plan selection before an agent acts, bundled npm type declarations, pluggable multi-replica `AsyncReplayStore` support, hardened TLS 1.2/1.3 Compose templates, and CI-enforced SPDX/governance checks. It changes nothing in the HTTP API, the signed-request format or the event and attestation format, so a 1.0.0 caller keeps working. Versions follow semantic versioning: a change that breaks any of those comes with a new major version. See [What's new in 1.1](#whats-new-in-11).
+**Version 1.2.0.** The 1.2 line hardens VC 2.0 recursive canonicalization, enforces capability/scope/constraint authorization and single-flight Ed25519 replay protection across all 14 HTTP routes, adds `O(log N)` incremental `EventProofIndex`, HAMT `PersistentMap` prompt storage, and upgrades to `@mcptoolshop/attestia@^2.3.0` and `@mcptoolshop/repomesh@^2.6.0`. It changes nothing in the HTTP API, the signed-request format or the event and attestation format, so a 1.0.0 caller keeps working. Versions follow semantic versioning: a change that breaks any of those comes with a new major version. See [What's new](#whats-new-in-11).
 
 Cognate is the AI governance layer built on [Attestia](https://github.com/mcp-tool-shop-org/attestia). Attestia proves that something happened — an event, a transaction, a state transition — and binds that proof to a chain. Cognate uses those same attestation primitives to govern AI systems: what a model was permitted to do, what it actually did, and who authorized it.
 
@@ -28,6 +28,7 @@ Attestia, Cognate, and RepoMesh are three products. Attestia ships the financial
 
 ## What's new in 1.1
 
+- **1.2.0: VC 2.0 canonicalization, full capability authorization, Attestia 2.3 / RepoMesh 2.6, HAMT prompt store & WCAG 2.2 AA.** Fixed VC 2.0 recursive canonicalization, added synchronous single-flight Ed25519 replay protection and full capability/scope/constraint checks across all 14 routes, added two-level FIFO tenant/slice locks, coalesced async snapshots, `O(log N)` `EventProofIndex`, 32-way HAMT `PersistentMap` prompt storage, upgraded to `@mcptoolshop/attestia@^2.3.0` and `@mcptoolshop/repomesh@^2.6.0` (standardizing all 5 Cognate producers to emit `"cognate"`), switched Docker to non-root `USER node` + GHCR SLSA provenance, and shipped WCAG 2.2 AA site contrast with `0` site advisories ([#36](https://github.com/mcp-tool-shop-org/cognate/pull/36)–[#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
 - **1.1.2: pluggable `AsyncReplayStore`, hardened TLS Compose, and SPDX governance.** `@cognate/node` adds `AsyncReplayStore` and `verifySignedRequestAsync` wired through `ServerContext.replayStore` so multi-replica clusters can back nonce deduplication with Redis/PostgreSQL (defaulting to the built-in in-memory `createReplayStore()` in single-process deployments), hardens `Caddyfile` / `docker-compose.prod.yml` / `docker-compose.tls.yml` (TLS 1.2/1.3, `internal: true` network, read-only root fs and tenant-roots mount), documents KMS/Vault DEK rotation in `SECURITY.md`, and adds CI-enforced per-file SPDX headers (`scripts/check-spdx.mjs`), `MAINTAINERS.md`, `GOVERNANCE.md`, and `ROADMAP.md`.
 - **1.1.1: OpenSSF Scorecard hardening & `fast-check` fuzzing.** Added 5 deterministic `fast-check` property fuzz suites across `civility-kernel`, `model-registry`, `node`, `policy`, and `prompt-store`, prevented stack-trace leakage in HTTP responses, SHA-pinned GitHub Actions with `permissions: {}` and Sigstore SLSA build provenance, and added OpenSSF Scorecard + Best Practices (`#17735`) badges.
 - **1.1.0: Plan selection, before an agent acts.** `@cognate/civility-kernel` (from npm, `@mcptoolshop/cognate/civility-kernel`) takes an agent's candidate plans, drops any that break a hard constraint, scores the rest by the policy's preference weights, and returns one of three outcomes, `EXECUTE` (with the chosen plan), `ASK_USER` or `NO_VALID_PLAN`, with a trace of why. It is the first of [two stages](#two-stages-choose-a-plan-then-gate-each-event): the kernel chooses the plan, and `@cognate/policy` still gates each event while the plan runs.
@@ -279,7 +280,7 @@ The `cognate-data` volume is mounted at `/app/data`. The event log is `/app/data
 
 ## Authentication & Migration Guide
 
-### What is enforced in 1.1.2 (unchanged since 1.0.0)
+### What is enforced in 1.2.0 (unchanged since 1.0.0)
 
 - **Ed25519 request signing (`cognate-request-v1`).** By default (`signedRequests: "enforce"`), every `POST` and `GET /events/:eventId` must carry `X-Agent-Id`, `X-Timestamp`, `X-Nonce`, `X-Key-Id`, and `X-Signature` over the 8-line canonical request string (`cognate-request-v1\n<METHOD>\n<PATH>\n<BODY_SHA256>\n<X-Timestamp>\n<X-Nonce>\n<X-Agent-Id>\n<X-Key-Id>`). `POST` bodies must be RFC 8785 JCS-canonical UTF-8 (`400 auth.body-not-canonical` otherwise). `kid` is the 64-character lowercase hex SHA-256 of the raw 32-byte Ed25519 public key.
 - **Ordered replay protection and uniform 401.** `X-Timestamp` must be within ±300 s of server time (`GET /health` exposes `serverTime`). The in-memory replay store checks `(agentId, nonce)` read-only before signature verification, records it only after the signature verifies, and retains it across the full 600 s validity span. Every pre-signature authentication failure returns an identical `401` with `code: "auth.unauthenticated"`.
@@ -349,7 +350,7 @@ No telemetry or analytics. A deploy on the HTTP server asks RepoMesh whether the
 
 ## Status
 
-Version 1.1.2, building in public. All packages are implemented, tested, and building. Install the bundle with `npm install @mcptoolshop/cognate`. The `@cognate/*` names stay in this repo.
+Version 1.2.0, building in public. All packages are implemented, tested, and building. Install the bundle with `npm install @mcptoolshop/cognate`. The `@cognate/*` names stay in this repo.
 
 | Gate | Status |
 |------|--------|

@@ -2,6 +2,25 @@
 
 All notable changes to Cognate are documented in this file.
 
+## [1.2.0] - 2026-12-29
+
+Minor release hardening VC 2.0 canonicalization, capability/scope authorization, Ed25519 single-flight replay protection, incremental Merkle proof indexing, HAMT persistent prompt storage, non-root Docker + GHCR SLSA provenance, WCAG 2.2 AA docs site, and upgrading to `@mcptoolshop/attestia@^2.3.0` and `@mcptoolshop/repomesh@^2.6.0`.
+
+### Added
+
+- **Upgraded Attestia 2.3 & RepoMesh 2.6 integration (`@cognate/repomesh-bridge`, `@cognate/node`):** Upgraded to `@mcptoolshop/attestia@^2.3.0` and `@mcptoolshop/repomesh@^2.6.0`, removed obsolete ambient `repomesh.d.ts`, wired `computeVerifyAllResult`, `createVerifyContext`, `failOn`, and offline run-attestation builders, and standardized all 5 Cognate event producers to emit `"cognate"` (`hashStoredEventLeaf` for hash-chained logs) ([#37](https://github.com/mcp-tool-shop-org/cognate/pull/37), [#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+- **Persistent HAMT prompt store, OCC & incremental proof index (`@cognate/prompt-store`, `@cognate/node`):** Added 32-way HAMT `PersistentMap` prompt store, canonical `COGNATE_STREAM_SUFFIXES` (including `"runs"`), optimistic concurrency `expectedVersion`, two-level FIFO tenant/slice locks, dirty-slice async coalesced snapshots (zero writes on `/vc`), and `O(log N)` incremental `EventProofIndex` ([#37](https://github.com/mcp-tool-shop-org/cognate/pull/37), [#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+- **Release & GHCR provenance parity (`release.yml`, `docker.yml`):** Added Atlas, SPDX, site-version, and `pnpm audit --prod` gates in `release.yml`, packed and SLSA-attested the tarball before `npm publish`, removed the duplicate `release: published` Docker trigger, and emitted GHCR SLSA build provenance attestations ([#36](https://github.com/mcp-tool-shop-org/cognate/pull/36)).
+
+### Security
+
+- **VC 2.0 recursive canonicalization & full route capability authorization (`@cognate/agent-identity`, `@cognate/node`):** Fixed VC 2.0 recursive canonicalization with 15-field tamper regression + Ed25519 sign/verify, added synchronous single-flight Ed25519 replay guards, and enforced full capability/scope/constraint authorization across all 14 routes ([#37](https://github.com/mcp-tool-shop-org/cognate/pull/37), [#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+- **Non-root container & zero site advisories (`Dockerfile`, `site/`):** Switched `@cognate/node` container to non-root `USER node`, digest-pinned Caddy, resolved all Starlight site advisories to `0 vulnerabilities`, and repaired strict-UTF-8 `node.json` matching RepoMesh byte-for-byte ([#36](https://github.com/mcp-tool-shop-org/cognate/pull/36), [#37](https://github.com/mcp-tool-shop-org/cognate/pull/37)).
+
+### Fixed
+
+- **WCAG 2.2 AA site accessibility, coverage & docs reconciliation (`site/`, `packages/node/`, `specs/`):** Delivered WCAG 2.2 AA contrast, Search override, keyboard-scrollable code/tables, and `logo.alt: ''` across all 8 site pages; raised `@cognate/node` coverage floor from `84%` to `92%` (`96.04%` stmts / `93.12%` branch); switched to deterministic fake timers; pinned `check-bundle-types.mjs`; and reconciled RFC-010, handbook, and governance docs ([#36](https://github.com/mcp-tool-shop-org/cognate/pull/36)–[#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+
 ## [1.1.2] - 2026-12-10
 
 Patch release adding distributed replay-store extensibility, hardened TLS 1.2/1.3 reverse-proxy Compose templates, KMS/DEK rotation docs, per-file SPDX CI enforcement, and OpenSSF governance artifacts. No breaking changes to the HTTP API, signed-request format, or event and attestation formats.

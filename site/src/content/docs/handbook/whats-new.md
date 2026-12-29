@@ -1,11 +1,17 @@
 ---
 title: What's new
-description: What changed in Cognate 1.1.2, 1.1.1, 1.1.0, and 1.0.0.
+description: What changed in Cognate 1.2.0, 1.1.2, 1.1.1, 1.1.0, and 1.0.0.
 sidebar:
   order: 6
 ---
 
-This page covers the 1.1 releases through **1.1.2**, and 1.0.0. Nothing in the 1.1 line changes the HTTP API, the signed-request format, or the event and attestation format, so a 1.0.0 caller keeps working. The full list is in the repository's [CHANGELOG.md](https://github.com/mcp-tool-shop-org/cognate/blob/main/CHANGELOG.md).
+This page covers the 1.1–1.2 releases through **1.2.0**, and 1.0.0. Nothing in the 1.1–1.2 line changes the HTTP API, the signed-request format, or the event and attestation format, so a 1.0.0 caller keeps working. The full list is in the repository's [CHANGELOG.md](https://github.com/mcp-tool-shop-org/cognate/blob/main/CHANGELOG.md).
+
+## 1.2.0
+
+- **VC 2.0 canonicalization & route capability authorization:** Fixed VC 2.0 recursive canonicalization with 15-field tamper regression + Ed25519 sign/verify, added synchronous single-flight Ed25519 replay guards, and enforced full capability/scope/constraint authorization across all 14 HTTP routes ([#37](https://github.com/mcp-tool-shop-org/cognate/pull/37), [#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+- **Attestia 2.3 & RepoMesh 2.6 + HAMT prompt store & `EventProofIndex`:** Upgraded to `@mcptoolshop/attestia@^2.3.0` and `@mcptoolshop/repomesh@^2.6.0` (removing obsolete ambient `repomesh.d.ts`, wiring `computeVerifyAllResult`/`createVerifyContext`/`failOn`), standardized all 5 Cognate producers to emit `"cognate"` (`hashStoredEventLeaf`), and added 32-way HAMT `PersistentMap` prompt storage, optimistic concurrency, FIFO tenant/slice locks, coalesced async snapshots, and `O(log N)` incremental `EventProofIndex` ([#37](https://github.com/mcp-tool-shop-org/cognate/pull/37), [#38](https://github.com/mcp-tool-shop-org/cognate/pull/38)).
+- **Non-root Docker, GHCR SLSA provenance & WCAG 2.2 AA site:** Switched `@cognate/node` to non-root `USER node`, emitted GHCR SLSA provenance attestations, gated `release.yml` with Atlas/SPDX/site-version/audit checks + pre-publish tarball attestation, and shipped WCAG 2.2 AA contrast with `0` site advisories ([#36](https://github.com/mcp-tool-shop-org/cognate/pull/36)).
 
 ## 1.1.2
 
