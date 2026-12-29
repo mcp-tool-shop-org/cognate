@@ -1,6 +1,6 @@
 // Copyright (c) 2026 MCP Tool Shop
 // SPDX-License-Identifier: MIT
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { ConstraintRegistry, registerDefaultConstraints } from "../src/policy/constraints.js";
 import { ScorerRegistry, registerDefaultScorers } from "../src/policy/scoring.js";
 import { DecisionEngine } from "../src/policy/decision.js";
@@ -30,6 +30,10 @@ function makePlan(overrides?: Partial<Plan>): Plan {
 }
 
 describe("decideAsync", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("with sync constraints returns same result as decide", async () => {
     const c = new ConstraintRegistry();
     registerDefaultConstraints(c);
@@ -48,12 +52,12 @@ describe("decideAsync", () => {
   });
 
   it("with async constraint handler awaits and includes result", async () => {
+    vi.useFakeTimers();
     const c = new ConstraintRegistry();
     registerDefaultConstraints(c);
     c.register("async_check", {
-      evaluate: (spec, plan) => ({ ok: true, id: spec.id }),
-      evaluateAsync: async (spec, plan) => {
-        // Simulate async work
+      evaluate: (spec, _plan) => ({ ok: true, id: spec.id }),
+      evaluateAsync: async (spec, _plan) => {
         await new Promise((r) => setTimeout(r, 10));
         return { ok: true, id: spec.id };
       },
@@ -65,12 +69,15 @@ describe("decideAsync", () => {
     const policy = makePolicy({ constraints: ["async_check"] });
     const plans = [makePlan()];
 
-    const result = await engine.decideAsync(policy, "x", plans);
+    const pending = engine.decideAsync(policy, "x", plans);
+    await vi.advanceTimersByTimeAsync(10);
+    const result = await pending;
     expect(result.trace.outcome).toBe("EXECUTE");
     expect(result.chosen?.id).toBe("p1");
   });
 
   it("async constraint that fails rejects plan", async () => {
+    vi.useFakeTimers();
     const c = new ConstraintRegistry();
     registerDefaultConstraints(c);
     c.register("async_fail", {
@@ -87,7 +94,9 @@ describe("decideAsync", () => {
     const policy = makePolicy({ version: "async-fail-test", constraints: ["async_fail"] });
     const plans = [makePlan({ id: "async-fail-plan" })];
 
-    const result = await engine.decideAsync(policy, "async-fail-ctx", plans);
+    const pending = engine.decideAsync(policy, "async-fail-ctx", plans);
+    await vi.advanceTimersByTimeAsync(10);
+    const result = await pending;
     expect(result.trace.outcome).toBe("NO_VALID_PLAN");
     expect(result.chosen).toBeUndefined();
   });

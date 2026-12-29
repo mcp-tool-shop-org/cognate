@@ -10,7 +10,7 @@
 
 import { createHash, randomUUID } from "node:crypto";
 import { canonicalize } from "json-canonicalize";
-import type { HashId } from "@cognate/types";
+import { formatCognateStreamId, type HashId } from "@cognate/types";
 import type { DomainEvent, EventStore } from "@mcptoolshop/attestia/event-store";
 import type { DecisionTrace, Plan } from "./policy/types.js";
 
@@ -111,7 +111,7 @@ export async function attestDecision(
   chosenPlan?: Plan,
 ): Promise<AttestedDecision> {
   const digests = computeDecisionDigests(trace, chosenPlan);
-  const streamId = `${config.streamPrefix ?? "cognate"}-${config.tenantId}-policy`;
+  const streamId = formatCognateStreamId(config.tenantId, "policy", config.streamPrefix);
   const eventId = randomUUID();
   const event: DomainEvent = {
     type: "cognate.policy.decided",
@@ -120,7 +120,7 @@ export async function attestDecision(
       timestamp: trace.timestamp,
       actor: config.actorId,
       correlationId: trace.decisionId,
-      source: "external",
+      source: "cognate",
     },
     payload: {
       decisionId: trace.decisionId,

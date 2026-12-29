@@ -12,10 +12,32 @@
  * results mean for AI governance.
  */
 
-export type { RepomeshResult, RepomeshTrustScore, RepomeshConfig } from "./types.js";
+export type { RepomeshResult, RepomeshTrustScore, RepomeshConfig, RepomeshReleaseTarget } from "./types.js";
 export {
   verifyRelease,
   verifyAll,
   checkTrust,
   anchorPartition,
 } from "./verify.js";
+export type {
+  RepomeshKeyLike,
+  CognateRunAttestationType,
+  RepomeshEventArtifact,
+  RepomeshEventAttestation,
+  UnsignedRepomeshEvent,
+  RepomeshEventSignature,
+  SignedRepomeshEvent,
+  BuiltRepomeshEvent,
+  RunAttestationBaseInput,
+  RunPreRegisteredEventInput,
+  RunOutcomeEventInput,
+  RootAnchoredEventInput,
+} from "./run-attestation.js";
+export {
+  buildRunPreRegisteredEvent,
+  buildRunOutcomeEvent,
+  buildRootAnchoredEvent,
+  hashRepomeshEvent,
+  signRepomeshEvent,
+  verifyRepomeshEventSignature,
+} from "./run-attestation.js";

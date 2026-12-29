@@ -81,7 +81,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@mcptoolshop/repomesh": "^2.3.1",
+    "@mcptoolshop/repomesh": "^2.6.0",
     "zod": "^4.3.6"
   }
 }

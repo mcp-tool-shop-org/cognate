@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@cognate/types": "workspace:*",
-    "@mcptoolshop/repomesh": "^2.3.1"
+    "@mcptoolshop/repomesh": "^2.6.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

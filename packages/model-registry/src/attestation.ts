@@ -8,8 +8,21 @@
  */
 
 import { createHash, randomUUID } from "node:crypto";
-import type { Evaluation, ModelVersion, ModelVersionStatus, RunOutcome, RunPreRegistration } from "@cognate/types";
-import type { DomainEvent, EventStore } from "@mcptoolshop/attestia/event-store";
+import {
+  formatCognateStreamId,
+  type CognateStreamSuffix,
+  type Evaluation,
+  type ModelVersion,
+  type ModelVersionStatus,
+  type RunOutcome,
+  type RunPreRegistration,
+} from "@cognate/types";
+import type {
+  AppendOptions,
+  DomainEvent,
+  EventStore,
+  ExpectedVersion,
+} from "@mcptoolshop/attestia/event-store";
 import { MerkleTree } from "@mcptoolshop/attestia/proof";
 import type { RegistryState, TransitionEvent, TransitionOptions } from "./types.js";
 import { RegistryError } from "./types.js";
@@ -40,7 +53,7 @@ function cognateEvent(
       timestamp,
       actor,
       correlationId,
-      source: "external",
+      source: "cognate",
       ...(causationId !== undefined ? { causationId } : {}),
     },
     payload,
@@ -48,9 +61,16 @@ function cognateEvent(
 }
 
 export interface AttestTransitionConfig {
-  readonly eventStore: Pick<EventStore, "append">;
+  readonly eventStore: Pick<EventStore, "append"> &
+    Partial<Pick<EventStore, "streamVersion">>;
   readonly tenantId: string;
   readonly streamPrefix?: string;
+  /**
+   * Optional optimistic concurrency expectation forwarded to Attestia's `append()`.
+   * When omitted and `eventStore.streamVersion` is implemented, the current stream
+   * version is captured before append and enforced automatically.
+   */
+  readonly expectedVersion?: ExpectedVersion;
 }
 
 export type AttestRunConfig = AttestTransitionConfig;
@@ -61,8 +81,34 @@ export interface AttestedRunEvent<TRecord> {
   readonly record: TRecord;
 }
 
-function makeStreamId(config: AttestTransitionConfig, suffix = "transitions"): string {
-  return `${config.streamPrefix ?? "cognate"}-${config.tenantId}-${suffix}`;
+function makeStreamId(
+  config: AttestTransitionConfig,
+  suffix: CognateStreamSuffix = "transitions",
+): string {
+  return formatCognateStreamId(config.tenantId, suffix, config.streamPrefix);
+}
+
+function isConcurrencyConflict(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "code" in err &&
+    (err as { code?: unknown }).code === "CONCURRENCY_CONFLICT"
+  );
+}
+
+async function resolveAppendOptions(
+  config: AttestTransitionConfig,
+  streamId: string,
+): Promise<AppendOptions | undefined> {
+  if (config.expectedVersion !== undefined) {
+    return { expectedVersion: config.expectedVersion };
+  }
+  if (typeof config.eventStore.streamVersion === "function") {
+    const currentVersion = await config.eventStore.streamVersion(streamId);
+    return { expectedVersion: currentVersion === 0 ? "no_stream" : currentVersion };
+  }
+  return undefined;
 }
 
 async function appendOrThrow(
@@ -71,12 +117,25 @@ async function appendOrThrow(
   event: DomainEvent,
   what: string,
 ): Promise<void> {
+  const options = await resolveAppendOptions(config, streamId);
   try {
-    await config.eventStore.append(streamId, [event]);
+    if (options !== undefined) {
+      await config.eventStore.append(streamId, [event], options);
+    } else {
+      await config.eventStore.append(streamId, [event]);
+    }
   } catch (err) {
+    const detail = err instanceof Error ? err.message : String(err);
+    if (isConcurrencyConflict(err)) {
+      throw new RegistryError({
+        code: "attestia.concurrency-conflict",
+        message: `Attestia stream concurrency conflict: ${detail}`,
+        hint: `Reload the latest ${what} state and retry with the updated stream version.`,
+      });
+    }
     throw new RegistryError({
       code: "attestia.append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
+      message: `Attestia append failed: ${detail}`,
       hint: `The ${what} was not returned. The caller keeps the registry it passed in.`,
     });
   }
@@ -121,10 +180,6 @@ export async function attestEvaluation(
   return newState;
 }
 
-function makeRunsStreamId(config: AttestRunConfig): string {
-  return `${config.streamPrefix ?? "cognate"}-${config.tenantId}-runs`;
-}
-
 function isRegistryState(value: unknown): value is RegistryState {
   return (
     value !== null &&
@@ -150,7 +205,7 @@ export async function attestRegisterVersion(
   const timestamp = new Date().toISOString();
   await appendOrThrow(
     config,
-    makeStreamId(config),
+    makeStreamId(config, "transitions"),
     cognateEvent("cognate.model.version.registered", actorId, timestamp, modelVersion.id, {
       modelVersionId: modelVersion.id,
       modelId: modelVersion.modelId,
@@ -192,34 +247,26 @@ export async function attestTransitionVersion(
     timestamp: new Date().toISOString(),
   };
 
-  try {
-    await config.eventStore.append(
-      makeStreamId(config),
-      [
-        cognateEvent(
-          "cognate.model.transitioned",
-          event.actorId,
-          event.timestamp,
-          event.modelVersionId,
-          {
-            modelVersionId: event.modelVersionId,
-            from: event.from,
-            to: event.to,
-            actorId: event.actorId,
-            reason: event.reason,
-            timestamp: event.timestamp,
-            ...(event.evaluationIds !== undefined ? { evaluationIds: [...event.evaluationIds] } : {}),
-          },
-        ),
-      ],
-    );
-  } catch (err) {
-    throw new RegistryError({
-      code: "attestia.append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
-      hint: "The transition was not returned. The caller keeps the registry it passed in.",
-    });
-  }
+  await appendOrThrow(
+    config,
+    makeStreamId(config, "transitions"),
+    cognateEvent(
+      "cognate.model.transitioned",
+      event.actorId,
+      event.timestamp,
+      event.modelVersionId,
+      {
+        modelVersionId: event.modelVersionId,
+        from: event.from,
+        to: event.to,
+        actorId: event.actorId,
+        reason: event.reason,
+        timestamp: event.timestamp,
+        ...(event.evaluationIds !== undefined ? { evaluationIds: [...event.evaluationIds] } : {}),
+      },
+    ),
+    "transition",
+  );
 
   return newState;
 }
@@ -259,7 +306,7 @@ export async function attestRunPreRegistered(
     });
   }
 
-  const streamId = makeRunsStreamId(config);
+  const streamId = makeStreamId(config, "runs");
   const event = cognateEvent(
     "cognate.run.preregistered",
     preRegistration.approvedBy,
@@ -268,15 +315,7 @@ export async function attestRunPreRegistered(
     { ...preRegistration },
   );
 
-  try {
-    await config.eventStore.append(streamId, [event]);
-  } catch (err) {
-    throw new RegistryError({
-      code: "attestia.append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
-      hint: "The run pre-registration was not returned. The caller keeps the registry it passed in.",
-    });
-  }
+  await appendOrThrow(config, streamId, event, "run pre-registration");
 
   if (nextState !== undefined) {
     return nextState;
@@ -342,7 +381,7 @@ export async function attestRunCompleted(
     ? getRunPreRegistration(stateOrConfig, outcome.preRegistrationId)
     : explicitPreReg;
   const actor = outcome.recordedBy ?? linkedPreReg?.approvedBy ?? outcome.tenantId;
-  const streamId = makeRunsStreamId(config);
+  const streamId = makeStreamId(config, "runs");
   const event = cognateEvent(
     "cognate.run.completed",
     actor,
@@ -352,15 +391,7 @@ export async function attestRunCompleted(
     outcome.preRegistrationId,
   );
 
-  try {
-    await config.eventStore.append(streamId, [event]);
-  } catch (err) {
-    throw new RegistryError({
-      code: "attestia.append-failed",
-      message: `Attestia append failed: ${err instanceof Error ? err.message : String(err)}`,
-      hint: "The run outcome was not returned. The caller keeps the registry it passed in.",
-    });
-  }
+  await appendOrThrow(config, streamId, event, "run outcome");
 
   if (nextState !== undefined) {
     return nextState;
