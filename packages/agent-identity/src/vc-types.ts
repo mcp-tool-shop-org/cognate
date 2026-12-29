@@ -7,6 +7,8 @@
  * They are serializable JSON objects — no crypto operations here.
  */
 
+import type { CapabilityConstraint } from "@cognate/types";
+
 /** A W3C Verifiable Credential v2.0. */
 export interface VerifiableCredential {
   readonly "@context": readonly string[];
@@ -39,6 +41,8 @@ export interface CognateCapabilityGrantSubject {
   readonly agentId: string;
   readonly capabilityKind: string;
   readonly capabilityScope: unknown;
+  readonly constraints?: readonly CapabilityConstraint[];
+  readonly expiresAt?: string | null;
   readonly approvedBy: string;
   readonly approvedAt: string;
   readonly registryReference: string; // URN pointing to the Cognate registry

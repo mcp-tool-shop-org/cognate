@@ -31,10 +31,13 @@ export {
   hasCapability,
   getGrantsForAgent,
 } from "./identity.js";
+export type { Ed25519KeyLike } from "./vc-export.js";
 export {
   exportGrantAsVC,
   attachProof,
+  signCredential,
   verifyProofStructure,
+  verifyCredentialSignature,
   canonicalizeCredential,
   hashCanonical,
 } from "./vc-export.js";

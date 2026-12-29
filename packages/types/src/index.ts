@@ -511,3 +511,31 @@ export interface TenantRootsConfig {
   readonly roots: readonly TenantRootKeyEntry[];
 }
 
+/**
+ * Canonical Attestia event-stream suffixes written by Cognate governance packages.
+ *
+ * Every tenant stream uses `${streamPrefix}-${tenantId}-${suffix}` (default prefix: `"cognate"`).
+ */
+export const COGNATE_STREAM_SUFFIXES = [
+  "policy",
+  "transitions",
+  "prompts",
+  "outputs",
+  "releases",
+  "evaluations",
+  "runs",
+] as const;
+
+/** Union of all canonical Cognate Attestia stream suffixes. */
+export type CognateStreamSuffix = (typeof COGNATE_STREAM_SUFFIXES)[number];
+
+/** Format a tenant-scoped Cognate Attestia stream identifier. */
+export function formatCognateStreamId(
+  tenantId: string,
+  suffix: CognateStreamSuffix,
+  streamPrefix = "cognate",
+): string {
+  return `${streamPrefix}-${tenantId}-${suffix}`;
+}
+
+

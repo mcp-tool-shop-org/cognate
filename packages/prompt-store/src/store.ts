@@ -3,11 +3,16 @@
 /**
  * Prompt/Output Store — pure functions for logging and retrieval.
  *
- * The store maintains an append-only log of Prompt and Output records.
+ * The store maintains an append-only log of Prompt and Output records using
+ * persistent structural sharing (32-way HAMT + O(1) append-list index maps)
+ * so every insert runs in O(log N) / O(1) time without cloning existing maps
+ * or index arrays while preserving strict snapshot immutability.
+ *
  * Encryption is handled externally; the store receives ciphertext + hash.
  */
 
 import type { ActorId, HashId, Output, Prompt, Timestamp } from "@cognate/types";
+import { PersistentIndexMap, PersistentMap } from "./persistent-map.js";
 
 export interface PromptStoreState {
   readonly prompts: ReadonlyMap<HashId, Prompt>;
@@ -41,10 +46,10 @@ function fail<T>(error: StoreError, state: PromptStoreState): StoreResult<T> {
 /** Create an empty prompt store. */
 export function createStore(): PromptStoreState {
   return {
-    prompts: new Map(),
-    outputs: new Map(),
-    sessionPrompts: new Map(),
-    modelVersionPrompts: new Map(),
+    prompts: new PersistentMap<HashId, Prompt>(),
+    outputs: new PersistentMap<HashId, Output>(),
+    sessionPrompts: new PersistentIndexMap<string, HashId>(),
+    modelVersionPrompts: new PersistentIndexMap<HashId, HashId>(),
   };
 }
 
@@ -56,18 +61,9 @@ export function logPrompt(
   if (state.prompts.has(prompt.id)) {
     return fail(err("store.duplicate-prompt", `Prompt ${prompt.id} already logged`, "Each prompt must have a unique ID."), state);
   }
-  const newPrompts = new Map(state.prompts);
-  newPrompts.set(prompt.id, prompt);
-
-  // Index by session
-  const newSessionPrompts = new Map(state.sessionPrompts);
-  const sessionList = newSessionPrompts.get(prompt.sessionId) ?? [];
-  newSessionPrompts.set(prompt.sessionId, [...sessionList, prompt.id]);
-
-  // Index by model version
-  const newModelPrompts = new Map(state.modelVersionPrompts);
-  const modelList = newModelPrompts.get(prompt.modelVersionId) ?? [];
-  newModelPrompts.set(prompt.modelVersionId, [...modelList, prompt.id]);
+  const newPrompts = PersistentMap.from(state.prompts).with(prompt.id, prompt);
+  const newSessionPrompts = PersistentIndexMap.from(state.sessionPrompts).append(prompt.sessionId, prompt.id);
+  const newModelPrompts = PersistentIndexMap.from(state.modelVersionPrompts).append(prompt.modelVersionId, prompt.id);
 
   return ok(undefined, {
     prompts: newPrompts,
@@ -88,8 +84,7 @@ export function logOutput(
   if (!state.prompts.has(output.promptId)) {
     return fail(err("store.prompt-not-found", `Prompt ${output.promptId} not found`, "Log the prompt before logging its output."), state);
   }
-  const newOutputs = new Map(state.outputs);
-  newOutputs.set(output.id, output);
+  const newOutputs = PersistentMap.from(state.outputs).with(output.id, output);
   return ok(undefined, { ...state, outputs: newOutputs });
 }
 

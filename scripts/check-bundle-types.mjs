@@ -23,6 +23,8 @@ const bundle = join(root, "packages", "cognate");
 const dist = join(bundle, "dist");
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const npx = process.platform === "win32" ? "npx.cmd" : "npx";
+const PINNED_TYPESCRIPT = "typescript@5.9.3";
+const PINNED_TYPES_NODE = "@types/node@22.20.4";
 
 function run(cmd, args, cwd) {
   return execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], shell: process.platform === "win32" });
@@ -77,7 +79,7 @@ try {
 
   const consumer = join(work, "consumer");
   cpSync(join(root, "scripts", "bundle-types-fixture"), consumer, { recursive: true });
-  run(npm, ["install", "--silent", "--no-audit", "--no-fund", join(work, tarball), "typescript@5", "@types/node@22"], consumer);
+  run(npm, ["install", "--silent", "--no-audit", "--no-fund", join(work, tarball), PINNED_TYPESCRIPT, PINNED_TYPES_NODE], consumer);
 
   for (const config of ["tsconfig.bundler.json", "tsconfig.node16.json"]) {
     try {

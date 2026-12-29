@@ -9,7 +9,7 @@ Patch release adding distributed replay-store extensibility, hardened TLS 1.2/1.
 ### Security & Ops
 
 - **Pluggable distributed `AsyncReplayStore`** ([#33](https://github.com/mcp-tool-shop-org/cognate/pull/33)):
-  - Added `AsyncReplayStore` interface and `verifySignedRequestAsync` in `@cognate/node`, wired through `ServerContext.replayStore` with cross-replica replay regression tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep `InMemoryReplayStore` as the default; multi-replica clusters can back nonce deduplication with Redis/PostgreSQL.
+  - Added `AsyncReplayStore` interface and `verifySignedRequestAsync` in `@cognate/node`, wired through `ServerContext.replayStore` with cross-replica replay regression tests (`packages/node/tests/replay-store.test.ts`). Single-process deployments keep the built-in in-memory `createReplayStore()` as the default; multi-replica clusters can back nonce deduplication with Redis/PostgreSQL.
 - **Hardened TLS 1.2/1.3 Compose & Caddy templates** ([#33](https://github.com/mcp-tool-shop-org/cognate/pull/33)):
   - Hardened `Caddyfile` (`protocols tls1.2 tls1.3`, HSTS, CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Permissions-Policy`), `docker-compose.prod.yml`, and `docker-compose.tls.yml` (`internal: true` network, `read_only: true`, `cap_drop: [ALL]`, read-only `COGNATE_TENANT_ROOTS_PATH` mount).
   - Documented TLS termination, shared replay stores, and external KMS/Vault DEK rotation in `SECURITY.md` and `site/src/content/docs/handbook/security.md`.

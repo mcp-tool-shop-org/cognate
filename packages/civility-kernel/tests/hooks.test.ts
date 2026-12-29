@@ -1,6 +1,6 @@
 // Copyright (c) 2026 MCP Tool Shop
 // SPDX-License-Identifier: MIT
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { ConstraintRegistry, registerDefaultConstraints } from "../src/policy/constraints.js";
 import { ScorerRegistry, registerDefaultScorers } from "../src/policy/scoring.js";
 import { DecisionEngine } from "../src/policy/decision.js";
@@ -30,6 +30,10 @@ function makePlan(overrides?: Partial<Plan>): Plan {
 }
 
 describe("onDecision hook", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("fires after decide()", () => {
     const traces: DecisionTrace[] = [];
     const c = new ConstraintRegistry();
@@ -70,13 +74,14 @@ describe("onDecision hook", () => {
   });
 
   it("async callback is awaited in decideAsync()", async () => {
+    vi.useFakeTimers();
     let resolved = false;
     const c = new ConstraintRegistry();
     registerDefaultConstraints(c);
     const s = new ScorerRegistry();
     registerDefaultScorers(s);
     const engine = new DecisionEngine(c, s, {
-      onDecision: async (trace) => {
+      onDecision: async (_trace) => {
         await new Promise((r) => setTimeout(r, 10));
         resolved = true;
       },
@@ -85,7 +90,9 @@ describe("onDecision hook", () => {
     const policy = makePolicy();
     const plans = [makePlan()];
 
-    await engine.decideAsync(policy, "x", plans);
+    const pending = engine.decideAsync(policy, "x", plans);
+    await vi.advanceTimersByTimeAsync(10);
+    await pending;
 
     expect(resolved).toBe(true);
   });

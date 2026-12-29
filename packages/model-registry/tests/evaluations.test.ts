@@ -236,6 +236,7 @@ describe("attested evaluations", () => {
     expect(st.appended).toHaveLength(1);
     expect(st.appended[0]?.streamId).toBe("cognate-t1-evaluations");
     expect(st.appended[0]?.events[0]?.type).toBe("cognate.evaluation.recorded");
+    expect((st.appended[0]?.events[0] as unknown as { metadata?: { source?: string } })?.metadata?.source).toBe("cognate");
     expect(st.appended[0]?.events[0]?.payload).toMatchObject({ id: "e-19a", modelVersionId: "vB", overall: "pass" });
   });
 

@@ -26,7 +26,7 @@ npx --yes @dogfood-lab/atlas@1.28.0 check
 ## Pull Request Guidelines
 
 - Look for issues labeled **`good first issue`** for self-contained starter tasks.
-- Sign off commits under the Developer Certificate of Origin (`git commit -s`).
+- Sign off commits under the Developer Certificate of Origin (`git commit -s`, encouraged by policy; automated CI enforcement is tracked on [ROADMAP.md](ROADMAP.md)).
 - Keep changes focused, deterministic, and covered by unit and/or `fast-check` property-based tests.
 - Maintain strict TypeScript (`tsc --noEmit`) with zero unused locals/parameters and `>= 90%` line coverage across governed packages.
 - Ensure every new `.ts`/`.mjs` file carries the Copyright + `SPDX-License-Identifier: MIT` header (`node scripts/check-spdx.mjs`).
