@@ -38,7 +38,26 @@ function state(agent: string) {
     walletAddress: null,
     publicKey: kp.publicKey,
     kid: kp.kid,
-    capabilities: [],
+    capabilities: [
+      {
+        id: `cap-deploy-${agent}`,
+        kind: "deploy-model",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TS,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+      {
+        id: `cap-sign-${agent}`,
+        kind: "sign",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TS,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+    ],
     createdAt: TS,
     status: "active",
   });
@@ -309,7 +328,7 @@ describe("evaluation events are provable", () => {
     store.append("cognate-tenant-1-evaluations", [
       {
         type: "cognate.evaluation.recorded",
-        metadata: { eventId: "ev-1", timestamp: TS, actor: "rnd", correlationId: "v1", source: "external" },
+        metadata: { eventId: "ev-1", timestamp: TS, actor: "rnd", correlationId: "v1", source: "cognate" },
         payload: { id: "e-19a", modelVersionId: "v1", overall: "pass" },
       },
     ]);

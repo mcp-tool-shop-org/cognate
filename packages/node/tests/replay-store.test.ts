@@ -26,7 +26,17 @@ function makeState(keyPair: ReturnType<typeof generateEd25519KeyPair>) {
     walletAddress: null,
     publicKey: keyPair.publicKey,
     kid: keyPair.kid,
-    capabilities: [],
+    capabilities: [
+      {
+        id: "cap-inf-replica",
+        kind: "inference",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TS,
+        grantedBy: AGENT_ID,
+        expiresAt: null,
+      },
+    ],
     createdAt: TS,
     status: "active",
   });
@@ -132,5 +142,197 @@ describe("Pluggable AsyncReplayStore across multiple @cognate/node replicas", ()
       await new Promise<void>((resolve) => replicaA.server.close(() => resolve()));
       await new Promise<void>((resolve) => replicaB.server.close(() => resolve()));
     }
+  });
+
+  it("blocks concurrent identical Ed25519 signed requests via synchronous single-flight claim (C04/C20)", async () => {
+    const keyPair = generateEd25519KeyPair();
+    const seen = new Map<string, number>();
+    let hasSeenCalls = 0;
+
+    // Deliberately async replay store to widen the old TOCTOU race window across microtasks/timers
+    const slowAsyncReplayStore: AsyncReplayStore = {
+      async hasSeen(agentId, nonce, nowMs = Date.now()) {
+        hasSeenCalls += 1;
+        await new Promise((resolve) => setImmediate(resolve));
+        const exp = seen.get(`${agentId}:${nonce}`);
+        return exp !== undefined && exp >= nowMs;
+      },
+      async recordVerified(agentId, nonce, timestampMs, nowMs = Date.now()) {
+        await new Promise((resolve) => setImmediate(resolve));
+        seen.set(`${agentId}:${nonce}`, Math.max(nowMs, timestampMs) + 300_000);
+      },
+      async size() {
+        return seen.size;
+      },
+    };
+
+    const appended: unknown[] = [];
+    const { server } = createCognateServer({
+      state: makeState(keyPair),
+      port: 0,
+      host: "127.0.0.1",
+      eventStore: {
+        append(streamId, events) {
+          appended.push({ streamId, events });
+          return { streamId, fromVersion: 1, toVersion: events.length, count: events.length };
+        },
+      },
+      tenantRoots: TEST_ONLY_TENANT_ROOTS,
+      allowTestOnlyRoots: true,
+      replayStore: slowAsyncReplayStore,
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+
+    try {
+      const addr = server.address();
+      if (!addr || typeof addr === "string") throw new Error("Expected TCP server address");
+
+      const signed = signHttpRequest({
+        method: "POST",
+        path: "/prompts",
+        agentId: AGENT_ID,
+        seedHex: keyPair.seedHex,
+        body: {
+          prompt: {
+            id: "prompt-race-1",
+            tenantId: "tenant-1",
+            sessionId: "sess-race",
+            modelVersionId: "v1",
+            policyVersion: 1,
+            agentId: AGENT_ID,
+            plaintextHash: "hash-race",
+            ciphertext: "enc-race",
+            metadata: { tokensIn: 5, systemPromptHash: null, temperature: 0, topP: null, tags: [] },
+            submittedAt: TS,
+          },
+        },
+      });
+
+      // Fire 8 concurrent identical signed requests with the same nonce
+      const responses = await Promise.all(
+        Array.from({ length: 8 }, () =>
+          fetch(`http://127.0.0.1:${addr.port}/prompts`, signed.init),
+        ),
+      );
+      const statuses = responses.map((r) => r.status).sort((a, b) => a - b);
+      expect(statuses).toEqual([201, 401, 401, 401, 401, 401, 401, 401]);
+      expect(appended).toHaveLength(1);
+      expect(hasSeenCalls).toBeGreaterThanOrEqual(1);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  it("releases in-flight claim when signature verification fails and honors atomic claimVerified", async () => {
+    const keyPair = generateEd25519KeyPair();
+    const { verifySignedRequestAsync } = await import("../src/middleware/signature.js");
+    const state = makeState(keyPair);
+    const claimed = new Set<string>();
+    const atomicStore: AsyncReplayStore = {
+      async hasSeen(agentId, nonce) {
+        await Promise.resolve();
+        return claimed.has(`${agentId}:${nonce}`);
+      },
+      async recordVerified() {
+        throw new Error("should use claimVerified when present");
+      },
+      async claimVerified(agentId, nonce) {
+        await Promise.resolve();
+        const key = `${agentId}:${nonce}`;
+        if (claimed.has(key)) return false;
+        claimed.add(key);
+        return true;
+      },
+    };
+
+    const validReq = signHttpRequest({
+      method: "POST",
+      path: "/policy/evaluate",
+      agentId: AGENT_ID,
+      seedHex: keyPair.seedHex,
+      body: { test: 1 },
+    });
+
+    // Invalid signature must fail without poisoning the nonce or leaving an in-flight claim stuck
+    const badHeaders = Object.fromEntries(
+      Object.entries(validReq.headers).map(([k, v]) => [k.toLowerCase(), v]),
+    );
+    badHeaders["x-signature"] = "A" + badHeaders["x-signature"]!.slice(1);
+    const badRes = await verifySignedRequestAsync({
+      method: "POST",
+      rawUrl: "/policy/evaluate",
+      headers: badHeaders,
+      rawBody: Buffer.from(validReq.rawBody, "utf8"),
+      identity: state.identity,
+      tenantRoots: TEST_ONLY_TENANT_ROOTS,
+      replayStore: atomicStore,
+      mode: "enforce",
+      logUntilMs: null,
+    });
+    expect(badRes).toEqual({ ok: false, reason: "invalid-signature" });
+
+    // Now the legitimate request with the same nonce succeeds via claimVerified, and parallel dup fails
+    const goodHeaders = Object.fromEntries(
+      Object.entries(validReq.headers).map(([k, v]) => [k.toLowerCase(), v]),
+    );
+    const results = await Promise.all([
+      verifySignedRequestAsync({
+        method: "POST",
+        rawUrl: "/policy/evaluate",
+        headers: goodHeaders,
+        rawBody: Buffer.from(validReq.rawBody, "utf8"),
+        identity: state.identity,
+        tenantRoots: TEST_ONLY_TENANT_ROOTS,
+        replayStore: atomicStore,
+        mode: "enforce",
+        logUntilMs: null,
+      }),
+      verifySignedRequestAsync({
+        method: "POST",
+        rawUrl: "/policy/evaluate",
+        headers: goodHeaders,
+        rawBody: Buffer.from(validReq.rawBody, "utf8"),
+        identity: state.identity,
+        tenantRoots: TEST_ONLY_TENANT_ROOTS,
+        replayStore: atomicStore,
+        mode: "enforce",
+        logUntilMs: null,
+      }),
+    ]);
+    expect(results.filter((r) => r.ok)).toHaveLength(1);
+    expect(results.filter((r) => !r.ok)).toEqual([{ ok: false, reason: "replay-detected" }]);
+
+    // Simulate external replica claiming the same nonce between hasSeen and claimVerified
+    const raceStore: AsyncReplayStore = {
+      async hasSeen() {
+        return false;
+      },
+      async recordVerified() {},
+      async claimVerified() {
+        return false;
+      },
+    };
+    const conflictReq = signHttpRequest({
+      method: "POST",
+      path: "/policy/evaluate",
+      agentId: AGENT_ID,
+      seedHex: keyPair.seedHex,
+      body: { test: 2 },
+    });
+    const conflictHeaders = Object.fromEntries(
+      Object.entries(conflictReq.headers).map(([k, v]) => [k.toLowerCase(), v]),
+    );
+    const conflictRes = await verifySignedRequestAsync({
+      method: "POST",
+      rawUrl: "/policy/evaluate",
+      headers: conflictHeaders,
+      rawBody: Buffer.from(conflictReq.rawBody, "utf8"),
+      identity: state.identity,
+      tenantRoots: TEST_ONLY_TENANT_ROOTS,
+      replayStore: raceStore,
+      mode: "enforce",
+      logUntilMs: null,
+    });
+    expect(conflictRes).toEqual({ ok: false, reason: "replay-detected" });
   });
 });

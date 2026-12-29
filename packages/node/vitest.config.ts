@@ -15,10 +15,10 @@ export default defineConfig({
         "**/index.ts",
         "**/types.ts",
       ],
-      // The org's 90% bar, adopted here because this package measures above it.
+      // The org's 90% bar, ratcheted after C08 negative security coverage additions.
       thresholds: {
         statements: 92,
-        branches: 84,
+        branches: 92,
         functions: 96,
         lines: 92,
       },

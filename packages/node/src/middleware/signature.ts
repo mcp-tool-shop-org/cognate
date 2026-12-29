@@ -406,10 +406,37 @@ export interface AsyncReplayStore {
     timestampMs: number,
     nowMs?: number,
   ): void | Promise<void>;
+  /**
+   * Optional atomic claim-if-absent operation for distributed multi-replica stores
+   * (e.g. Redis `SET NX PX`). Returns `true` if this caller claimed the nonce, or
+   * `false` if another replica already recorded it.
+   */
+  claimVerified?(
+    agentId: string,
+    nonce: string,
+    timestampMs: number,
+    nowMs?: number,
+  ): boolean | Promise<boolean>;
   size?(): number | Promise<number>;
 }
 
 export type PluggableReplayStore = ReplayStore | AsyncReplayStore;
+
+/**
+ * Per-replay-store synchronous single-flight claim set keyed by `${agentId}:${nonce}`.
+ * Prevents concurrent async requests sharing a nonce from bypassing replay detection
+ * across the `await hasSeen` -> `await recordVerified` boundary (TOCTOU).
+ */
+const inFlightReplayKeys = new WeakMap<PluggableReplayStore, Set<string>>();
+
+function getInFlightReplaySet(store: PluggableReplayStore): Set<string> {
+  let set = inFlightReplayKeys.get(store);
+  if (!set) {
+    set = new Set<string>();
+    inFlightReplayKeys.set(store, set);
+  }
+  return set;
+}
 
 interface ReplayExpiryEntry {
   readonly key: string;
@@ -746,6 +773,229 @@ export type SignatureAuthResult =
   | { readonly ok: true; readonly principal: VerifiedPrincipal }
   | { readonly ok: false; readonly reason: string };
 
+type PreparedSignedRequest =
+  | { readonly kind: "early-reject"; readonly reason: string }
+  | {
+      readonly kind: "unsigned";
+      readonly pathname: string;
+      readonly agentId: string;
+      readonly timestampMs: number;
+    }
+  | {
+      readonly kind: "dummy-reject";
+      readonly reason: string;
+      readonly agentId: string;
+      readonly nonce: string;
+      readonly canonical: string;
+      readonly signature: string;
+    }
+  | {
+      readonly kind: "ready";
+      readonly agentId: string;
+      readonly nonce: string;
+      readonly timestampMs: number;
+      readonly canonical: string;
+      readonly signature: string;
+      readonly publicKeyBase64Url: string;
+      readonly resolvedPrincipal: Omit<VerifiedPrincipal, "unsigned">;
+    };
+
+function prepareSignedRequest(params: {
+  readonly method: string;
+  readonly rawUrl: string;
+  readonly headers: Record<string, string | string[] | undefined>;
+  readonly rawBody: Buffer;
+  readonly identity: IdentityRegistryState;
+  readonly tenantRoots: readonly TenantRootKeyEntry[];
+  readonly nowMs: number;
+}): PreparedSignedRequest {
+  const { method, rawUrl, headers, rawBody, identity, tenantRoots, nowMs } = params;
+
+  if (!isValidRequestMethod(method)) {
+    return { kind: "early-reject", reason: "invalid-method" };
+  }
+  const normalizedPath = normalizeRequestPathname(rawUrl);
+  if (!normalizedPath.ok || !isValidRequestPath(rawUrl)) {
+    return { kind: "early-reject", reason: "invalid-path" };
+  }
+  const pathname = normalizedPath.pathname;
+  if (method === "GET" && rawBody.length > 0) {
+    return { kind: "early-reject", reason: "get-with-body" };
+  }
+
+  const agentIdHeader = headers["x-agent-id"];
+  const timestampHeader = headers["x-timestamp"];
+  const nonceHeader = headers["x-nonce"];
+  const keyIdHeader = headers["x-key-id"];
+  const signatureHeader = headers["x-signature"];
+
+  if (typeof agentIdHeader !== "string" || !isValidAgentIdHeader(agentIdHeader)) {
+    return { kind: "early-reject", reason: "missing-or-invalid-agent-id" };
+  }
+  if (typeof timestampHeader !== "string" || !isValidTimestampHeader(timestampHeader)) {
+    return { kind: "early-reject", reason: "missing-or-invalid-timestamp" };
+  }
+
+  const timestampMs = Date.parse(timestampHeader);
+  const hasAnySignatureHeader =
+    nonceHeader !== undefined || keyIdHeader !== undefined || signatureHeader !== undefined;
+
+  if (!hasAnySignatureHeader) {
+    return { kind: "unsigned", pathname, agentId: agentIdHeader, timestampMs };
+  }
+
+  // Step 1: Strict header grammar check
+  if (
+    typeof nonceHeader !== "string" ||
+    !isValidNonceHeader(nonceHeader) ||
+    typeof keyIdHeader !== "string" ||
+    !isValidKeyIdHeader(keyIdHeader) ||
+    typeof signatureHeader !== "string" ||
+    !isValidSignatureHeader(signatureHeader)
+  ) {
+    return { kind: "early-reject", reason: "malformed-signature-headers" };
+  }
+
+  const bodySha256 = rawBody.length === 0 ? EMPTY_BODY_SHA256 : sha256HexBytes(rawBody);
+  const canonical = buildCanonicalRequestString({
+    method,
+    path: rawUrl,
+    bodySha256,
+    timestamp: timestampHeader,
+    nonce: nonceHeader,
+    agentId: agentIdHeader,
+    keyId: keyIdHeader,
+  });
+
+  const dummyReject = (reason: string): PreparedSignedRequest => ({
+    kind: "dummy-reject",
+    reason,
+    agentId: agentIdHeader,
+    nonce: nonceHeader,
+    canonical,
+    signature: signatureHeader,
+  });
+
+  // Step 2 & 3: Principal lookup (tenantRoots checked first) and active key (`kid`) verification
+  let publicKeyBase64Url: string;
+  let resolvedPrincipal: Omit<VerifiedPrincipal, "unsigned">;
+
+  const rootEntry = tenantRoots.find((r) => r.actorId === agentIdHeader);
+  if (rootEntry) {
+    if (rootEntry.kid !== keyIdHeader) {
+      return dummyReject("root-kid-mismatch");
+    }
+    publicKeyBase64Url = rootEntry.publicKey;
+    resolvedPrincipal = {
+      agentId: rootEntry.actorId,
+      actorId: rootEntry.actorId,
+      tenantId: rootEntry.tenantId,
+      kid: rootEntry.kid,
+      principal: "human",
+      isTenantRoot: true,
+    };
+  } else {
+    const agent = getAgent(identity, agentIdHeader as ActorId);
+    if (!agent) {
+      return dummyReject("unknown-principal");
+    }
+    if (agent.status !== "active") {
+      return dummyReject("inactive-agent");
+    }
+    if (agent.publicKey === null || !isValidPublicKeyBase64Url(agent.publicKey)) {
+      return dummyReject("missing-or-invalid-agent-public-key");
+    }
+    if (agent.revokedKids?.includes(keyIdHeader)) {
+      return dummyReject("revoked-kid");
+    }
+    const expectedKid = agent.kid ?? tryDeriveKid(agent.publicKey);
+    if (expectedKid === null || expectedKid !== keyIdHeader) {
+      return dummyReject("kid-mismatch");
+    }
+    publicKeyBase64Url = agent.publicKey;
+    resolvedPrincipal = {
+      agentId: agent.id,
+      actorId: agent.id,
+      tenantId: agent.tenantId,
+      kid: keyIdHeader,
+      principal: agent.principal ?? "agent",
+      isTenantRoot: false,
+      agent,
+    };
+  }
+
+  // Step 4: Timestamp within ±300 s of server time
+  if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
+    return dummyReject("stale-timestamp");
+  }
+
+  return {
+    kind: "ready",
+    agentId: agentIdHeader,
+    nonce: nonceHeader,
+    timestampMs,
+    canonical,
+    signature: signatureHeader,
+    publicKeyBase64Url,
+    resolvedPrincipal,
+  };
+}
+
+function verifyUnsignedLogMode(params: {
+  readonly method: string;
+  readonly pathname: string;
+  readonly agentId: string;
+  readonly timestampMs: number;
+  readonly identity: IdentityRegistryState;
+  readonly mode: SignedRequestsMode;
+  readonly logUntilMs: number | null;
+  readonly nowMs: number;
+  readonly onLogModeWarning?: (entry: {
+    readonly method: string;
+    readonly pathname: string;
+    readonly agentId: string;
+    readonly code: string;
+  }) => void;
+}): SignatureAuthResult {
+  const { method, pathname, agentId, timestampMs, identity, mode, logUntilMs, nowMs } = params;
+  const isIdentityRoute = pathname === "/identity" || pathname.startsWith("/identity/");
+  if (mode !== "log" || isIdentityRoute) {
+    return { ok: false, reason: "missing-signature-headers" };
+  }
+  if (logUntilMs === null || nowMs >= logUntilMs) {
+    return { ok: false, reason: "log-mode-sunset-expired" };
+  }
+  if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
+    return { ok: false, reason: "stale-timestamp" };
+  }
+  const agent = getAgent(identity, agentId as ActorId);
+  if (!agent) {
+    return { ok: false, reason: "unknown-agent" };
+  }
+  if (agent.status !== "active") {
+    return { ok: false, reason: "inactive-agent" };
+  }
+  params.onLogModeWarning?.({
+    method,
+    pathname,
+    agentId,
+    code: "auth.unsigned-request-logged",
+  });
+  return {
+    ok: true,
+    principal: {
+      agentId: agent.id,
+      actorId: agent.id,
+      tenantId: agent.tenantId,
+      kid: null,
+      principal: agent.principal ?? "agent",
+      isTenantRoot: false,
+      unsigned: true,
+      agent,
+    },
+  };
+}
+
 /**
  * Verify a request against the identity state and per-tenant root keys.
  *
@@ -777,178 +1027,73 @@ export function verifySignedRequest(params: {
   }) => void;
 }): SignatureAuthResult {
   const nowMs = params.nowMs ?? Date.now();
-  const { method, rawUrl, headers, rawBody, identity, tenantRoots, replayStore } = params;
-
-  if (!isValidRequestMethod(method)) {
-    return { ok: false, reason: "invalid-method" };
-  }
-  const normalizedPath = normalizeRequestPathname(rawUrl);
-  if (!normalizedPath.ok || !isValidRequestPath(rawUrl)) {
-    return { ok: false, reason: "invalid-path" };
-  }
-  const pathname = normalizedPath.pathname;
-  if (method === "GET" && rawBody.length > 0) {
-    return { ok: false, reason: "get-with-body" };
-  }
-
-  const agentIdHeader = headers["x-agent-id"];
-  const timestampHeader = headers["x-timestamp"];
-  const nonceHeader = headers["x-nonce"];
-  const keyIdHeader = headers["x-key-id"];
-  const signatureHeader = headers["x-signature"];
-
-  if (typeof agentIdHeader !== "string" || !isValidAgentIdHeader(agentIdHeader)) {
-    return { ok: false, reason: "missing-or-invalid-agent-id" };
-  }
-  if (typeof timestampHeader !== "string" || !isValidTimestampHeader(timestampHeader)) {
-    return { ok: false, reason: "missing-or-invalid-timestamp" };
-  }
-
-  const timestampMs = Date.parse(timestampHeader);
-  const hasAnySignatureHeader =
-    nonceHeader !== undefined || keyIdHeader !== undefined || signatureHeader !== undefined;
-  const isIdentityRoute = pathname === "/identity" || pathname.startsWith("/identity/");
-
-  // Check if request is unsigned and eligible for sunset-gated `log` mode (Ruling 7)
-  if (!hasAnySignatureHeader) {
-    if (params.mode !== "log" || isIdentityRoute) {
-      return { ok: false, reason: "missing-signature-headers" };
-    }
-    if (params.logUntilMs === null || nowMs >= params.logUntilMs) {
-      return { ok: false, reason: "log-mode-sunset-expired" };
-    }
-    if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
-      return { ok: false, reason: "stale-timestamp" };
-    }
-    const agent = getAgent(identity, agentIdHeader as ActorId);
-    if (!agent) {
-      return { ok: false, reason: "unknown-agent" };
-    }
-    if (agent.status !== "active") {
-      return { ok: false, reason: "inactive-agent" };
-    }
-    params.onLogModeWarning?.({
-      method,
-      pathname,
-      agentId: agentIdHeader,
-      code: "auth.unsigned-request-logged",
-    });
-    return {
-      ok: true,
-      principal: {
-        agentId: agent.id,
-        actorId: agent.id,
-        tenantId: agent.tenantId,
-        kid: null,
-        principal: agent.principal ?? "agent",
-        isTenantRoot: false,
-        unsigned: true,
-        agent,
-      },
-    };
-  }
-
-  // Step 1: Strict header grammar check
-  if (
-    typeof nonceHeader !== "string" ||
-    !isValidNonceHeader(nonceHeader) ||
-    typeof keyIdHeader !== "string" ||
-    !isValidKeyIdHeader(keyIdHeader) ||
-    typeof signatureHeader !== "string" ||
-    !isValidSignatureHeader(signatureHeader)
-  ) {
-    return { ok: false, reason: "malformed-signature-headers" };
-  }
-
-  const bodySha256 = rawBody.length === 0 ? EMPTY_BODY_SHA256 : sha256HexBytes(rawBody);
-  const canonical = buildCanonicalRequestString({
-    method,
-    path: rawUrl,
-    bodySha256,
-    timestamp: timestampHeader,
-    nonce: nonceHeader,
-    agentId: agentIdHeader,
-    keyId: keyIdHeader,
+  const { replayStore } = params;
+  const prepared = prepareSignedRequest({
+    method: params.method,
+    rawUrl: params.rawUrl,
+    headers: params.headers,
+    rawBody: params.rawBody,
+    identity: params.identity,
+    tenantRoots: params.tenantRoots,
+    nowMs,
   });
 
-  function refuseAfterDummyVerify(reason: string, replayChecked = false): SignatureAuthResult {
-    if (!replayChecked) {
-      replayStore.hasSeen(agentIdHeader as string, nonceHeader as string, nowMs);
-    }
-    verifyCanonicalRequestSignature(canonical, signatureHeader as string, DUMMY_VERIFY_PUBLIC_KEY_B64URL);
-    return { ok: false, reason };
+  if (prepared.kind === "early-reject") {
+    return { ok: false, reason: prepared.reason };
+  }
+  if (prepared.kind === "unsigned") {
+    return verifyUnsignedLogMode({
+      method: params.method,
+      pathname: prepared.pathname,
+      agentId: prepared.agentId,
+      timestampMs: prepared.timestampMs,
+      identity: params.identity,
+      mode: params.mode,
+      logUntilMs: params.logUntilMs,
+      nowMs,
+      onLogModeWarning: params.onLogModeWarning,
+    });
+  }
+  if (prepared.kind === "dummy-reject") {
+    replayStore.hasSeen(prepared.agentId, prepared.nonce, nowMs);
+    verifyCanonicalRequestSignature(
+      prepared.canonical,
+      prepared.signature,
+      DUMMY_VERIFY_PUBLIC_KEY_B64URL,
+    );
+    return { ok: false, reason: prepared.reason };
   }
 
-  // Step 2 & 3: Principal lookup (tenantRoots checked first) and active key (`kid`) verification
-  let publicKeyBase64Url: string | null = null;
-  let resolvedPrincipal: Omit<VerifiedPrincipal, "unsigned"> | null = null;
-
-  const rootEntry = tenantRoots.find((r) => r.actorId === agentIdHeader);
-  if (rootEntry) {
-    if (rootEntry.kid !== keyIdHeader) {
-      return refuseAfterDummyVerify("root-kid-mismatch");
-    }
-    publicKeyBase64Url = rootEntry.publicKey;
-    resolvedPrincipal = {
-      agentId: rootEntry.actorId,
-      actorId: rootEntry.actorId,
-      tenantId: rootEntry.tenantId,
-      kid: rootEntry.kid,
-      principal: "human",
-      isTenantRoot: true,
-    };
-  } else {
-    const agent = getAgent(identity, agentIdHeader as ActorId);
-    if (!agent) {
-      return refuseAfterDummyVerify("unknown-principal");
-    }
-    if (agent.status !== "active") {
-      return refuseAfterDummyVerify("inactive-agent");
-    }
-    if (agent.publicKey === null || !isValidPublicKeyBase64Url(agent.publicKey)) {
-      return refuseAfterDummyVerify("missing-or-invalid-agent-public-key");
-    }
-    if (agent.revokedKids?.includes(keyIdHeader)) {
-      return refuseAfterDummyVerify("revoked-kid");
-    }
-    const expectedKid = agent.kid ?? tryDeriveKid(agent.publicKey);
-    if (expectedKid === null || expectedKid !== keyIdHeader) {
-      return refuseAfterDummyVerify("kid-mismatch");
-    }
-    publicKeyBase64Url = agent.publicKey;
-    resolvedPrincipal = {
-      agentId: agent.id,
-      actorId: agent.id,
-      tenantId: agent.tenantId,
-      kid: keyIdHeader,
-      principal: agent.principal ?? "agent",
-      isTenantRoot: false,
-      agent,
-    };
-  }
-
-  // Step 4: Timestamp within ±300 s of server time
-  if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
-    return refuseAfterDummyVerify("stale-timestamp");
-  }
-
-  // Step 5: Read-only nonce check in replay store before signature verification (Ruling 4)
-  if (replayStore.hasSeen(agentIdHeader, nonceHeader, nowMs)) {
-    return refuseAfterDummyVerify("replay-detected", true);
+  // Step 5: Read-only nonce check (including any concurrent async in-flight claim)
+  const replayKey = `${prepared.agentId}:${prepared.nonce}`;
+  const inFlight = inFlightReplayKeys.get(replayStore);
+  if (inFlight?.has(replayKey) || replayStore.hasSeen(prepared.agentId, prepared.nonce, nowMs)) {
+    verifyCanonicalRequestSignature(
+      prepared.canonical,
+      prepared.signature,
+      DUMMY_VERIFY_PUBLIC_KEY_B64URL,
+    );
+    return { ok: false, reason: "replay-detected" };
   }
 
   // Step 6: Ed25519 signature verification over 8-line `cognate-request-v1` canonical string
-  if (!verifyCanonicalRequestSignature(canonical, signatureHeader, publicKeyBase64Url)) {
+  if (
+    !verifyCanonicalRequestSignature(
+      prepared.canonical,
+      prepared.signature,
+      prepared.publicKeyBase64Url,
+    )
+  ) {
     return { ok: false, reason: "invalid-signature" };
   }
 
   // Step 7: Record `(agentId, nonce)` in replay store only after signature verifies (Ruling 4)
-  replayStore.recordVerified(agentIdHeader, nonceHeader, timestampMs, nowMs);
+  replayStore.recordVerified(prepared.agentId, prepared.nonce, prepared.timestampMs, nowMs);
 
   return {
     ok: true,
     principal: {
-      ...resolvedPrincipal,
+      ...prepared.resolvedPrincipal,
       unsigned: false,
     },
   };
@@ -958,6 +1103,11 @@ export function verifySignedRequest(params: {
  * Asynchronous counterpart to {@link verifySignedRequest} supporting pluggable
  * external replay stores (`AsyncReplayStore`, e.g. Redis or SQLite) for
  * multi-replica deployments.
+ *
+ * Uses a synchronous single-flight claim per `(replayStore, agentId, nonce)` before
+ * any `await` so concurrent identical signed requests cannot bypass replay protection.
+ * Claims are released on verification failure without poisoning the replay store, and
+ * committed atomically before release on verification success.
  */
 export async function verifySignedRequestAsync(params: {
   readonly method: string;
@@ -978,140 +1128,104 @@ export async function verifySignedRequestAsync(params: {
   }) => void;
 }): Promise<SignatureAuthResult> {
   const nowMs = params.nowMs ?? Date.now();
-  const { method, rawUrl, headers, rawBody, identity, tenantRoots, replayStore } = params;
-
-  if (!isValidRequestMethod(method)) {
-    return { ok: false, reason: "invalid-method" };
-  }
-  const normalizedPath = normalizeRequestPathname(rawUrl);
-  if (!normalizedPath.ok || !isValidRequestPath(rawUrl)) {
-    return { ok: false, reason: "invalid-path" };
-  }
-  if (method === "GET" && rawBody.length > 0) {
-    return { ok: false, reason: "get-with-body" };
-  }
-
-  const agentIdHeader = headers["x-agent-id"];
-  const timestampHeader = headers["x-timestamp"];
-  const nonceHeader = headers["x-nonce"];
-  const keyIdHeader = headers["x-key-id"];
-  const signatureHeader = headers["x-signature"];
-
-  if (typeof agentIdHeader !== "string" || !isValidAgentIdHeader(agentIdHeader)) {
-    return { ok: false, reason: "missing-or-invalid-agent-id" };
-  }
-  if (typeof timestampHeader !== "string" || !isValidTimestampHeader(timestampHeader)) {
-    return { ok: false, reason: "missing-or-invalid-timestamp" };
-  }
-
-  const timestampMs = Date.parse(timestampHeader);
-  const hasAnySignatureHeader =
-    nonceHeader !== undefined || keyIdHeader !== undefined || signatureHeader !== undefined;
-
-  if (!hasAnySignatureHeader) {
-    return verifySignedRequest({
-      ...params,
-      replayStore: createReplayStore(),
-      nowMs,
-    });
-  }
-
-  if (
-    typeof nonceHeader !== "string" ||
-    !isValidNonceHeader(nonceHeader) ||
-    typeof keyIdHeader !== "string" ||
-    !isValidKeyIdHeader(keyIdHeader) ||
-    typeof signatureHeader !== "string" ||
-    !isValidSignatureHeader(signatureHeader)
-  ) {
-    return { ok: false, reason: "malformed-signature-headers" };
-  }
-
-  const bodySha256 = rawBody.length === 0 ? EMPTY_BODY_SHA256 : sha256HexBytes(rawBody);
-  const canonical = buildCanonicalRequestString({
-    method,
-    path: rawUrl,
-    bodySha256,
-    timestamp: timestampHeader,
-    nonce: nonceHeader,
-    agentId: agentIdHeader,
-    keyId: keyIdHeader,
+  const { replayStore } = params;
+  const prepared = prepareSignedRequest({
+    method: params.method,
+    rawUrl: params.rawUrl,
+    headers: params.headers,
+    rawBody: params.rawBody,
+    identity: params.identity,
+    tenantRoots: params.tenantRoots,
+    nowMs,
   });
 
-  async function refuseAfterDummyVerify(reason: string, replayChecked = false): Promise<SignatureAuthResult> {
-    if (!replayChecked) {
-      await replayStore.hasSeen(agentIdHeader as string, nonceHeader as string, nowMs);
-    }
-    verifyCanonicalRequestSignature(canonical, signatureHeader as string, DUMMY_VERIFY_PUBLIC_KEY_B64URL);
-    return { ok: false, reason };
+  if (prepared.kind === "early-reject") {
+    return { ok: false, reason: prepared.reason };
+  }
+  if (prepared.kind === "unsigned") {
+    return verifyUnsignedLogMode({
+      method: params.method,
+      pathname: prepared.pathname,
+      agentId: prepared.agentId,
+      timestampMs: prepared.timestampMs,
+      identity: params.identity,
+      mode: params.mode,
+      logUntilMs: params.logUntilMs,
+      nowMs,
+      onLogModeWarning: params.onLogModeWarning,
+    });
+  }
+  if (prepared.kind === "dummy-reject") {
+    await replayStore.hasSeen(prepared.agentId, prepared.nonce, nowMs);
+    verifyCanonicalRequestSignature(
+      prepared.canonical,
+      prepared.signature,
+      DUMMY_VERIFY_PUBLIC_KEY_B64URL,
+    );
+    return { ok: false, reason: prepared.reason };
   }
 
-  let publicKeyBase64Url: string | null = null;
-  let resolvedPrincipal: Omit<VerifiedPrincipal, "unsigned"> | null = null;
+  // Synchronous single-flight claim BEFORE any `await` prevents concurrent TOCTOU replay bypass.
+  const replayKey = `${prepared.agentId}:${prepared.nonce}`;
+  const inFlight = getInFlightReplaySet(replayStore);
+  if (inFlight.has(replayKey)) {
+    verifyCanonicalRequestSignature(
+      prepared.canonical,
+      prepared.signature,
+      DUMMY_VERIFY_PUBLIC_KEY_B64URL,
+    );
+    return { ok: false, reason: "replay-detected" };
+  }
 
-  const rootEntry = tenantRoots.find((r) => r.actorId === agentIdHeader);
-  if (rootEntry) {
-    if (rootEntry.kid !== keyIdHeader) {
-      return refuseAfterDummyVerify("root-kid-mismatch");
+  inFlight.add(replayKey);
+  try {
+    if (await replayStore.hasSeen(prepared.agentId, prepared.nonce, nowMs)) {
+      verifyCanonicalRequestSignature(
+        prepared.canonical,
+        prepared.signature,
+        DUMMY_VERIFY_PUBLIC_KEY_B64URL,
+      );
+      return { ok: false, reason: "replay-detected" };
     }
-    publicKeyBase64Url = rootEntry.publicKey;
-    resolvedPrincipal = {
-      agentId: rootEntry.actorId,
-      actorId: rootEntry.actorId,
-      tenantId: rootEntry.tenantId,
-      kid: rootEntry.kid,
-      principal: "human",
-      isTenantRoot: true,
+
+    if (
+      !verifyCanonicalRequestSignature(
+        prepared.canonical,
+        prepared.signature,
+        prepared.publicKeyBase64Url,
+      )
+    ) {
+      return { ok: false, reason: "invalid-signature" };
+    }
+
+    const asyncStore = replayStore as AsyncReplayStore;
+    if (typeof asyncStore.claimVerified === "function") {
+      const claimed = await asyncStore.claimVerified(
+        prepared.agentId,
+        prepared.nonce,
+        prepared.timestampMs,
+        nowMs,
+      );
+      if (!claimed) {
+        return { ok: false, reason: "replay-detected" };
+      }
+    } else {
+      await replayStore.recordVerified(
+        prepared.agentId,
+        prepared.nonce,
+        prepared.timestampMs,
+        nowMs,
+      );
+    }
+
+    return {
+      ok: true,
+      principal: {
+        ...prepared.resolvedPrincipal,
+        unsigned: false,
+      },
     };
-  } else {
-    const agent = getAgent(identity, agentIdHeader as ActorId);
-    if (!agent) {
-      return refuseAfterDummyVerify("unknown-principal");
-    }
-    if (agent.status !== "active") {
-      return refuseAfterDummyVerify("inactive-agent");
-    }
-    if (agent.publicKey === null || !isValidPublicKeyBase64Url(agent.publicKey)) {
-      return refuseAfterDummyVerify("missing-or-invalid-agent-public-key");
-    }
-    if (agent.revokedKids?.includes(keyIdHeader)) {
-      return refuseAfterDummyVerify("revoked-kid");
-    }
-    const expectedKid = agent.kid ?? tryDeriveKid(agent.publicKey);
-    if (expectedKid === null || expectedKid !== keyIdHeader) {
-      return refuseAfterDummyVerify("kid-mismatch");
-    }
-    publicKeyBase64Url = agent.publicKey;
-    resolvedPrincipal = {
-      agentId: agent.id,
-      actorId: agent.id,
-      tenantId: agent.tenantId,
-      kid: keyIdHeader,
-      principal: agent.principal ?? "agent",
-      isTenantRoot: false,
-      agent,
-    };
+  } finally {
+    inFlight.delete(replayKey);
   }
-
-  if (Math.abs(nowMs - timestampMs) > TIMESTAMP_WINDOW_MS) {
-    return refuseAfterDummyVerify("stale-timestamp");
-  }
-
-  if (await replayStore.hasSeen(agentIdHeader, nonceHeader, nowMs)) {
-    return refuseAfterDummyVerify("replay-detected", true);
-  }
-
-  if (!verifyCanonicalRequestSignature(canonical, signatureHeader, publicKeyBase64Url)) {
-    return { ok: false, reason: "invalid-signature" };
-  }
-
-  await replayStore.recordVerified(agentIdHeader, nonceHeader, timestampMs, nowMs);
-
-  return {
-    ok: true,
-    principal: {
-      ...resolvedPrincipal,
-      unsigned: false,
-    },
-  };
 }

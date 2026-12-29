@@ -28,15 +28,53 @@ function keyFor(id: string): Ed25519KeyPairMaterial {
   return kp;
 }
 
-const delegateCap = (id: string) => ({
-  id: `cap-del-${id}`,
-  kind: "delegate" as const,
-  scope: { kind: "unlimited" as const },
-  constraints: [],
-  grantedAt: TS,
-  grantedBy: "root",
-  expiresAt: null,
-});
+const governanceCaps = (id: string) => [
+  {
+    id: `cap-del-${id}`,
+    kind: "delegate" as const,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedAt: TS,
+    grantedBy: "root",
+    expiresAt: null,
+  },
+  {
+    id: `cap-deploy-${id}`,
+    kind: "deploy-model" as const,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedAt: TS,
+    grantedBy: "root",
+    expiresAt: null,
+  },
+  {
+    id: `cap-sign-${id}`,
+    kind: "sign" as const,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedAt: TS,
+    grantedBy: "root",
+    expiresAt: null,
+  },
+  {
+    id: `cap-inf-${id}`,
+    kind: "inference" as const,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedAt: TS,
+    grantedBy: "root",
+    expiresAt: null,
+  },
+  {
+    id: `cap-data-${id}`,
+    kind: "access-data" as const,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedAt: TS,
+    grantedBy: "root",
+    expiresAt: null,
+  },
+];
 
 const agent = (id: string, tenantId: string, withDelegate = false): Agent => {
   const kp = keyFor(id);
@@ -49,7 +87,7 @@ const agent = (id: string, tenantId: string, withDelegate = false): Agent => {
     walletAddress: null,
     publicKey: kp.publicKey,
     kid: kp.kid,
-    capabilities: withDelegate ? [delegateCap(id)] : [],
+    capabilities: withDelegate ? governanceCaps(id) : [],
     createdAt: TS,
     status: "active",
   } as unknown as Agent;

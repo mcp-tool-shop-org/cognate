@@ -150,7 +150,8 @@ export function handleIdentity(
     if (!result.ok) {
       return { ok: false, error: { code: result.error.code, message: result.error.message, hint: result.error.hint } };
     }
-    return { ok: true, value: result.value, state: mutableState.identity };
+    // Read-only credential export: omit `state` so no snapshot write is triggered.
+    return { ok: true, value: result.value };
   }
 
   return { ok: false, error: { code: "identity.not-found", message: "Route not found", hint: "Check URL" } };

@@ -89,7 +89,26 @@ function emptyState(agentId: string): ServerState {
     walletAddress: null,
     publicKey: kp.publicKey,
     kid: kp.kid,
-    capabilities: [],
+    capabilities: [
+      {
+        id: `cap-deploy-${agentId}`,
+        kind: "deploy-model",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+      {
+        id: `cap-sign-${agentId}`,
+        kind: "sign",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+    ],
     createdAt: TEST_TIMESTAMP,
     status: "active",
   });
@@ -310,7 +329,7 @@ describe("HTTP deploy gate", () => {
       const event = recorded.appended[0]?.events[0];
       expect(recorded.appended[0]?.streamId).toBe("cognate-tenant-1-releases");
       expect(event?.type).toBe("cognate.release.checked");
-      expect(event?.metadata?.source).toBe("external");
+      expect(event?.metadata?.source).toBe("cognate");
       expect(event?.metadata?.eventId).toBe(json.eventId);
       expect(event?.payload).toEqual({
         modelVersionId: "v1",

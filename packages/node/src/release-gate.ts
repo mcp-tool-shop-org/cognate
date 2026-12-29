@@ -119,7 +119,7 @@ export async function checkDeploy(input: CheckDeployInput): Promise<DeployCheckR
       timestamp: new Date().toISOString(),
       actor: input.actorId,
       correlationId: input.modelVersionId,
-      source: "external",
+      source: "cognate",
     },
     payload: {
       modelVersionId: input.modelVersionId,

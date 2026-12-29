@@ -37,7 +37,17 @@ function start(): void {
     verifyRelease: (repo, version) => verifyRelease(repo, version, release.repomesh),
   };
 
-  const { server } = createCognateServer(ctx);
+  const { server, flushSnapshots } = createCognateServer(ctx);
+
+  const shutdown = () => {
+    server.close(() => {
+      void flushSnapshots().finally(() => {
+        process.exit(0);
+      });
+    });
+  };
+  process.once("SIGINT", shutdown);
+  process.once("SIGTERM", shutdown);
 
   server.listen(port, host, () => {
     console.log(`Cognate API listening on http://${host}:${port}`);

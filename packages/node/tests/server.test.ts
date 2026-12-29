@@ -41,6 +41,42 @@ function emptyState() {
         grantedBy: "root",
         expiresAt: null,
       },
+      {
+        id: "cap-deploy-test",
+        kind: "deploy-model",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "root",
+        expiresAt: null,
+      },
+      {
+        id: "cap-sign-test",
+        kind: "sign",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "root",
+        expiresAt: null,
+      },
+      {
+        id: "cap-inf-test",
+        kind: "inference",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "root",
+        expiresAt: null,
+      },
+      {
+        id: "cap-data-test",
+        kind: "access-data",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "root",
+        expiresAt: null,
+      },
     ],
     createdAt: TEST_TIMESTAMP,
     status: "active",
@@ -479,7 +515,7 @@ describe("Cognate HTTP API", () => {
       const entry = recorded.appended.at(-1);
       expect(entry?.streamId).toBe("cognate-tenant-1-policy");
       expect(entry?.events[0]?.type).toBe("cognate.policy.evaluated");
-      expect(entry?.events[0]?.metadata?.source).toBe("external");
+      expect(entry?.events[0]?.metadata?.source).toBe("cognate");
       expect(entry?.events[0]?.metadata?.eventId).toBe(json.eventId);
       expect(entry?.events[0]?.payload).toMatchObject({
         overall: "deny",
@@ -660,12 +696,12 @@ describe("Cognate HTTP API", () => {
 
   it("returns 500 with a static error and never exposes exception messages or stack traces on unexpected errors", async () => {
     const dir = mkdtempSync(join(tmpdir(), "cognate-secret-snap-"));
-    const blockedRegistryPath = join(dir, "registry-dir");
-    mkdirSync(blockedRegistryPath, { recursive: true });
+    const blockedPromptsPath = join(dir, "prompts-dir");
+    mkdirSync(blockedPromptsPath, { recursive: true });
     const { port, stop, state } = await startTestServer(undefined, {
-      registry: blockedRegistryPath,
+      registry: join(dir, "registry.json"),
       agents: join(dir, "agents.json"),
-      prompts: join(dir, "prompts.json"),
+      prompts: blockedPromptsPath,
     });
     try {
       const { status, json } = await fetchJson(port, "/prompts", {

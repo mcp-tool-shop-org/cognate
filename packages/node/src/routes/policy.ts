@@ -37,7 +37,7 @@ export async function handlePolicy(
       timestamp: req.context.timestamp,
       actor: req.context.actorId,
       correlationId: req.policy.id,
-      source: "external",
+      source: "cognate",
     },
     payload: {
       policyId: result.policyId,

@@ -172,6 +172,18 @@ const TENANT = "tenant-a";
 const ROOT_ACTOR_ID = `sha256:${sha256Hex(`cognate-tenant-root:${TENANT}`)}`;
 const ROOT_KEY = makeKeyPairFromSeedHex(sha256Hex(`cognate-test-root-seed:${TENANT}`));
 
+function makeGovCap(kind: "deploy-model" | "sign" | "inference" | "access-data" | "delegate", idSuffix = kind) {
+  return {
+    id: `cap-${idSuffix}`,
+    kind,
+    scope: { kind: "unlimited" as const },
+    constraints: [],
+    grantedBy: ROOT_ACTOR_ID,
+    grantedAt: "2026-10-24T12:00:00Z",
+    expiresAt: null,
+  };
+}
+
 function seedAgentRecord(
   id: string,
   keyPair: TestKeyPair,
@@ -352,7 +364,12 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
   it("2. dj §3 forgery: a transition with a body actorId other than the signer gets 403 and nothing is appended", async () => {
     const submitterKey = makeDeterministicKeyPair("submitter");
     let identity = createIdentityRegistry();
-    identity = addAgentToState(identity, seedAgentRecord("agent-submitter", submitterKey));
+    identity = addAgentToState(
+      identity,
+      seedAgentRecord("agent-submitter", submitterKey, {
+        capabilities: [makeGovCap("deploy-model", "sub-dep"), makeGovCap("sign", "sub-sign")],
+      }),
+    );
     srv = await startServer(identity);
 
     // Register model and version as agent-submitter
@@ -404,7 +421,12 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
     const rotatedNewKey = makeDeterministicKeyPair("agent-rotated-new");
 
     let identity = createIdentityRegistry();
-    identity = addAgentToState(identity, seedAgentRecord("agent-1", agent1Key));
+    identity = addAgentToState(
+      identity,
+      seedAgentRecord("agent-1", agent1Key, {
+        capabilities: [makeGovCap("deploy-model", "a1-dep")],
+      }),
+    );
     identity = addAgentToState(identity, seedAgentRecord("agent-2", agent2Key));
     identity = addAgentToState(
       identity,
@@ -910,7 +932,12 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
   it("6. log mode: startup is refused without a sunset or >14 days out; unsigned requests are refused after sunset; /identity/* stays signed in log mode", async () => {
     const agentKey = makeDeterministicKeyPair("agent-log");
     let identity = createIdentityRegistry();
-    identity = addAgentToState(identity, seedAgentRecord("agent-log", agentKey));
+    identity = addAgentToState(
+      identity,
+      seedAgentRecord("agent-log", agentKey, {
+        capabilities: [makeGovCap("deploy-model", "log-dep")],
+      }),
+    );
     const { store } = createFakeEventStore();
 
     // (a) Startup refused without signedRequestsLogUntil
@@ -945,11 +972,14 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
       } as ServerContext),
     ).toThrow();
 
-    // (c) Startup with a short sunset (150ms in future): /identity/* still requires signature immediately, and unsigned routes fail after sunset
-    const shortSunset = new Date(Date.now() + 150).toISOString();
+    // (c) Deterministic clock control (no wall-clock sleep): /identity/* still requires signature
+    // before sunset, unsigned non-identity route succeeds before sunset, and fails with 401 after sunset.
+    let fakeNowMs = Date.parse("2026-10-24T12:00:00.000Z");
+    const deterministicSunset = new Date(fakeNowMs + 60_000).toISOString();
     srv = await startServer(identity, {
       signedRequests: "log",
-      signedRequestsLogUntil: shortSunset,
+      signedRequestsLogUntil: deterministicSunset,
+      nowFn: () => fakeNowMs,
     });
 
     // /identity/* refuses unsigned request even before sunset
@@ -958,21 +988,33 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
       headers: {
         "Content-Type": "application/json",
         "X-Agent-Id": "agent-log",
-        "X-Timestamp": new Date().toISOString(),
+        "X-Timestamp": new Date(fakeNowMs).toISOString(),
       },
       body: JSON.stringify({ agent: seedAgentRecord("unsigned-agent", makeDeterministicKeyPair("u")) }),
     });
     expect(unsignedIdentityRes.status).toBe(401);
 
-    // Wait for sunset to expire
-    await new Promise((resolve) => setTimeout(resolve, 220));
+    // Non-identity route succeeds unsigned before sunset
+    const unsignedBeforeSunsetRes = await fetch(`${srv.baseUrl}/registry/models`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Agent-Id": "agent-log",
+        "X-Timestamp": new Date(fakeNowMs).toISOString(),
+      },
+      body: JSON.stringify({ model: makeModelRecord("m-before-sunset", "agent-log") }),
+    });
+    expect(unsignedBeforeSunsetRes.status).toBe(200);
+
+    // Advance deterministic server clock past sunset (zero wall-clock wait)
+    fakeNowMs += 61_000;
 
     const unsignedAfterSunsetRes = await fetch(`${srv.baseUrl}/registry/models`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         "X-Agent-Id": "agent-log",
-        "X-Timestamp": new Date().toISOString(),
+        "X-Timestamp": new Date(fakeNowMs).toISOString(),
       },
       body: JSON.stringify({ model: makeModelRecord("m-after-sunset", "agent-log") }),
     });
@@ -994,6 +1036,7 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
             grantedAt: "2026-10-24T12:00:00Z",
             expiresAt: null,
           },
+          makeGovCap("deploy-model", "hash-dep"),
         ],
       }),
     );
@@ -1046,7 +1089,12 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
   it("8. GET /health returns serverTime and the client signing helper corrects clock offset and retries once on 401", async () => {
     const agentKey = makeDeterministicKeyPair("agent-health");
     let identity = createIdentityRegistry();
-    identity = addAgentToState(identity, seedAgentRecord("agent-health", agentKey));
+    identity = addAgentToState(
+      identity,
+      seedAgentRecord("agent-health", agentKey, {
+        capabilities: [makeGovCap("deploy-model", "health-dep")],
+      }),
+    );
     srv = await startServer(identity);
 
     const healthRes = await fetch(`${srv.baseUrl}/health`);
@@ -1088,6 +1136,9 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
             grantedAt: "2026-10-24T12:00:00Z",
             expiresAt: null,
           },
+          makeGovCap("deploy-model", "s9-dep"),
+          makeGovCap("sign", "s9-sign"),
+          makeGovCap("inference", "s9-inf"),
         ],
       }),
     );
@@ -1367,6 +1418,8 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
             grantedAt: "2026-10-24T12:00:00Z",
             expiresAt: null,
           },
+          makeGovCap("deploy-model", "o10-dep"),
+          makeGovCap("sign", "o10-sign"),
         ],
       }),
     );
@@ -1527,6 +1580,7 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
             grantedAt: "2026-10-24T12:00:00Z",
             expiresAt: null,
           },
+          makeGovCap("deploy-model", "hdel11-dep"),
         ],
       }),
     );
@@ -1551,7 +1605,7 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
         principal: "agent",
         capabilities: [
           {
-            kind: "inference",
+            kind: "sign",
             scope: "*",
             constraints: [{ kind: "approval-required", approvers: ["hdel-11"] }],
             grantedBy: "hdel-11",
@@ -1958,6 +2012,7 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
             grantedAt: "2025-01-01T00:00:00Z",
             expiresAt: "2026-01-01T00:00:00Z",
           },
+          makeGovCap("inference", "f3-inf"),
         ],
       }),
     );
@@ -2585,7 +2640,12 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
   it("19. F8: version registration enforces status registered with 400 and attests registration with the signer as actor", async () => {
     const agentKey = makeDeterministicKeyPair("f8-agent");
     let identity = createIdentityRegistry();
-    identity = addAgentToState(identity, seedAgentRecord("f8-agent", agentKey));
+    identity = addAgentToState(
+      identity,
+      seedAgentRecord("f8-agent", agentKey, {
+        capabilities: [makeGovCap("deploy-model", "f8-dep")],
+      }),
+    );
     srv = await startServer(identity);
 
     const modelReq = makeSignedRequestInit({
@@ -3174,9 +3234,11 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
         });
         let output = "";
         let settled = false;
+        let timer: ReturnType<typeof setTimeout> | null = null;
         const finish = (res: { exitCode: number | null; listening: boolean; output: string }) => {
           if (settled) return;
           settled = true;
+          if (timer) clearTimeout(timer);
           try {
             child.kill();
           } catch {
@@ -3196,9 +3258,10 @@ describe("PR (a) — Cognate signed requests, replay protection, actor binding, 
         child.on("exit", (code) => {
           finish({ exitCode: code, listening: false, output });
         });
-        setTimeout(() => {
+        timer = setTimeout(() => {
           finish({ exitCode: null, listening: false, output });
         }, 6000);
+        timer.unref();
       });
 
       expect(prodResult.listening).toBe(false);
