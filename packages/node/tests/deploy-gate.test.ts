@@ -89,7 +89,26 @@ function emptyState(agentId: string): ServerState {
     walletAddress: null,
     publicKey: kp.publicKey,
     kid: kp.kid,
-    capabilities: [],
+    capabilities: [
+      {
+        id: `cap-deploy-${agentId}`,
+        kind: "deploy-model",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+      {
+        id: `cap-sign-${agentId}`,
+        kind: "sign",
+        scope: { kind: "unlimited" },
+        constraints: [],
+        grantedAt: TEST_TIMESTAMP,
+        grantedBy: "human-1",
+        expiresAt: null,
+      },
+    ],
     createdAt: TEST_TIMESTAMP,
     status: "active",
   });

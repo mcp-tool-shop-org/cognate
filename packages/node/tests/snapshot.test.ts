@@ -1,22 +1,39 @@
 // Copyright (c) 2026 MCP Tool Shop
 // SPDX-License-Identifier: MIT
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   createRegistry,
   getEvaluations,
+  preRegisterRun,
   recordEvaluation,
+  recordRunOutcome,
   registerModel,
   registerVersion,
   transitionVersion,
 } from "@cognate/model-registry";
 import { createStore, logOutput, logPrompt } from "@cognate/prompt-store";
-import { loadSnapshots, saveSnapshots } from "../src/snapshot.js";
+import {
+  createSnapshotWriter,
+  loadSnapshots,
+  saveSnapshots,
+  saveSnapshotsAsync,
+} from "../src/snapshot.js";
 import { resolveRuntimePaths } from "../src/runtime.js";
-import type { Agent, CapabilityGrant, Evaluation, Model, ModelVersion, Output, Prompt } from "@cognate/types";
+import type {
+  Agent,
+  CapabilityGrant,
+  Evaluation,
+  Model,
+  ModelVersion,
+  Output,
+  Prompt,
+  RunOutcome,
+  RunPreRegistration,
+} from "@cognate/types";
 
 const REPO_HASH = `sha256:${createHash("sha256").update("acme/weights").digest("hex")}`;
 
@@ -182,6 +199,119 @@ describe("snapshots", () => {
     const files = paths();
     writeFileSync(files.registry, "{", "utf8");
     expect(() => loadSnapshots(files)).toThrow();
+  });
+
+  it("reloads runPreRegistrations and runOutcomes and tolerates sparse snapshot JSON objects", () => {
+    const files = paths();
+    let registry = registerVersion(registerModel(createRegistry(), model), version);
+    const preReg: RunPreRegistration = {
+      id: "run-1" as never,
+      tenantId: "tenant-1" as never,
+      planSha256: "a".repeat(64) as never,
+      decisionSha256: "b".repeat(64) as never,
+      caps: { maxUnits: 10, maxWallSeconds: 60 },
+      plannedCard: "CPU",
+      approvedBy: `sha256:${"c".repeat(64)}` as never,
+      registeredAt: "2026-09-28T12:00:00Z" as never,
+    };
+    const outcome: RunOutcome = {
+      id: "out-1" as never,
+      tenantId: "tenant-1" as never,
+      preRegistrationId: preReg.id,
+      status: "completed",
+      startedAt: "2026-09-28T12:00:00Z" as never,
+      endedAt: "2026-09-28T12:01:00Z" as never,
+      recordedAt: "2026-09-28T12:01:00Z" as never,
+      outcomeSha256: "d".repeat(64) as never,
+      cost: { unitsSpent: 1, rate: 1, basis: "measured" },
+    };
+    registry = preRegisterRun(registry, preReg);
+    registry = recordRunOutcome(registry, outcome);
+    saveSnapshots(files, {
+      registry,
+      identity: { agents: new Map(), grants: new Map() },
+      prompts: createStore(),
+    });
+    const loaded = loadSnapshots(files);
+    expect(loaded.registry.runPreRegistrations?.["run-1"]?.plannedCard).toBe("CPU");
+    expect(loaded.registry.runOutcomes?.["out-1"]?.status).toBe("completed");
+
+    // Sparse JSON objects fall back to empty collections
+    writeFileSync(files.registry, "{}", "utf8");
+    writeFileSync(files.agents, "{}", "utf8");
+    writeFileSync(files.prompts, "{}", "utf8");
+    const sparse = loadSnapshots(files);
+    expect(sparse.registry.models).toEqual({});
+    expect(sparse.identity.agents.size).toBe(0);
+    expect(sparse.prompts.prompts.size).toBe(0);
+  });
+
+  it("rejects corrupt prompt and output snapshots on reload (C08)", () => {
+    const files = paths();
+    // Duplicate prompt id rejected by logPrompt
+    writeFileSync(files.prompts, JSON.stringify({ prompts: [prompt, prompt], outputs: [] }), "utf8");
+    expect(() => loadSnapshots(files)).toThrow(/Prompt snapshot rejected/);
+
+    // Output referencing a missing prompt rejected by logOutput
+    writeFileSync(files.prompts, JSON.stringify({ prompts: [], outputs: [output] }), "utf8");
+    expect(() => loadSnapshots(files)).toThrow(/Output snapshot rejected/);
+  });
+
+  it("persists only dirty slices asynchronously and coalesces concurrent writes without corruption (C12)", async () => {
+    const files = paths();
+    const writer = createSnapshotWriter(files);
+    const baseState = {
+      registry: registerModel(createRegistry(), model),
+      identity: { agents: new Map([[agent.id, agent]]), grants: new Map([[grant.id, grant]]) },
+      prompts: createStore(),
+    };
+
+    // Empty dirty list writes nothing
+    await writer.persist(baseState, []);
+    await saveSnapshotsAsync(files, baseState, []);
+    expect(existsSync(files.registry)).toBe(false);
+    expect(existsSync(files.agents)).toBe(false);
+    expect(existsSync(files.prompts)).toBe(false);
+
+    // Dirtying only "prompts" writes prompts.json and does NOT touch registry.json or agents.json
+    const logged1 = logPrompt(baseState.prompts, prompt);
+    if (!logged1.ok) throw new Error(logged1.error.message);
+    await writer.persist({ ...baseState, prompts: logged1.state }, ["prompts"]);
+    expect(existsSync(files.prompts)).toBe(true);
+    expect(existsSync(files.registry)).toBe(false);
+    expect(existsSync(files.agents)).toBe(false);
+
+    // Concurrent writes across multiple slices coalesce cleanly and survive reload
+    let promptState = logged1.state;
+    const writes: Array<Promise<void>> = [];
+    for (let i = 2; i <= 10; i++) {
+      const nextP = logPrompt(promptState, { ...prompt, id: `p-${i}` as never });
+      if (!nextP.ok) throw new Error(nextP.error.message);
+      promptState = nextP.state;
+      writes.push(writer.persist({ ...baseState, prompts: promptState }, ["prompts"]));
+    }
+    writes.push(writer.persist({ ...baseState, prompts: promptState }, ["registry"]));
+    writes.push(writer.persist({ ...baseState, prompts: promptState }, ["agents"]));
+    await Promise.all(writes);
+    await writer.flush();
+
+    const reloaded = loadSnapshots(files);
+    expect(reloaded.prompts.prompts.size).toBe(10);
+    expect(reloaded.registry.models["m1"]?.name).toBe("Test Model");
+    expect(reloaded.identity.agents.get("agent-1")?.name).toBe("Test Agent");
+
+    // Independent slice error settlement: failure on registry does not break prompts write
+    const badDir = join(dir, "bad-reg");
+    mkdirSync(badDir, { recursive: true });
+    const badFiles = { ...files, registry: badDir };
+    const badWriter = createSnapshotWriter(badFiles);
+    const [regRes, promptRes] = await Promise.allSettled([
+      badWriter.persist({ ...baseState, prompts: promptState }, ["registry"]),
+      badWriter.persist({ ...baseState, prompts: promptState }, ["prompts"]),
+    ]);
+    expect(regRes.status).toBe("rejected");
+    expect(promptRes.status).toBe("fulfilled");
+    await badWriter.flush();
   });
 });
 

@@ -33,9 +33,11 @@ function runEntrypoint(env: Record<string, string>, args: readonly string[] = []
     let stdout = "";
     let stderr = "";
     let settled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const finish = (exitCode: number | null) => {
       if (settled) return;
       settled = true;
+      if (timer) clearTimeout(timer);
       try {
         child.kill();
       } catch {
@@ -46,7 +48,8 @@ function runEntrypoint(env: Record<string, string>, args: readonly string[] = []
     child.stdout.on("data", (c: Buffer) => (stdout += c.toString("utf8")));
     child.stderr.on("data", (c: Buffer) => (stderr += c.toString("utf8")));
     child.on("exit", (code) => finish(code));
-    setTimeout(() => finish(null), 8000);
+    timer = setTimeout(() => finish(null), 8000);
+    timer.unref();
   });
 }
 
