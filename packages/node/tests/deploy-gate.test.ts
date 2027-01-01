@@ -1,5 +1,9 @@
 // Copyright (c) 2026 MCP Tool Shop
 // SPDX-License-Identifier: MIT
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { verifyRelease } from "@cognate/repomesh-bridge";
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { createCognateServer, type ServerState } from "../src/server.js";
@@ -358,6 +362,26 @@ describe("HTTP deploy gate", () => {
       expect(state.registry.versions.v1?.status).toBe("approved");
     } finally {
       stop();
+    }
+  });
+
+  it("blocks a missing local release even when failOn is fail", async () => {
+    const agentId = "deploy-missing";
+    const localPath = mkdtempSync(join(tmpdir(), "cognate-missing-"));
+    const { port, stop, state } = await start({
+      agentId,
+      releaseFailOn: "fail",
+      verifyRelease: (repo, version) => verifyRelease(repo, version, { localPath, failOn: "fail" }),
+    });
+    try {
+      seed(state, "approved");
+      const { status, json } = await post(port, agentId, deployBody());
+      expect(status).toBe(409);
+      expect(json.status).toBe("ERROR");
+      expect(state.registry.versions.v1?.status).toBe("approved");
+    } finally {
+      stop();
+      rmSync(localPath, { recursive: true, force: true });
     }
   });
 

@@ -62,7 +62,7 @@ describe("repomesh-bridge", () => {
     expect(result.trust.assurance).toBe(80);
   });
 
-  it("verifyRelease maps ERROR to UNVERIFIED and respects failOn", async () => {
+  it("verifyRelease preserves ERROR under both failOn modes", async () => {
     vi.mocked(computeVerifyResult).mockResolvedValue({
       status: "ERROR",
       exitCode: 2,
@@ -70,12 +70,16 @@ describe("repomesh-bridge", () => {
       result: { ok: false, repo: "org/repo", version: "1.0.0", error: "network" },
     });
     const strict = await verifyRelease("org/repo", "1.0.0");
-    expect(strict.status).toBe("UNVERIFIED");
-    expect(strict.exitCode).toBe(3);
+    expect(strict).toMatchObject({ status: "ERROR", exitCode: 2 });
 
     const relaxed = await verifyRelease("org/repo", "1.0.0", { failOn: "fail" });
-    expect(relaxed.status).toBe("UNVERIFIED");
-    expect(relaxed.exitCode).toBe(0);
+    expect(relaxed).toMatchObject({ status: "ERROR", exitCode: 2, trust: { integrity: 0, assurance: 0 } });
+  });
+
+  it("treats a rejected lookup as an error in relaxed mode", async () => {
+    vi.mocked(computeVerifyResult).mockRejectedValueOnce(new Error("offline"));
+    const result = await verifyRelease("org/repo", "1.0.0", { failOn: "fail" });
+    expect(result).toMatchObject({ status: "ERROR", exitCode: 2 });
   });
 
   it("verifyRelease forwards config including failOn", async () => {
@@ -143,11 +147,10 @@ describe("repomesh-bridge", () => {
     expect(results[0]?.exitCode).toBe(0);
     expect(results[1]?.status).toBe("UNVERIFIED");
     expect(results[1]?.exitCode).toBe(0);
-    expect(results[2]?.status).toBe("UNVERIFIED");
-    expect(results[2]?.exitCode).toBe(0);
+    expect(results[2]).toMatchObject({ status: "ERROR", exitCode: 2 });
   });
 
-  it("verifyAll returns empty array when repomesh returns no releases", async () => {
+  it("verifyAll rejects batch errors with no release rows", async () => {
     vi.mocked(computeVerifyAllResult).mockResolvedValue({
       ok: false,
       overall: "ERROR",
@@ -157,12 +160,28 @@ describe("repomesh-bridge", () => {
       releases: [],
       error: "empty",
     });
-    const results = await verifyAll({ manifest: "/tmp/manifest.json" });
+    await expect(verifyAll({ manifest: "/tmp/manifest.json" })).rejects.toThrow("RepoMesh batch");
     expect(computeVerifyAllResult).toHaveBeenCalledWith(expect.objectContaining({
       fromRegistry: false,
       manifest: "/tmp/manifest.json",
     }));
-    expect(results).toEqual([]);
+  });
+
+  it("rejects an aggregate ERROR that is absent from the release rows", async () => {
+    vi.mocked(computeVerifyAllResult).mockResolvedValueOnce({
+      ok: false,
+      overall: "ERROR",
+      status: "ERROR",
+      exitCode: 2,
+      failOn: "fail",
+      releases: [{
+        ok: true,
+        repo: "a/b",
+        version: "1.0.0",
+        gate: { status: "PASS", failures: [], profile: "baseline" },
+      }],
+    });
+    await expect(verifyAll({ failOn: "fail" })).rejects.toThrow("RepoMesh batch");
   });
 
   it("checkTrust returns a trust score for a specific version", async () => {
