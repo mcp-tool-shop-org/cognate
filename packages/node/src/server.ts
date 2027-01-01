@@ -32,7 +32,7 @@ import {
   validateHashedIdentifiers,
   type RequireEvaluationCitations,
 } from "@cognate/model-registry";
-import { attestLogOutput, attestLogPrompt } from "@cognate/prompt-store";
+import { attestLogOutput, attestLogPrompt, logOutput, logPrompt } from "@cognate/prompt-store";
 import { handleHealth } from "./routes/health.js";
 import { handlePolicy } from "./routes/policy.js";
 import { handleRegistry } from "./routes/registry.js";
@@ -55,12 +55,8 @@ import {
   type PluggableReplayStore,
   type VerifiedPrincipal,
 } from "./middleware/signature.js";
-import {
-  createSnapshotWriter,
-  type SnapshotPaths,
-  type SnapshotSlice,
-  type SnapshotState,
-} from "./snapshot.js";
+import type { SnapshotPaths, SnapshotState } from "./snapshot.js";
+import { applyAttestedVersion, createSnapshotCommits } from "./snapshot-commits.js";
 import { recordDeployCheck, resolveDeployRelease, type ReleaseFailOn } from "./release-gate.js";
 import { createEventProofIndex, proofErrorBody, statusForProof } from "./event-proof.js";
 import {
@@ -441,18 +437,16 @@ export function createCognateServer(ctx: ServerContext) {
     tenantRoots = [];
   }
   const replayStore: PluggableReplayStore = ctx.replayStore ?? createReplayStore();
-  const snapshotWriter = ctx.snapshots ? createSnapshotWriter(ctx.snapshots) : null;
-
-  // Two-level deadlock-free lock hierarchy: tenant lock -> slice lock.
-  // Same-tenant mutations serialize end-to-end; cross-tenant mutations on the same
-  // shared domain slice serialize their state commit so no updates are ever dropped.
+  // Order a tenant's mutations through publication. Reserve globally unique IDs
+  // before an append, so competing creates cannot both emit an event. Different
+  // tenants and unrelated IDs never hold a shared slice lock during I/O.
   const withTenantLock = createKeyedLock();
-  const withSliceLock = createKeyedLock();
-  const withTenantSliceMutation = <T>(
+  const withRecordLock = createKeyedLock();
+  const withTenantRecord = <T>(
     tenantId: string,
-    slice: keyof ServerState,
-    fn: () => Promise<T> | T,
-  ): Promise<T> => withTenantLock(tenantId, () => withSliceLock(slice, fn));
+    record: string,
+    fn: () => Promise<T>,
+  ): Promise<T> => withTenantLock(tenantId, () => withRecordLock(record, fn));
 
   const proofIndex = createEventProofIndex();
   let proofSubscription: { unsubscribe(): void } | null = null;
@@ -495,28 +489,8 @@ export function createCognateServer(ctx: ServerContext) {
     prompts: ctx.state.prompts,
   };
 
-  async function keepSlice<K extends keyof ServerState>(
-    sliceKey: K,
-    nextSlice: ServerState[K],
-  ): Promise<void> {
-    const previousSlice = mutableState[sliceKey];
-    if (nextSlice === previousSlice) return;
-    mutableState[sliceKey] = nextSlice;
-    if (!snapshotWriter) return;
-    const dirtySlice: SnapshotSlice = sliceKey === "identity" ? "agents" : sliceKey;
-    try {
-      await snapshotWriter.persist(mutableState, [dirtySlice]);
-    } catch (err) {
-      mutableState[sliceKey] = previousSlice;
-      throw err;
-    }
-  }
-
-  async function flushSnapshots(): Promise<void> {
-    if (snapshotWriter) {
-      await snapshotWriter.flush();
-    }
-  }
+  const commits = createSnapshotCommits(mutableState, ctx.snapshots);
+  const flushSnapshots = commits.flush;
 
   const server = createServer(async (req, res) => {
     const rawUrl = req.url ?? "/";
@@ -853,13 +827,14 @@ export function createCognateServer(ctx: ServerContext) {
           if (checkHashedValue(res, model.owner, "model.owner")) return;
           if (checkHashedValue(res, model.name, "model.name")) return;
         }
-        await withTenantSliceMutation(tenantId, "registry", async () => {
-          const result = handleRegistry(mutableState, pathname, method, body);
+        await withTenantRecord(tenantId, "model:" + model?.id, async () => {
+          const result = await commits.registry((registry) =>
+            handleRegistry({ ...mutableState, registry }, pathname, method, body),
+          );
           if (!result.ok || !result.state) {
             sendJson(res, 400, result.error);
             return;
           }
-          await keepSlice("registry", result.state);
           sendJson(res, 200, result.value);
         });
         return;
@@ -882,7 +857,7 @@ export function createCognateServer(ctx: ServerContext) {
           return;
         }
         if (checkHashedValue(res, parsed.evaluation.evaluator, "evaluation.evaluator")) return;
-        await withTenantSliceMutation(tenantId, "registry", async () => {
+        await withTenantRecord(tenantId, "evaluation:" + parsed.evaluation.id, async () => {
           if (refused(res, refuseHiddenVersion(mutableState, versionId, tenantId))) return;
           const storedVersion = mutableState.registry.versions[versionId];
           if (
@@ -900,12 +875,15 @@ export function createCognateServer(ctx: ServerContext) {
           }
           const watched = watchAppends(ctx.eventStore, caller.unsigned);
           try {
+            const before = mutableState.registry;
             const next = await attestEvaluation(
-              mutableState.registry,
+              before,
               { eventStore: watched.eventStore, tenantId },
               parsed.evaluation,
             );
-            await keepSlice("registry", next);
+            await commits.registry((current) => ({
+              state: applyAttestedVersion(current, before, next, versionId),
+            }));
             sendJson(res, 201, { evaluationId: parsed.evaluation.id, versionId, eventId: watched.eventId() });
           } catch (err) {
             if (err instanceof RegistryError) {
@@ -1099,11 +1077,12 @@ export function createCognateServer(ctx: ServerContext) {
               releaseStatus = checked.status;
             }
 
-            await withSliceLock("registry", async () => {
+            await withRecordLock("version:" + versionId, async () => {
               const watched = watchAppends(ctx.eventStore, caller.unsigned);
               try {
+                const before = mutableState.registry;
                 const next = await attestTransitionVersion(
-                  mutableState.registry,
+                  before,
                   { eventStore: watched.eventStore, tenantId },
                   versionId,
                   transition.from!,
@@ -1117,7 +1096,9 @@ export function createCognateServer(ctx: ServerContext) {
                       : {}),
                   },
                 );
-                await keepSlice("registry", next);
+                await commits.registry((current) => ({
+                  state: applyAttestedVersion(current, before, next, versionId),
+                }));
                 sendJson(res, 200, {
                   versionId,
                   to: transition.to,
@@ -1141,7 +1122,7 @@ export function createCognateServer(ctx: ServerContext) {
             sendMissingCapability(res, ["deploy-model"], "Registering a model version");
             return;
           }
-          await withTenantSliceMutation(tenantId, "registry", async () => {
+          await withTenantRecord(tenantId, "version:" + versionId, async () => {
             if (
               refused(
                 res,
@@ -1168,13 +1149,16 @@ export function createCognateServer(ctx: ServerContext) {
             }
             const watched = watchAppends(ctx.eventStore, caller.unsigned);
             try {
+              const before = mutableState.registry;
               const next = await attestRegisterVersion(
-                mutableState.registry,
+                before,
                 { eventStore: watched.eventStore, tenantId },
                 registering as import("@cognate/types").ModelVersion,
                 actorId,
               );
-              await keepSlice("registry", next);
+              await commits.registry((current) => ({
+                state: applyAttestedVersion(current, before, next, versionId),
+              }));
               sendJson(res, 200, { id: String(registering.id), eventId: watched.eventId() });
             } catch (err) {
               if (err instanceof RegistryError) {
@@ -1190,13 +1174,14 @@ export function createCognateServer(ctx: ServerContext) {
           sendMissingCapability(res, ["sign", "deploy-model"], "Managing a model version");
           return;
         }
-        await withTenantSliceMutation(tenantId, "registry", async () => {
-          const result = handleRegistry(mutableState, pathname, method, body);
+        await withTenantRecord(tenantId, "version:" + versionId, async () => {
+          const result = await commits.registry((registry) =>
+            handleRegistry({ ...mutableState, registry }, pathname, method, body),
+          );
           if (!result.ok || !result.state) {
             sendJson(res, statusFor(result.error?.code), result.error);
             return;
           }
-          await keepSlice("registry", result.state);
           sendJson(res, 200, result.value);
         });
         return;
@@ -1237,7 +1222,7 @@ export function createCognateServer(ctx: ServerContext) {
           }
         }
 
-        await withTenantSliceMutation(tenantId, "identity", async () => {
+        await withTenantRecord(tenantId, "agent:" + agent?.id, async () => {
           if (agent) {
             const nowIso = new Date(nowMs).toISOString() as Timestamp;
             const tenantHasDelegate = Array.from(mutableState.identity.agents.values()).some(
@@ -1300,12 +1285,13 @@ export function createCognateServer(ctx: ServerContext) {
               }
             }
           }
-          const result = handleIdentity(mutableState, pathname, method, body);
+          const result = await commits.identity((identity) =>
+            handleIdentity({ ...mutableState, identity }, pathname, method, body),
+          );
           if (!result.ok || !result.state) {
             sendJson(res, statusFor(result.error?.code), result.error);
             return;
           }
-          await keepSlice("identity", result.state);
           sendJson(res, 201, result.value);
         });
         return;
@@ -1313,7 +1299,7 @@ export function createCognateServer(ctx: ServerContext) {
 
       if (pathname.startsWith("/identity/agents/") && (pathname.endsWith("/key") || pathname.endsWith("/revoke")) && method === "POST") {
         const targetAgentId = pathname.split("/")[3] ?? "";
-        await withTenantSliceMutation(tenantId, "identity", async () => {
+        await withTenantRecord(tenantId, "agent:" + targetAgentId, async () => {
           if (refused(res, refuseHiddenAgent(mutableState, targetAgentId, tenantId))) {
             return;
           }
@@ -1368,12 +1354,13 @@ export function createCognateServer(ctx: ServerContext) {
             }
           }
 
-          const result = handleIdentity(mutableState, pathname, method, body);
+          const result = await commits.identity((identity) =>
+            handleIdentity({ ...mutableState, identity }, pathname, method, body),
+          );
           if (!result.ok || !result.state) {
             sendJson(res, statusFor(result.error?.code), result.error);
             return;
           }
-          await keepSlice("identity", result.state);
           sendJson(res, 200, result.value);
         });
         return;
@@ -1408,7 +1395,7 @@ export function createCognateServer(ctx: ServerContext) {
         const requested = (body as { grant?: CapabilityGrant }).grant;
         const approving = body as { approverId?: unknown; timestamp?: unknown };
 
-        await withTenantSliceMutation(tenantId, "identity", async () => {
+        await withTenantRecord(tenantId, "grant:" + (pathname === "/identity/grants" ? requested?.id : grantId), async () => {
           if (
             (pathname === "/identity/grants" &&
               requested !== undefined &&
@@ -1542,12 +1529,13 @@ export function createCognateServer(ctx: ServerContext) {
             }
           }
 
-          const result = handleIdentity(mutableState, pathname, method, body);
+          const result = await commits.identity((identity) =>
+            handleIdentity({ ...mutableState, identity }, pathname, method, body),
+          );
           if (!result.ok || !result.state) {
             sendJson(res, result.ok ? 200 : statusFor(result.error?.code), result.ok ? result.value : result.error);
             return;
           }
-          await keepSlice("identity", result.state);
           sendJson(res, 200, result.value);
         });
         return;
@@ -1580,10 +1568,11 @@ export function createCognateServer(ctx: ServerContext) {
         }
         if (checkHashedValue(res, actorId, "prompt.agentId")) return;
         const boundPrompt: Prompt = { ...prompt, agentId: actorId };
-        await withTenantSliceMutation(tenantId, "prompts", async () => {
+        await withTenantRecord(tenantId, "prompt:" + boundPrompt.id, async () => {
           const watched = watchAppends(ctx.eventStore, caller.unsigned);
+          const before = mutableState.prompts;
           const result = await attestLogPrompt(
-            mutableState.prompts,
+            before,
             { eventStore: watched.eventStore, tenantId: boundPrompt.tenantId, actorId },
             boundPrompt,
           );
@@ -1591,7 +1580,13 @@ export function createCognateServer(ctx: ServerContext) {
             sendJson(res, statusFor(result.error.code), sanitizeRouteError(result.error));
             return;
           }
-          await keepSlice("prompts", result.state);
+          // Replay only the pure store update, never the event append.
+          await commits.prompts((current) => {
+            if (current === before) return result;
+            const rebased = logPrompt(current, boundPrompt);
+            if (!rebased.ok) throw new Error(rebased.error.code);
+            return rebased;
+          });
           sendJson(res, 201, { id: boundPrompt.id, eventId: watched.eventId() });
         });
         return;
@@ -1610,7 +1605,7 @@ export function createCognateServer(ctx: ServerContext) {
         }
         const promptId = pathname.split("/")[2] ?? "";
         if (checkHashedValue(res, actorId, "output.actorId")) return;
-        await withTenantSliceMutation(tenantId, "prompts", async () => {
+        await withTenantRecord(tenantId, "output:" + output.id, async () => {
           if (
             refused(
               res,
@@ -1633,8 +1628,9 @@ export function createCognateServer(ctx: ServerContext) {
             return;
           }
           const watched = watchAppends(ctx.eventStore, caller.unsigned);
+          const before = mutableState.prompts;
           const result = await attestLogOutput(
-            mutableState.prompts,
+            before,
             { eventStore: watched.eventStore, tenantId: output.tenantId, actorId },
             output,
           );
@@ -1642,7 +1638,13 @@ export function createCognateServer(ctx: ServerContext) {
             sendJson(res, statusFor(result.error.code), sanitizeRouteError(result.error));
             return;
           }
-          await keepSlice("prompts", result.state);
+          // Replay only the pure store update, never the event append.
+          await commits.prompts((current) => {
+            if (current === before) return result;
+            const rebased = logOutput(current, output);
+            if (!rebased.ok) throw new Error(rebased.error.code);
+            return rebased;
+          });
           sendJson(res, 201, { id: output.id, promptId: output.promptId, eventId: watched.eventId() });
         });
         return;

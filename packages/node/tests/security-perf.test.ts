@@ -9,7 +9,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as snapshotIO from "../src/snapshot.js";
+import { applyAttestedVersion } from "../src/snapshot-commits.js";
 import type {
   Agent,
   Capability,
@@ -30,6 +32,7 @@ import {
 } from "@cognate/agent-identity";
 import {
   createRegistry as createModelRegistry,
+  recordEvaluation,
   registerModel,
   registerVersion,
   transitionVersion,
@@ -557,7 +560,7 @@ describe("C24 — Governance routes enforce capability, scope, and constraint au
   });
 });
 
-describe("C19 — Per-tenant and per-slice mutation serialization prevents lost updates and conflicting transitions", () => {
+describe("C19 — Per-tenant and per-record mutation serialization prevents lost updates and conflicting transitions", () => {
   let srv: RunningServer | null = null;
   afterEach(async () => {
     if (srv) {
@@ -683,6 +686,157 @@ describe("C12 — Dirty-slice async coalesced snapshots and zero writes on read-
       dir = "";
     }
   });
+
+  it("preserves unrelated registry records and the exact attested history when appends overlap", () => {
+    const empty = registerModel(createModelRegistry(), makeModel("ma", "writer-a"));
+    const registered = registerVersion(empty, makeVersion("va", "ma"));
+    const other = registerModel(empty, makeModel("mb", "writer-b", TENANT_B));
+    const latest = registerVersion(other, makeVersion("vb", "mb", TENANT_B));
+    const joined = applyAttestedVersion(latest, empty, registered, "va");
+    const transitioned = transitionVersion(registered, "va", "registered", "evaluated", "writer-a", "eval");
+    const result = applyAttestedVersion(joined, registered, transitioned, "va");
+    expect(result.versions.va).toBe(transitioned.versions.va);
+    expect(result.transitions.va).toBe(transitioned.transitions.va);
+    expect(result.versions.vb).toBe(latest.versions.vb);
+    const evaluated = recordEvaluation(transitioned, makeEvaluation("eva", "va", "writer-a"));
+    const combined = applyAttestedVersion(result, transitioned, evaluated, "va");
+    expect(combined.evaluations?.va).toBe(evaluated.evaluations?.va);
+    expect(combined.models.mb).toBe(other.models.mb);
+    expect(() => applyAttestedVersion(combined, registered, transitioned, "va")).toThrow("changed");
+  });
+
+  it("allows an independent append to finish while reserving the same prompt ID until commit", async () => {
+    const keys = [generateEd25519KeyPair(), generateEd25519KeyPair(), generateEd25519KeyPair()];
+    const tenants = [TENANT, TENANT_B, "tenant-c"];
+    let identity = createIdentityRegistry();
+    for (const [i, key] of keys.entries()) {
+      identity = addAgent(identity, makeAgent("writer-" + i, key, {
+        tenantId: tenants[i], capabilities: [cap("inference")],
+      }));
+    }
+    const gate = Promise.withResolvers<void>();
+    let holdFirst = true;
+    const append = vi.fn(async (streamId: string, events: readonly unknown[]) => {
+      if (holdFirst) {
+        holdFirst = false;
+        await gate.promise;
+      }
+      return { streamId, fromVersion: 1, toVersion: events.length, count: events.length };
+    });
+    srv = await startNode(
+      { registry: createModelRegistry(), identity, prompts: createPromptStore() },
+      { eventStore: { append } as unknown as ServerContext["eventStore"] },
+    );
+    const post = (i: number, id: string) =>
+      signedFetch(srv!.baseUrl, "POST", "/prompts", "writer-" + i, keys[i], {
+        prompt: makePrompt(id, "v1", "writer-" + i, tenants[i]),
+      });
+    try {
+      const first = post(0, "shared");
+      await vi.waitFor(() => expect(append).toHaveBeenCalledTimes(1));
+      const duplicate = post(1, "shared");
+      const independent = post(2, "other");
+      await vi.waitFor(() => expect(srv!.state.prompts.prompts.size).toBe(1));
+      expect((await independent).status).toBe(201);
+      expect([...srv.state.prompts.prompts.keys()]).toEqual(["other"]);
+      gate.resolve();
+      expect((await first).status).toBe(201);
+      expect((await duplicate).status).toBe(400);
+      expect(append).toHaveBeenCalledTimes(2);
+      expect(srv.state.prompts.prompts.get("shared" as never)?.tenantId).toBe(TENANT);
+      expect(srv.state.prompts.sessionPrompts.get("sess-1")).toEqual(["other", "shared"]);
+    } finally {
+      gate.resolve();
+    }
+  });
+
+  it.each(["none", "first", "follow-up"])(
+    "coalesces independent tenants and publishes only renamed snapshots (failed pass: %s)",
+    async (failure) => {
+      dir = mkdtempSync(join(tmpdir(), "cognate-commit-"));
+      const snapshots = {
+        registry: join(dir, "registry.json"),
+        agents: join(dir, "agents.json"),
+        prompts: join(dir, "prompts.json"),
+      };
+      const tenants = [TENANT, TENANT_B, "tenant-c"];
+      const keys = tenants.map(() => generateEd25519KeyPair());
+      let identity = createIdentityRegistry();
+      for (const [i, key] of keys.entries()) {
+        identity = addAgent(identity, makeAgent("writer-" + i, key, {
+          tenantId: tenants[i], capabilities: [cap("inference")],
+        }));
+      }
+      const events = new InMemoryEventStore();
+      srv = await startNode(
+        { registry: createModelRegistry(), identity, prompts: createPromptStore() },
+        { snapshots, eventStore: events },
+      );
+      const first = Promise.withResolvers<void>();
+      const second = Promise.withResolvers<void>();
+      const write = snapshotIO.saveSnapshotsAsync;
+      const writes = vi.spyOn(snapshotIO, "saveSnapshotsAsync")
+        .mockImplementationOnce(async (...args) => {
+          await first.promise;
+          if (failure === "first") throw new Error("first write failed");
+          await write(...args);
+        })
+        .mockImplementationOnce(async (...args) => {
+          await second.promise;
+          if (failure === "follow-up") throw new Error("follow-up write failed");
+          await write(...args);
+        });
+      const responses: string[] = [];
+      const post = async (i: number, id: string) => {
+        const response = await signedFetch(srv!.baseUrl, "POST", "/prompts", "writer-" + i, keys[i], {
+          prompt: makePrompt(id, "v1", "writer-" + i, tenants[i]),
+        });
+        responses.push(id);
+        return response.status;
+      };
+      try {
+        const a = post(0, "pa");
+        await vi.waitFor(() => expect(writes).toHaveBeenCalledTimes(1));
+        const b = post(1, "pb");
+        const c = post(2, "pc");
+        await vi.waitFor(() => expect(events.readAll()).toHaveLength(3));
+        await new Promise<void>((resolve) => setImmediate(resolve));
+        let flushed = false;
+        const flushing = srv.flushSnapshots().then(() => { flushed = true; });
+        expect(srv.state.prompts.prompts.size).toBe(0);
+        expect(responses).toEqual([]);
+        first.resolve();
+        expect(await a).toBe(failure === "first" ? 500 : 201);
+        await vi.waitFor(() => expect(writes).toHaveBeenCalledTimes(2));
+        expect(responses).toEqual(["pa"]);
+        expect(flushed).toBe(false);
+        const saved = failure === "first" ? [] : ["pa"];
+        expect([...srv.state.prompts.prompts.keys()]).toEqual(saved);
+        expect([...loadSnapshots(snapshots).prompts.prompts.keys()]).toEqual(saved);
+        second.resolve();
+        const status = failure === "follow-up" ? 500 : 201;
+        expect(await Promise.all([b, c])).toEqual([status, status]);
+        await flushing;
+        expect(writes).toHaveBeenCalledTimes(2);
+        expect(events.readAll()).toHaveLength(3);
+        if (failure !== "follow-up") saved.push("pb", "pc");
+        // A later successful write must not resurrect either failed candidate.
+        expect(await post(0, "pd")).toBe(201);
+        saved.push("pd");
+        for (const store of [srv.state.prompts, loadSnapshots(snapshots).prompts]) {
+          expect([...store.prompts.keys()].sort()).toEqual(saved);
+          expect([...(store.sessionPrompts.get("sess-1") ?? [])].sort()).toEqual(saved);
+          expect([...(store.modelVersionPrompts.get("v1" as never) ?? [])].sort()).toEqual(saved);
+        }
+        expect(existsSync(snapshots.registry)).toBe(false);
+        expect(existsSync(snapshots.agents)).toBe(false);
+      } finally {
+        first.resolve();
+        second.resolve();
+        writes.mockRestore();
+      }
+    },
+  );
 
   it("performs zero snapshot writes on POST /identity/grants/:id/vc and only persists dirty slices on mutations", async () => {
     dir = mkdtempSync(join(tmpdir(), "cognate-c12-"));
