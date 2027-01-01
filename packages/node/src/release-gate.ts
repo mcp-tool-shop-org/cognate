@@ -75,9 +75,9 @@ export function releaseConfigFromEnv(env: Record<string, string | undefined>): R
   };
 }
 
-export interface CheckDeployInput {
+export interface RecordDeployCheckInput {
   readonly eventStore: Pick<EventStore, "append">;
-  readonly verifyRelease: (repo: string, version: string) => Promise<{ status: string }>;
+  readonly status: string | undefined;
   readonly failOn: ReleaseFailOn;
   readonly tenantId: string;
   readonly actorId: string;
@@ -87,7 +87,6 @@ export interface CheckDeployInput {
 }
 
 export type DeployCheckResult =
-  | { readonly kind: "check-failed"; readonly message: string }
   | { readonly kind: "append-failed"; readonly message: string }
   | {
       readonly kind: "checked";
@@ -98,18 +97,8 @@ export type DeployCheckResult =
       readonly release: string;
     };
 
-export async function checkDeploy(input: CheckDeployInput): Promise<DeployCheckResult> {
-  let status: string;
-  try {
-    const raw = await input.verifyRelease(input.repo, input.release);
-    status = typeof raw?.status === "string" && raw.status.length > 0 ? raw.status : "ERROR";
-  } catch {
-    return {
-      kind: "check-failed",
-      message: "RepoMesh release check failed.",
-    };
-  }
-
+export async function recordDeployCheck(input: RecordDeployCheckInput): Promise<DeployCheckResult> {
+  const status = typeof input.status === "string" && input.status.length > 0 ? input.status : "ERROR";
   const accepted = releaseAccepted(status, input.failOn);
   const eventId = randomUUID();
   const event: DomainEvent = {

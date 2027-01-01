@@ -525,6 +525,41 @@ describe("HTTP deploy gate", () => {
     }
   });
 
+  it("lets another request commit during verification and discards the stale result", async () => {
+    const agentId = "deploy-concurrent";
+    let started!: () => void;
+    let resume!: () => void;
+    const checking = new Promise<void>((resolve) => { started = resolve; });
+    const blocked = new Promise<void>((resolve) => { resume = resolve; });
+    let calls = 0;
+    const { port, stop, state, recorded } = await start({
+      agentId,
+      verifyRelease: async () => {
+        if (++calls === 1) {
+          started();
+          await blocked;
+        }
+        return { status: "PASS" };
+      },
+    });
+    try {
+      seed(state, "approved");
+      const first = post(port, agentId, deployBody());
+      await checking;
+      const second = await post(port, agentId, deployBody({ reason: "Second deployment" }));
+      expect(second.status).toBe(200);
+      resume();
+      const stale = await first;
+      expect(stale.status).toBe(409);
+      expect(stale.json.code).toBe("repomesh.stale-check");
+      expect(recorded.appended).toHaveLength(2);
+      expect(state.registry.versions.v1?.status).toBe("deployed");
+    } finally {
+      resume();
+      stop();
+    }
+  });
+
   it("does not call RepoMesh for a transition that is not a deploy", async () => {
     const agentId = "deploy-skip";
     const calls: string[] = [];
