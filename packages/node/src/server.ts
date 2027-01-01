@@ -61,7 +61,7 @@ import {
   type SnapshotSlice,
   type SnapshotState,
 } from "./snapshot.js";
-import { checkDeploy, resolveDeployRelease, type ReleaseFailOn } from "./release-gate.js";
+import { recordDeployCheck, resolveDeployRelease, type ReleaseFailOn } from "./release-gate.js";
 import { createEventProofIndex, proofErrorBody, statusForProof } from "./event-proof.js";
 import {
   idMismatch,
@@ -977,59 +977,97 @@ export function createCognateServer(ctx: ServerContext) {
             return;
           }
 
+          // Prepare against a committed version. Never hold a tenant or slice lock
+          // while waiting for the remote release lookup.
+          const prepareDeploy = () => {
+            if (refused(res, refuseHiddenVersion(mutableState, versionId, tenantId))) return;
+            const stored = mutableState.registry.versions[versionId];
+            if (!stored || stored.status !== "approved") return;
+            if (!hasAuthorizedCapability(mutableState.identity, caller, requiredCaps, nowFn(), stored.modelId)) {
+              sendMissingCapability(res, requiredCaps, "Deploying this model version");
+              return;
+            }
+            const bound = resolveDeployRelease(stored, transition);
+            if (!bound.ok) {
+              sendJson(
+                res,
+                400,
+                bound.code === "repomesh.missing-release"
+                  ? {
+                      code: bound.code,
+                      message: "This version has no repo and release.",
+                      hint: "Record repo and release on the version when it is registered.",
+                    }
+                  : {
+                      code: bound.code,
+                      message: "The request names a different repo or release than the version.",
+                      hint: "Deploy checks the pair stored on the version.",
+                    },
+              );
+              return;
+            }
+            const repo = bound.repo;
+            const release = bound.release;
+            if (!ctx.verifyRelease) {
+              sendJson(res, 503, {
+                code: "repomesh.not-configured",
+                message: "RepoMesh verification is not configured.",
+                hint: "The process wires verifyRelease before a version can deploy.",
+              });
+              return;
+            }
+            const agent = mutableState.identity.agents.get(caller.agentId);
+            return { stored, agent, repo, release, verify: ctx.verifyRelease };
+          };
+
+          const deploying = transition.from === "approved" && transition.to === "deployed";
+          const prepared = deploying ? await withTenantLock(tenantId, prepareDeploy) : undefined;
+          if (res.writableEnded) return;
+          let verdict: { status: string } | undefined;
+          if (prepared) {
+            try {
+              verdict = await prepared.verify(prepared.repo, prepared.release);
+            } catch {
+              sendJson(res, 503, {
+                code: "repomesh.check-failed",
+                message: "RepoMesh release check failed.",
+                hint: "The release was not checked. The version stays approved.",
+              });
+              return;
+            }
+          }
+
           await withTenantLock(tenantId, async () => {
-            // Before RepoMesh or any append: another tenant's version is answered as a missing one.
             if (refused(res, refuseHiddenVersion(mutableState, versionId, tenantId))) return;
             const stored = mutableState.registry.versions[versionId];
             if (
               stored &&
-              !hasAuthorizedCapability(mutableState.identity, caller, requiredCaps, nowMs, stored.modelId)
+              !hasAuthorizedCapability(mutableState.identity, caller, requiredCaps, nowFn(), stored.modelId)
             ) {
               sendMissingCapability(res, requiredCaps, `Transitioning this model version to ${transition.to}`);
               return;
             }
-            // Only an approved version moving to deployed is checked. Other transitions never call RepoMesh.
-            const deploying =
-              transition.from === "approved" &&
-              transition.to === "deployed" &&
-              stored?.status === "approved";
-
+            // Registry writes replace immutable records. A verdict for an older
+            // record or principal must never authorize a subsequent transition.
+            const stale = prepared
+              ? stored !== prepared.stored || mutableState.identity.agents.get(caller.agentId) !== prepared.agent
+              : deploying && stored?.status === "approved";
+            if (stale) {
+              sendJson(res, 409, {
+                code: "repomesh.stale-check",
+                message: "The deployment changed during verification.",
+                hint: "Read the current version and retry.",
+              });
+              return;
+            }
             let releaseEventId: string | undefined;
             let releaseStatus: string | undefined;
-            if (deploying && stored) {
-              const bound = resolveDeployRelease(stored, transition);
-              if (!bound.ok) {
-                sendJson(
-                  res,
-                  400,
-                  bound.code === "repomesh.missing-release"
-                    ? {
-                        code: bound.code,
-                        message: "This version has no repo and release.",
-                        hint: "Record repo and release on the version when it is registered.",
-                      }
-                    : {
-                        code: bound.code,
-                        message: "The request names a different repo or release than the version.",
-                        hint: "Deploy checks the pair stored on the version.",
-                      },
-                );
-                return;
-              }
-              const repo = bound.repo;
-              const release = bound.release;
-              if (!ctx.verifyRelease) {
-                sendJson(res, 503, {
-                  code: "repomesh.not-configured",
-                  message: "RepoMesh verification is not configured.",
-                  hint: "The process wires verifyRelease before a version can deploy.",
-                });
-                return;
-              }
+            if (prepared) {
+              const { repo, release } = prepared;
               const deployWatched = watchAppends(ctx.eventStore, caller.unsigned);
-              const checked = await checkDeploy({
+              const checked = await recordDeployCheck({
                 eventStore: deployWatched.eventStore,
-                verifyRelease: ctx.verifyRelease,
+                status: verdict?.status,
                 failOn: ctx.releaseFailOn ?? "unverified",
                 tenantId,
                 actorId: transition.actorId!,
@@ -1037,14 +1075,6 @@ export function createCognateServer(ctx: ServerContext) {
                 repo,
                 release,
               });
-              if (checked.kind === "check-failed") {
-                sendJson(res, 503, {
-                  code: "repomesh.check-failed",
-                  message: checked.message,
-                  hint: "The release was not checked. The version stays approved.",
-                });
-                return;
-              }
               if (checked.kind === "append-failed") {
                 sendJson(res, 503, {
                   code: "attestia.append-failed",
