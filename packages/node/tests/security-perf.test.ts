@@ -806,9 +806,12 @@ describe("C08 — Negative security rejection coverage across server, signature,
       },
     ]);
 
+    // Freeze only the application's clock. HTTP and crypto still run normally.
+    let nowMs = Date.parse(TS);
+    const nowFn = () => nowMs;
     srv = await startNode(
       { registry: createModelRegistry(), identity, prompts: createPromptStore() },
-      { eventStore },
+      { eventStore, nowFn },
     );
 
     // 413 auth.body-too-large
@@ -831,11 +834,11 @@ describe("C08 — Negative security rejection coverage across server, signature,
     const unauthDel = await fetch(`${srv.baseUrl}/registry/models`, { method: "DELETE" });
     expect(unauthDel.status).toBe(401);
 
-    const authGetUnknown = await signedFetch(srv.baseUrl, "GET", "/unknown-auth-path", "c08-http-agent", key);
+    const authGetUnknown = await signedFetch(srv.baseUrl, "GET", "/unknown-auth-path", "c08-http-agent", key, undefined, nowMs);
     expect(authGetUnknown.status).toBe(404);
 
     // Authenticated POST to unknown path -> 404
-    const authPostUnknown = await signedFetch(srv.baseUrl, "POST", "/unknown-post-path", "c08-http-agent", key, {});
+    const authPostUnknown = await signedFetch(srv.baseUrl, "POST", "/unknown-post-path", "c08-http-agent", key, {}, nowMs);
     expect(authPostUnknown.status).toBe(404);
 
     // Plaintext policy.approvedBy rejected with 400 PLAINTEXT_ACCOUNT_IDENTIFIER
@@ -845,7 +848,7 @@ describe("C08 — Negative security rejection coverage across server, signature,
         ...makePolicyBody("c08-http-agent").policy,
         approvedBy: "alice@example.com",
       },
-    });
+    }, nowMs);
     expect(badPolRes.status).toBe(400);
     expect(badPolRes.json.code).toBe("PLAINTEXT_ACCOUNT_IDENTIFIER");
 
@@ -854,21 +857,25 @@ describe("C08 — Negative security rejection coverage across server, signature,
       baseUrl: `${srv.baseUrl}///`,
       agentId: "c08-http-agent",
       seedHex: key.seedHex,
+      nowFn,
     });
     const clientRes = await client.request("/events/ev-c08", { method: "GET" });
     expect(clientRes.status).toBe(200);
 
-    // Exhaust GET /events rate limit (maxTokens: 100) -> 429
-    let hit429 = false;
-    for (let i = 0; i < 105; i++) {
-      const r = await signedFetch(srv.baseUrl, "GET", "/events/ev-c08", "c08-http-agent", key);
-      if (r.status === 429) {
-        hit429 = true;
-        expect(r.json.error).toBe("rate-limit.exceeded");
-        break;
-      }
+    // The signed client consumed the first token. Verify the exact capacity,
+    // then advance one refill interval without depending on runner speed.
+    const fetchEvent = () => signedFetch(
+      srv!.baseUrl, "GET", "/events/ev-c08", "c08-http-agent", key, undefined, nowMs,
+    );
+    for (let i = 1; i < 100; i++) {
+      expect((await fetchEvent()).status).toBe(200);
     }
-    expect(hit429).toBe(true);
+    const limited = await fetchEvent();
+    expect(limited.status).toBe(429);
+    expect(limited.json.error).toBe("rate-limit.exceeded");
+    nowMs += 100;
+    expect((await fetchEvent()).status).toBe(200);
+    expect((await fetchEvent()).status).toBe(429);
   });
 
   it("rejects unauthorized identity registration, pre-populated capabilities, hidden key/revoke targets, and invalid startup roots", async () => {
