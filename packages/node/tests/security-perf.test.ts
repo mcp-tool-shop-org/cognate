@@ -714,7 +714,7 @@ describe("C12 — Dirty-slice async coalesced snapshots and zero writes on read-
         tenantId: tenants[i], capabilities: [cap("inference")],
       }));
     }
-    const gate = Promise.withResolvers<void>();
+    let gate = Promise.withResolvers<void>();
     let holdFirst = true;
     const append = vi.fn(async (streamId: string, events: readonly unknown[]) => {
       if (holdFirst) {
@@ -745,6 +745,23 @@ describe("C12 — Dirty-slice async coalesced snapshots and zero writes on read-
       expect(append).toHaveBeenCalledTimes(2);
       expect(srv.state.prompts.prompts.get("shared" as never)?.tenantId).toBe(TENANT);
       expect(srv.state.prompts.sessionPrompts.get("sess-1")).toEqual(["other", "shared"]);
+
+      // Complete the outputs in the opposite order from their starting states.
+      gate = Promise.withResolvers<void>();
+      holdFirst = true;
+      const output = (i: number, promptId: string) =>
+        signedFetch(srv!.baseUrl, "POST", "/prompts/" + promptId + "/outputs", "writer-" + i, keys[i], {
+          output: makeOutput("out-" + i, promptId, "v1", tenants[i]),
+        });
+      const slow = output(0, "shared");
+      await vi.waitFor(() => expect(append).toHaveBeenCalledTimes(3));
+      const fast = output(2, "other");
+      await vi.waitFor(() => expect(srv!.state.prompts.outputs.size).toBe(1));
+      expect((await fast).status).toBe(201);
+      gate.resolve();
+      expect((await slow).status).toBe(201);
+      expect(append).toHaveBeenCalledTimes(4);
+      expect([...srv.state.prompts.outputs.keys()].sort()).toEqual(["out-0", "out-2"]);
     } finally {
       gate.resolve();
     }
@@ -837,6 +854,60 @@ describe("C12 — Dirty-slice async coalesced snapshots and zero writes on read-
       }
     },
   );
+
+  it("keeps both identity maps private on failed approval while another tenant persists a prompt", async () => {
+    dir = mkdtempSync(join(tmpdir(), "cognate-approval-"));
+    const snapshots = {
+      registry: join(dir, "registry.json"),
+      agents: join(dir, "agents.json"),
+      prompts: join(dir, "prompts.json"),
+    };
+    const approver = generateEd25519KeyPair();
+    const reader = generateEd25519KeyPair();
+    const writer = generateEd25519KeyPair();
+    let identity = createIdentityRegistry();
+    identity = addAgent(identity, makeAgent("approver", approver, { capabilities: [cap("delegate")] }));
+    identity = addAgent(identity, makeAgent("reader", reader));
+    identity = addAgent(identity, makeAgent("writer", writer, { tenantId: TENANT_B, capabilities: [cap("inference")] }));
+    const request = requestGrant(identity, {
+      id: "request" as never, tenantId: TENANT as never, agentId: "reader" as never,
+      capability: cap("inference"), requestedBy: "reader" as never, requestedAt: TS as never,
+      status: "pending", approvedBy: null, approvedAt: null,
+    });
+    if (!request.ok) throw new Error(request.error.message);
+    const initial = { registry: createModelRegistry(), identity: request.state, prompts: createPromptStore() };
+    snapshotIO.saveSnapshots(snapshots, initial, ["agents"]);
+    srv = await startNode(initial, { snapshots });
+    const gate = Promise.withResolvers<void>();
+    const writes = vi.spyOn(snapshotIO, "saveSnapshotsAsync").mockImplementationOnce(async () => {
+      await gate.promise;
+      throw new Error("identity write failed");
+    });
+    try {
+      const approval = signedFetch(srv.baseUrl, "POST", "/identity/grants/request/approve", "approver", approver, {
+        approverId: "approver", timestamp: TS,
+      });
+      await vi.waitFor(() => expect(writes).toHaveBeenCalledTimes(1));
+      const credential = await signedFetch(srv.baseUrl, "POST", "/identity/grants/request/vc", "reader", reader, {});
+      expect(credential.json.code).toBe("vc.grant-not-approved");
+      const prompt = await signedFetch(srv.baseUrl, "POST", "/prompts", "writer", writer, {
+        prompt: makePrompt("independent", "v1", "writer", TENANT_B),
+      });
+      expect(prompt.status).toBe(201);
+      expect(srv.state.identity).toBe(initial.identity);
+      gate.resolve();
+      expect((await approval).status).toBe(500);
+      await srv.flushSnapshots();
+      for (const view of [srv.state, loadSnapshots(snapshots)]) {
+        expect(view.identity.grants.get("request" as never)?.status).toBe("pending");
+        expect(view.identity.agents.get("reader" as never)?.capabilities).toEqual([]);
+        expect(view.prompts.prompts.get("independent" as never)?.tenantId).toBe(TENANT_B);
+      }
+    } finally {
+      gate.resolve();
+      writes.mockRestore();
+    }
+  });
 
   it("performs zero snapshot writes on POST /identity/grants/:id/vc and only persists dirty slices on mutations", async () => {
     dir = mkdtempSync(join(tmpdir(), "cognate-c12-"));
