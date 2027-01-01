@@ -215,12 +215,16 @@ describe("repomesh-bridge unmocked integration against @mcptoolshop/repomesh@2.6
     expect(relaxedResults.find((r) => r.repo === "test-org/unverified-pkg")?.exitCode).toBe(0);
     expect(relaxedResults.find((r) => r.repo === "test-org/fail-pkg")?.exitCode).toBe(1);
 
-    // Empty/missing local ledger returns [] cleanly without calling process.exit()
+    // An unreadable registry rejects without calling process.exit()
     const emptyDir = mkdtempSync(join(tmpdir(), "cognate-repomesh-empty-"));
     tempDirs.push(emptyDir);
-    const emptyResults = await verifyAll({ localPath: emptyDir });
+    await expect(verifyAll({ localPath: emptyDir })).rejects.toThrow("RepoMesh batch");
     expect(exitSpy).not.toHaveBeenCalled();
-    expect(emptyResults).toEqual([]);
+    const missing = { repo: "test-org/missing", version: "1.0.0" };
+    const config = { localPath: ledgerDir, failOn: "fail" } as const;
+    const expected = { ...missing, status: "ERROR", exitCode: 2 };
+    expect(await verifyRelease(missing.repo, missing.version, config)).toMatchObject(expected);
+    expect(await verifyAll({ ...config, releases: [missing] })).toMatchObject([expected]);
   });
 
   it("verifyRelease and checkTrust execute unmocked and forward failOn strictly", async () => {

@@ -102,7 +102,7 @@ export async function checkDeploy(input: CheckDeployInput): Promise<DeployCheckR
   let status: string;
   try {
     const raw = await input.verifyRelease(input.repo, input.release);
-    status = typeof raw?.status === "string" && raw.status.length > 0 ? raw.status : "UNVERIFIED";
+    status = typeof raw?.status === "string" && raw.status.length > 0 ? raw.status : "ERROR";
   } catch {
     return {
       kind: "check-failed",

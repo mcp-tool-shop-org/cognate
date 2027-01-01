@@ -16,7 +16,7 @@ export interface RepomeshConfig {
   readonly localPath?: string;
   /** Require XRPL anchoring. */
   readonly anchored?: boolean;
-  /** Fail on UNVERIFIED (strict) or only on FAIL (relaxed). */
+  /** Fail on UNVERIFIED (strict) or allow it (relaxed). FAIL and ERROR always block. */
   readonly failOn?: "fail" | "unverified";
   /** Optional explicit release targets for batch verification (defaults to registry/trust.json). */
   readonly releases?: readonly RepomeshReleaseTarget[];
@@ -34,9 +34,9 @@ export interface RepomeshTrustScore {
 export interface RepomeshResult {
   readonly repo: string;
   readonly version: string;
-  readonly status: "PASS" | "FAIL" | "UNVERIFIED";
+  readonly status: "PASS" | "FAIL" | "UNVERIFIED" | "ERROR";
   readonly trust: RepomeshTrustScore;
-  /** Exit code: 0 = PASS (or UNVERIFIED with failOn="fail"), 1 = FAIL, 3 = UNVERIFIED */
+  /** Exit code: 0 = PASS (or UNVERIFIED with failOn="fail"), 1 = FAIL, 2 = ERROR, 3 = UNVERIFIED */
   readonly exitCode: number;
   readonly checkedAt: string;
 }

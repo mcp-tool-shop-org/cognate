@@ -14,14 +14,17 @@ import {
 } from "@mcptoolshop/repomesh";
 import type { RepomeshConfig, RepomeshResult, RepomeshTrustScore } from "./types.js";
 
-function normalizeStatus(rawStatus: string | undefined): "PASS" | "FAIL" | "UNVERIFIED" {
+function normalizeStatus(rawStatus: string | undefined): RepomeshResult["status"] {
   if (rawStatus === "PASS" || rawStatus === "FAIL" || rawStatus === "UNVERIFIED") {
     return rawStatus;
   }
-  return "UNVERIFIED";
+  return "ERROR";
 }
 
-function mapTrust(status: "PASS" | "FAIL" | "UNVERIFIED", result?: VerifyReleaseResult | null): RepomeshTrustScore {
+function mapTrust(status: RepomeshResult["status"], result?: VerifyReleaseResult | null): RepomeshTrustScore {
+  if (status === "ERROR") {
+    return { integrity: 0, assurance: 0, anchored: false, profile: "baseline" };
+  }
   const gate = result?.gate;
   const failures = gate?.failures?.length ?? 0;
   const anchored = result?.anchor?.anchored === true;
@@ -65,8 +68,8 @@ export async function verifyRelease(
     localDir: config.localPath,
     failOn: config.failOn,
     human: false,
-  });
-  return mapResult(repo, version, raw.status, raw.result, config.failOn);
+  }).catch(() => undefined);
+  return mapResult(repo, version, raw?.status, raw?.result, config.failOn);
 }
 
 export async function verifyAll(config: RepomeshConfig = {}): Promise<RepomeshResult[]> {
@@ -85,11 +88,19 @@ export async function verifyAll(config: RepomeshConfig = {}): Promise<RepomeshRe
       failOn: config.failOn,
       ctx,
     });
-    if (!Array.isArray(batch?.releases) || batch.releases.length === 0) return [];
-    return batch.releases.map((row) => {
-      const rowStatus = row.gate?.status ?? (row.ok ? "PASS" : row.error ? "ERROR" : "FAIL");
+    // A batch failure has no release identity. Reject instead of returning
+    // an empty list that would pass an every() check.
+    if (batch?.error || !Array.isArray(batch?.releases) || batch.releases.length === 0) {
+      throw new Error("RepoMesh batch verification failed");
+    }
+    const results = batch.releases.map((row) => {
+      const rowStatus = row.error ? "ERROR" : row.gate?.status;
       return mapResult(row.repo ?? "", row.version ?? "", rowStatus, row, config.failOn);
     });
+    if (batch.status === "ERROR" && !results.some((row) => row.status === "ERROR")) {
+      throw new Error("RepoMesh batch verification failed");
+    }
+    return results;
   } finally {
     await ctx.close();
   }
@@ -100,19 +111,8 @@ export async function checkTrust(
   version?: string,
   config?: RepomeshConfig,
 ): Promise<RepomeshTrustScore> {
-  if (version) {
-    const raw = await computeVerifyResult({
-      repo,
-      version,
-      anchored: config?.anchored ?? false,
-      local: config?.localPath !== undefined,
-      localDir: config?.localPath,
-      failOn: config?.failOn,
-      human: false,
-    });
-    return mapTrust(normalizeStatus(raw.status), raw.result);
-  }
-  return { integrity: 0, assurance: 0, anchored: false, profile: "baseline" };
+  if (!version) return mapTrust("ERROR");
+  return (await verifyRelease(repo, version, config)).trust;
 }
 
 export async function anchorPartition(
